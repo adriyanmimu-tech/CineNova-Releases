@@ -1,3 +1,5 @@
-# CineNova Official Releases
+# CineNova Official
 
-Download the latest CineNova Android APK from the [Releases](https://github.com/adriyanmimu-tech/CineNova-Releases/releases/latest) page.
+Download the latest verified CineNova Android APK from the official download page:
+
+👉 **[Download CineNova APK](https://adriyanmimu-tech.github.io/CineNova-Releases/)**
