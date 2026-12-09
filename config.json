@@ -1,11 +1,11 @@
 {
   "appName": "CineNova",
-  "latestVersionCode": 1,
-  "latestVersionName": "1.0",
+  "latestVersionCode": 49,
+  "latestVersionName": "1.39",
   "forceUpdate": false,
   "updateTitle": "New CineNova Update Available",
   "updateMessage": "Faster streaming, clean cinema player, and smoother playback.",
-  "updateUrl": "https://github.com/adriyanmimu-tech/CineNova-Releases/releases/latest",
+  "updateUrl": "https://adriyanmimu-tech.github.io/CineNova-Releases/",
   "maintenanceMode": false,
   "maintenanceTitle": "Server Upgrade in Progress",
   "maintenanceMessage": "CineNova is getting faster servers right now. Please try again in a few minutes.",
@@ -15,6 +15,6 @@
   "noticeActionLabel": "",
   "noticeActionUrl": "",
   "defaultSource": "",
-  "supportUrl": "",
-  "supportLabel": "Join Community"
+  "supportUrl": "https://adriyanmimu-tech.github.io/CineNova-Releases/",
+  "supportLabel": "Official Download Page"
 }
