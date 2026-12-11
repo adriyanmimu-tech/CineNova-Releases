@@ -22,5 +22,24 @@
   "sponsorTitle": "",
   "sponsorSubtitle": "",
   "sponsorActionLabel": "Open",
-  "sponsorUrl": ""
+  "sponsorUrl": "",
+  "pinnedHero": [],
+  "featuredShelfTitle": "Featured Picks",
+  "pinnedShelf": [],
+  "homeLayoutOrder": [
+    "featured",
+    "sports",
+    "new2026",
+    "trending_movies",
+    "top_rated",
+    "trending_series",
+    "spotlight",
+    "anime",
+    "genres",
+    "sponsor",
+    "curated",
+    "upcoming",
+    "popular"
+  ],
+  "hiddenHomeSections": []
 }
