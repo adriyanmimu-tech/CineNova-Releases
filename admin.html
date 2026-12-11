@@ -32,353 +32,189 @@
     }
     body {
       background-image: radial-gradient(700px 320px at 50% -120px, rgba(229, 9, 20, 0.15), transparent 72%);
-      padding-bottom: 98px;
+      padding-bottom: 104px;
     }
     .hidden { display: none !important; }
-    .wrap {
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 18px 16px 32px;
-    }
+    .wrap { max-width: 740px; margin: 0 auto; padding: 18px 16px 32px; }
     .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 30;
+      position: sticky; top: 0; z-index: 30;
       background: rgba(9, 9, 11, 0.90);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
     }
     .topbar-inner {
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 12px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      max-width: 740px; margin: 0 auto; padding: 12px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
     }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .brand { display: flex; align-items: center; gap: 10px; }
     .brand-mark {
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
+      width: 34px; height: 34px; border-radius: 9px;
       background: linear-gradient(180deg, #1D1D23, #111115);
       border: 1px solid var(--border-strong);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      display: flex; align-items: center; justify-content: center;
     }
-    .brand-title {
-      font-size: 16px;
-      font-weight: 800;
-      letter-spacing: -0.3px;
-    }
+    .brand-title { font-size: 16px; font-weight: 800; letter-spacing: -0.3px; }
     .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 10.5px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: rgba(229, 9, 20, 0.16);
-      border: 1px solid rgba(229, 9, 20, 0.35);
-      color: #FF6B73;
-      letter-spacing: 0.3px;
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 10.5px; font-weight: 700; padding: 3px 8px; border-radius: 999px;
+      background: rgba(229, 9, 20, 0.16); border: 1px solid rgba(229, 9, 20, 0.35);
+      color: #FF6B73; letter-spacing: 0.3px;
     }
-    .top-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .top-actions { display: flex; align-items: center; gap: 8px; }
     .btn-ghost {
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 12px;
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+      background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+      border-radius: 10px; padding: 8px 12px; font-size: 12.5px; font-weight: 600;
+      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
     }
-    .btn-ghost:active { opacity: 0.8; }
+    .btn-mini {
+      background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 5px 9px; font-size: 11.5px; font-weight: 700;
+      cursor: pointer; white-space: nowrap;
+    }
+    .btn-mini-white {
+      background: var(--white); color: #09090B; border: 0;
+      border-radius: 8px; padding: 6px 10px; font-size: 11.5px; font-weight: 800;
+      cursor: pointer; white-space: nowrap;
+    }
+    .btn-mini-red {
+      background: rgba(229, 9, 20, 0.18); color: #FCA5A5; border: 1px solid rgba(229, 9, 20, 0.35);
+      border-radius: 8px; padding: 5px 9px; font-size: 11.5px; font-weight: 700; cursor: pointer;
+    }
     .btn-primary {
-      background: var(--white);
-      color: #09090B;
-      border: 0;
-      border-radius: 11px;
-      padding: 12px 18px;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      width: 100%;
+      background: var(--white); color: #09090B; border: 0; border-radius: 11px;
+      padding: 12px 18px; font-size: 14px; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%;
     }
     .btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
-    .btn-primary:active { transform: scale(0.985); }
-
-    /* Login Card */
     .login-box {
-      max-width: 430px;
-      margin: 56px auto 24px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 26px 20px;
+      max-width: 430px; margin: 56px auto 24px; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 20px; padding: 26px 20px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
     }
-    .login-box h1 {
-      font-size: 22px;
-      font-weight: 800;
-      margin-bottom: 6px;
-    }
-    .login-box p {
-      font-size: 13px;
-      color: var(--muted);
-      line-height: 1.5;
-      margin-bottom: 18px;
-    }
+    .login-box h1 { font-size: 22px; font-weight: 800; margin-bottom: 6px; }
+    .login-box p { font-size: 13px; color: var(--muted); line-height: 1.5; margin-bottom: 18px; }
 
-    /* Dashboard Cards */
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 14px;
-    }
+    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
     .stat-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 13px 12px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 13px 12px;
     }
-    .stat-label {
-      font-size: 11px;
-      color: var(--muted);
-      font-weight: 600;
-      margin-bottom: 4px;
-    }
-    .stat-value {
-      font-size: 20px;
-      font-weight: 800;
-      letter-spacing: -0.4px;
-    }
-    .stat-sub {
-      font-size: 11px;
-      color: var(--dim);
-      margin-top: 2px;
-    }
+    .stat-label { font-size: 11px; color: var(--muted); font-weight: 600; margin-bottom: 4px; }
+    .stat-value { font-size: 20px; font-weight: 800; letter-spacing: -0.4px; }
+    .stat-sub { font-size: 11px; color: var(--dim); margin-top: 2px; }
 
     .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 16px;
-      margin-bottom: 14px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 18px; padding: 16px; margin-bottom: 14px;
     }
     .card-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px;
     }
-    .card-title {
-      font-size: 15.5px;
-      font-weight: 700;
-    }
-    .card-desc {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
+    .card-title { font-size: 15.5px; font-weight: 700; }
+    .card-desc { font-size: 12px; color: var(--muted); margin-top: 2px; }
 
-    /* Quick links */
-    .quick-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 9px;
-    }
+    .quick-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
     .quick-btn {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 11px 12px;
-      color: var(--text);
-      text-decoration: none;
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
+      display: flex; align-items: center; gap: 10px; background: var(--surface-2);
+      border: 1px solid var(--border); border-radius: 12px; padding: 11px 12px;
+      color: var(--text); text-decoration: none; font-size: 12.5px; font-weight: 600; cursor: pointer;
     }
-    .quick-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      flex: 0 0 8px;
-    }
+    .quick-dot { width: 8px; height: 8px; border-radius: 50%; flex: 0 0 8px; }
 
-    /* Form Controls */
     .field { margin-bottom: 11px; }
     .field:last-child { margin-bottom: 0; }
-    .field-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-    label.lbl {
-      display: block;
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--muted);
-      margin-bottom: 5px;
-    }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    label.lbl { display: block; font-size: 11.5px; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
     input[type="text"], input[type="url"], input[type="password"], textarea, select {
-      width: 100%;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 13.5px;
-      font-family: inherit;
-      outline: none;
+      width: 100%; background: var(--surface-2); border: 1px solid var(--border);
+      color: var(--text); border-radius: 10px; padding: 10px 12px; font-size: 13.5px;
+      font-family: inherit; outline: none;
     }
-    input:focus, textarea:focus, select:focus {
-      border-color: rgba(255, 255, 255, 0.45);
-    }
-    textarea { min-height: 70px; resize: vertical; }
+    input:focus, textarea:focus, select:focus { border-color: rgba(255, 255, 255, 0.45); }
+    textarea { min-height: 68px; resize: vertical; }
 
-    /* Switch */
+    .search-bar { display: flex; gap: 8px; margin-bottom: 10px; }
+    .search-bar input { flex: 1; }
+    .search-bar button { width: auto; padding: 0 16px; border-radius: 10px; }
+
+    .search-results, .pinned-list, .layout-list, .release-list {
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .media-row {
+      display: flex; align-items: center; gap: 10px; background: var(--surface-2);
+      border: 1px solid var(--border); border-radius: 12px; padding: 8px;
+    }
+    .media-thumb {
+      width: 44px; height: 64px; border-radius: 7px; object-fit: cover;
+      background: #0D0D11; flex: 0 0 44px;
+    }
+    .media-info { flex: 1; min-width: 0; }
+    .media-name {
+      font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .media-meta { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+    .media-actions { display: flex; flex-direction: column; gap: 5px; }
+    .row-actions { display: flex; align-items: center; gap: 5px; }
+
+    .subhead {
+      font-size: 12px; font-weight: 700; color: var(--muted);
+      margin: 14px 0 8px; display: flex; align-items: center; justify-content: space-between;
+    }
+    .empty-note {
+      font-size: 12px; color: var(--dim); padding: 10px 12px; border-radius: 10px;
+      background: rgba(255, 255, 255, 0.02); border: 1px dashed var(--border);
+    }
+
+    .layout-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 11px; padding: 9px 11px;
+    }
+    .layout-row.is-hidden { opacity: 0.48; }
+    .layout-name { font-size: 13px; font-weight: 600; flex: 1; }
+
     .switch {
-      position: relative;
-      display: inline-block;
-      width: 48px;
-      height: 28px;
-      flex: 0 0 48px;
+      position: relative; display: inline-block; width: 46px; height: 26px; flex: 0 0 46px;
     }
     .switch input { opacity: 0; width: 0; height: 0; }
     .slider {
-      position: absolute;
-      cursor: pointer;
-      inset: 0;
-      background: #27272F;
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      transition: 0.2s;
+      position: absolute; cursor: pointer; inset: 0; background: #27272F;
+      border: 1px solid var(--border); border-radius: 999px; transition: 0.2s;
     }
     .slider:before {
-      position: absolute;
-      content: "";
-      height: 20px;
-      width: 20px;
-      left: 3px;
-      top: 3px;
-      background: #E4E4E7;
-      border-radius: 50%;
-      transition: 0.2s;
+      position: absolute; content: ""; height: 18px; width: 18px; left: 3px; top: 3px;
+      background: #E4E4E7; border-radius: 50%; transition: 0.2s;
     }
-    .switch input:checked + .slider {
-      background: var(--red);
-      border-color: var(--red);
-    }
-    .switch input:checked + .slider:before {
-      transform: translateX(20px);
-      background: #FFF;
-    }
+    .switch input:checked + .slider { background: var(--red); border-color: var(--red); }
+    .switch input:checked + .slider:before { transform: translateX(20px); background: #FFF; }
 
-    /* Live Preview */
     .preview-box {
-      margin-top: 12px;
-      padding: 11px 12px;
-      border-radius: 12px;
-      background: #0D0D11;
-      border: 1px dashed var(--border-strong);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      margin-top: 12px; padding: 11px 12px; border-radius: 12px;
+      background: #0D0D11; border: 1px dashed var(--border-strong);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
     }
     .preview-pill {
-      display: inline-block;
-      font-size: 9.5px;
-      font-weight: 800;
-      padding: 2px 6px;
-      border-radius: 5px;
-      background: rgba(245, 196, 81, 0.16);
-      color: var(--gold);
-      margin-bottom: 4px;
+      display: inline-block; font-size: 9.5px; font-weight: 800; padding: 2px 6px;
+      border-radius: 5px; background: rgba(245, 196, 81, 0.16); color: var(--gold); margin-bottom: 4px;
     }
     .preview-cta {
-      background: var(--white);
-      color: #09090B;
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 6px 10px;
-      border-radius: 8px;
-      white-space: nowrap;
-    }
-
-    .release-list {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
+      background: var(--white); color: #09090B; font-size: 11.5px; font-weight: 700;
+      padding: 6px 10px; border-radius: 8px; white-space: nowrap;
     }
     .release-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 9px 12px;
-      font-size: 12.5px;
+      display: flex; align-items: center; justify-content: space-between;
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 10px; padding: 9px 12px; font-size: 12.5px;
     }
-
-    /* Sticky Save Bar */
     .save-bar {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      z-index: 40;
-      background: rgba(14, 14, 18, 0.94);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-top: 1px solid var(--border);
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+      background: rgba(14, 14, 18, 0.94); backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px); border-top: 1px solid var(--border);
       padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
     }
-    .save-inner {
-      max-width: 720px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .save-status {
-      flex: 1;
-      font-size: 12.5px;
-      color: var(--muted);
-    }
-    .save-btn {
-      width: auto;
-      min-width: 170px;
-      padding: 12px 18px;
-    }
+    .save-inner { max-width: 740px; margin: 0 auto; display: flex; align-items: center; gap: 12px; }
+    .save-status { flex: 1; font-size: 12.5px; color: var(--muted); }
+    .save-btn { width: auto; min-width: 165px; padding: 12px 18px; }
     .err-text { color: #FCA5A5; font-size: 12.5px; margin-top: 8px; }
     .ok-text { color: #86EFAC; }
     @media (max-width: 520px) {
@@ -400,7 +236,7 @@
           </svg>
         </div>
         <div>
-          <div class="brand-title">CineNova <span class="badge">ADMIN</span></div>
+          <div class="brand-title">CineNova <span class="badge">ADMIN PRO</span></div>
         </div>
       </div>
       <div class="top-actions hidden" id="header-actions">
@@ -411,10 +247,9 @@
   </header>
 
   <main class="wrap">
-    <!-- Login View -->
     <section id="login-view" class="login-box">
       <h1>Admin Sign In</h1>
-      <p>Enter your private GitHub Access Token to unlock the CineNova live dashboard. It stays saved only inside your browser on this phone.</p>
+      <p>Enter your private GitHub Access Token to unlock the CineNova Admin Panel. Saved only inside your browser on this device.</p>
       <div class="field">
         <label class="lbl" for="token-input">Admin Access Token</label>
         <input type="password" id="token-input" placeholder="ghp_..." autocomplete="off" />
@@ -423,7 +258,6 @@
       <div class="err-text hidden" id="login-err"></div>
     </section>
 
-    <!-- Dashboard View -->
     <section id="dash-view" class="hidden">
       <!-- Live Stats -->
       <div class="stats-grid">
@@ -448,7 +282,7 @@
       <div class="card">
         <div class="card-head">
           <div>
-            <div class="card-title">Live Analytics & Push Shortcuts</div>
+            <div class="card-title">Live Analytics &amp; Push Shortcuts</div>
             <div class="card-desc">Open Firebase Console tools &amp; official download links</div>
           </div>
         </div>
@@ -470,6 +304,64 @@
             <span>Copy Official Download Link</span>
           </button>
         </div>
+      </div>
+
+      <!-- Pin Movies / Series / Anime / YouTube to Home -->
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">Pin Movies, Series &amp; Anime to Home</div>
+            <div class="card-desc">Search live catalog or paste a YouTube / MP4 link to feature at the top of Home</div>
+          </div>
+        </div>
+
+        <div class="search-bar">
+          <input type="text" id="catalog-search-input" placeholder="Search Movie, Anime, K-Drama (e.g. Pushpa, Solo Leveling)…" />
+          <button class="btn-primary" type="button" id="catalog-search-btn">Search</button>
+        </div>
+        <div class="search-results" id="catalog-search-results"></div>
+
+        <div class="subhead">
+          <span>Quick Pin YouTube / Direct Video Link</span>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <input type="text" id="custom-pin-title" placeholder="Title (e.g. Eid Special Natok)" />
+          </div>
+          <div class="field">
+            <input type="url" id="custom-pin-url" placeholder="https://youtu.be/... or direct .mp4" />
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:6px;">
+          <button class="btn-mini" type="button" id="custom-pin-hero-btn">+ Pin Link to Hero</button>
+          <button class="btn-mini-white" type="button" id="custom-pin-shelf-btn">+ Pin Link to Featured Row</button>
+        </div>
+
+        <div class="subhead">
+          <span>Pinned Top Hero Banners (<span id="hero-pin-count">0</span>)</span>
+        </div>
+        <div class="pinned-list" id="pinned-hero-list"></div>
+
+        <div class="subhead">
+          <span>Pinned Featured Shelf (<span id="shelf-pin-count">0</span>)</span>
+        </div>
+        <div class="field">
+          <label class="lbl" for="featuredShelfTitle">Featured Shelf Title in App</label>
+          <input type="text" id="featuredShelfTitle" placeholder="Featured Picks" />
+        </div>
+        <div class="pinned-list" id="pinned-shelf-list"></div>
+      </div>
+
+      <!-- Customize Home Layout Order & Visibility -->
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">Customize Home Sections</div>
+            <div class="card-desc">Move rows up/down or toggle visibility (takes effect in v1.50+)</div>
+          </div>
+          <button class="btn-mini" type="button" id="reset-layout-btn">Reset Order</button>
+        </div>
+        <div class="layout-list" id="layout-list"></div>
       </div>
 
       <!-- In-App Notice Banner -->
@@ -535,11 +427,11 @@
         </div>
         <div class="field">
           <label class="lbl" for="sponsorTitle">Sponsor Headline</label>
-          <input type="text" id="sponsorTitle" placeholder="Try XYZ VPN / Partner Offer" />
+          <input type="text" id="sponsorTitle" placeholder="Partner Offer" />
         </div>
         <div class="field">
           <label class="lbl" for="sponsorSubtitle">Short Subtitle</label>
-          <input type="text" id="sponsorSubtitle" placeholder="Fast streaming &amp; exclusive offer for CineNova users" />
+          <input type="text" id="sponsorSubtitle" placeholder="Exclusive offer for CineNova users" />
         </div>
         <div class="field">
           <label class="lbl" for="sponsorUrl">Target HTTPS Link</label>
@@ -560,7 +452,7 @@
         <div class="card-head">
           <div>
             <div class="card-title">Maintenance Mode &amp; App Controls</div>
-            <div class="card-desc">Lock app during server upgrades, force update, or set support link</div>
+            <div class="card-desc">Lock app during upgrades, force update, or set support link</div>
           </div>
           <label class="switch">
             <input type="checkbox" id="maintenanceMode" />
@@ -575,7 +467,6 @@
           <label class="lbl" for="maintenanceMessage">Maintenance Message</label>
           <textarea id="maintenanceMessage" placeholder="CineNova is getting faster servers right now. Please try again shortly."></textarea>
         </div>
-
         <div class="field-row" style="margin-top:12px;">
           <div class="field">
             <label class="lbl" for="defaultSource">Default Catalog Source</label>
@@ -594,7 +485,6 @@
             </label>
           </div>
         </div>
-
         <div class="field-row" style="margin-top:8px;">
           <div class="field">
             <label class="lbl" for="supportLabel">Community Button Label</label>
@@ -622,7 +512,6 @@
     </section>
   </main>
 
-  <!-- Sticky Save Footer -->
   <div class="save-bar hidden" id="save-bar">
     <div class="save-inner">
       <div class="save-status" id="save-status">Ready • Loaded live config.json</div>
@@ -634,9 +523,32 @@
     (function () {
       var REPO = 'adriyanmimu-tech/CineNova-Releases';
       var STORAGE_KEY = 'cinenova_admin_pat_v1';
-      var currentConfig = {};
-      var currentConfigSha = '';
+      var DEFAULT_ORDER = [
+        'featured', 'sports', 'new2026', 'trending_movies', 'top_rated',
+        'trending_series', 'spotlight', 'anime', 'genres', 'sponsor',
+        'curated', 'upcoming', 'popular'
+      ];
+      var SECTION_LABELS = {
+        featured: 'Admin Featured Picks (Pinned Row)',
+        sports: 'Live Sports Shelf',
+        new2026: 'New Releases 2026',
+        trending_movies: 'Top 10 Trending Movies',
+        top_rated: 'Top Rated Masterpieces (IMDb 7.2+)',
+        trending_series: 'Trending Series & K-Drama',
+        spotlight: "Mid-Page Editor's Spotlight Card",
+        anime: 'Top Anime Hits',
+        genres: 'Browse Categories Strip',
+        sponsor: 'Sponsor / Ad Promo Card',
+        curated: 'Genre & Country Shelves (Bangla, Bollywood, Action…)',
+        upcoming: 'Coming Soon Trailers',
+        popular: 'Most Popular Grid (Bottom)'
+      };
+
       var authToken = '';
+      var pinnedHero = [];
+      var pinnedShelf = [];
+      var homeLayoutOrder = DEFAULT_ORDER.slice();
+      var hiddenHomeSections = {};
 
       function $(id) { return document.getElementById(id); }
 
@@ -644,6 +556,12 @@
         var el = $('save-status');
         el.textContent = msg;
         el.className = 'save-status' + (ok ? ' ok-text' : '');
+      }
+
+      function esc(str) {
+        return String(str || '').replace(/[&<>"']/g, function (c) {
+          return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+        });
       }
 
       async function ghApi(method, path, body) {
@@ -658,9 +576,7 @@
         });
         var text = await res.text();
         var data = text ? JSON.parse(text) : {};
-        if (!res.ok) {
-          throw new Error(data.message || ('GitHub HTTP ' + res.status));
-        }
+        if (!res.ok) throw new Error(data.message || ('GitHub HTTP ' + res.status));
         return data;
       }
 
@@ -676,6 +592,205 @@
         var bin = '';
         for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
         return btoa(bin);
+      }
+
+      function extractYtId(url) {
+        var m = String(url || '').match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([A-Za-z0-9_-]{11})/);
+        return m ? m[1] : '';
+      }
+
+      function mapMbItemToPin(it) {
+        var gRaw = String(it.genre || '');
+        var genres = gRaw.split(/[,/|]/).map(function (s) { return s.trim(); }).filter(Boolean);
+        var lowerG = gRaw.toLowerCase();
+        var st = String(it.subjectType || '1');
+        var mediaType = lowerG.indexOf('anime') >= 0 ? 'ANIME' : (st === '2' ? 'SERIES' : 'MOVIE');
+        var cover = (it.cover && it.cover.url) ? it.cover.url : '';
+        var rd = String(it.releaseDate || '');
+        var rating = String(it.imdbRatingValue || '');
+        if (rating === '0' || rating === '0.0') rating = '';
+        return {
+          id: String(it.subjectId || ''),
+          title: String(it.title || '').trim(),
+          posterUrl: cover,
+          backdropUrl: cover,
+          mediaType: mediaType,
+          source: 'moviebox',
+          year: rd.slice(0, 4),
+          rating: rating,
+          genres: genres.slice(0, 3),
+          country: String(it.countryName || ''),
+          detailPath: String(it.detailPath || ''),
+          description: String(it.description || '').slice(0, 200)
+        };
+      }
+
+      function addPinnedItem(targetArr, pin) {
+        var key = (pin.title || '').toLowerCase().trim();
+        if (!key) return;
+        for (var i = 0; i < targetArr.length; i++) {
+          if ((targetArr[i].title || '').toLowerCase().trim() === key) {
+            targetArr.splice(i, 1);
+            break;
+          }
+        }
+        targetArr.unshift(pin);
+        renderPinnedLists();
+        setStatus('Pinned "' + pin.title + '" — tap Publish Changes to push live!', true);
+      }
+
+      function renderOnePinnedList(container, arr) {
+        container.innerHTML = '';
+        if (!arr.length) {
+          container.innerHTML = '<div class="empty-note">No pinned items yet. Search above to pin movies, series, or anime.</div>';
+          return;
+        }
+        arr.forEach(function (it, idx) {
+          var row = document.createElement('div');
+          row.className = 'media-row';
+          var meta = [it.year, it.mediaType, it.rating ? ('★ ' + it.rating) : '', it.source].filter(Boolean).join(' • ');
+          row.innerHTML =
+            '<img class="media-thumb" src="' + esc(it.posterUrl || '') + '" alt="" onerror="this.style.visibility=\'hidden\'" />' +
+            '<div class="media-info"><div class="media-name">' + esc(it.title) + '</div><div class="media-meta">' + esc(meta) + '</div></div>' +
+            '<div class="row-actions">' +
+              '<button class="btn-mini" data-act="up" type="button">↑</button>' +
+              '<button class="btn-mini" data-act="down" type="button">↓</button>' +
+              '<button class="btn-mini-red" data-act="del" type="button">✕</button>' +
+            '</div>';
+          row.querySelector('[data-act="up"]').onclick = function () {
+            if (idx > 0) { var t = arr[idx - 1]; arr[idx - 1] = arr[idx]; arr[idx] = t; renderPinnedLists(); }
+          };
+          row.querySelector('[data-act="down"]').onclick = function () {
+            if (idx < arr.length - 1) { var t = arr[idx + 1]; arr[idx + 1] = arr[idx]; arr[idx] = t; renderPinnedLists(); }
+          };
+          row.querySelector('[data-act="del"]').onclick = function () {
+            arr.splice(idx, 1); renderPinnedLists();
+          };
+          container.appendChild(row);
+        });
+      }
+
+      function renderPinnedLists() {
+        $('hero-pin-count').textContent = pinnedHero.length;
+        $('shelf-pin-count').textContent = pinnedShelf.length;
+        renderOnePinnedList($('pinned-hero-list'), pinnedHero);
+        renderOnePinnedList($('pinned-shelf-list'), pinnedShelf);
+      }
+
+      function renderLayoutList() {
+        var box = $('layout-list');
+        box.innerHTML = '';
+        homeLayoutOrder.forEach(function (key, idx) {
+          var isHidden = !!hiddenHomeSections[key];
+          var row = document.createElement('div');
+          row.className = 'layout-row' + (isHidden ? ' is-hidden' : '');
+          row.innerHTML =
+            '<span class="layout-name">' + esc(SECTION_LABELS[key] || key) + '</span>' +
+            '<div class="row-actions">' +
+              '<button class="btn-mini" data-act="up" type="button">↑</button>' +
+              '<button class="btn-mini" data-act="down" type="button">↓</button>' +
+              '<label class="switch" style="transform:scale(0.82)"><input type="checkbox" ' + (isHidden ? '' : 'checked') + ' /><span class="slider"></span></label>' +
+            '</div>';
+          row.querySelector('[data-act="up"]').onclick = function () {
+            if (idx > 0) {
+              var t = homeLayoutOrder[idx - 1];
+              homeLayoutOrder[idx - 1] = homeLayoutOrder[idx];
+              homeLayoutOrder[idx] = t;
+              renderLayoutList();
+            }
+          };
+          row.querySelector('[data-act="down"]').onclick = function () {
+            if (idx < homeLayoutOrder.length - 1) {
+              var t = homeLayoutOrder[idx + 1];
+              homeLayoutOrder[idx + 1] = homeLayoutOrder[idx];
+              homeLayoutOrder[idx] = t;
+              renderLayoutList();
+            }
+          };
+          row.querySelector('input[type="checkbox"]').onchange = function (ev) {
+            if (ev.target.checked) delete hiddenHomeSections[key];
+            else hiddenHomeSections[key] = true;
+            renderLayoutList();
+          };
+          box.appendChild(row);
+        });
+      }
+
+      async function searchCatalog() {
+        var q = $('catalog-search-input').value.trim();
+        var resEl = $('catalog-search-results');
+        if (!q) return;
+        $('catalog-search-btn').disabled = true;
+        $('catalog-search-btn').textContent = '…';
+        resEl.innerHTML = '<div class="empty-note">Searching CineNova catalog…</div>';
+        try {
+          var resp = await fetch('https://h5-api.aoneroom.com/wefeed-h5api-bff/subject/search', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ keyword: q, page: 1, perPage: 10, subjectType: 0 })
+          });
+          var json = await resp.json();
+          var items = (json && json.data && json.data.items) || [];
+          resEl.innerHTML = '';
+          if (!items.length) {
+            resEl.innerHTML = '<div class="empty-note">No matches found for "' + esc(q) + '". Try another spelling.</div>';
+            return;
+          }
+          items.slice(0, 8).forEach(function (raw) {
+            var pin = mapMbItemToPin(raw);
+            var row = document.createElement('div');
+            row.className = 'media-row';
+            var meta = [pin.year, pin.mediaType, pin.rating ? ('★ ' + pin.rating) : '', pin.country].filter(Boolean).join(' • ');
+            row.innerHTML =
+              '<img class="media-thumb" src="' + esc(pin.posterUrl) + '" alt="" />' +
+              '<div class="media-info"><div class="media-name">' + esc(pin.title) + '</div><div class="media-meta">' + esc(meta) + '</div></div>' +
+              '<div class="media-actions">' +
+                '<button class="btn-mini" data-pin="hero" type="button">+ Hero</button>' +
+                '<button class="btn-mini-white" data-pin="shelf" type="button">+ Featured</button>' +
+              '</div>';
+            row.querySelector('[data-pin="hero"]').onclick = function () { addPinnedItem(pinnedHero, pin); };
+            row.querySelector('[data-pin="shelf"]').onclick = function () { addPinnedItem(pinnedShelf, pin); };
+            resEl.appendChild(row);
+          });
+        } catch (err) {
+          resEl.innerHTML = '<div class="empty-note">Search failed: ' + esc(err.message) + '</div>';
+        } finally {
+          $('catalog-search-btn').disabled = false;
+          $('catalog-search-btn').textContent = 'Search';
+        }
+      }
+
+      function buildCustomLinkPin() {
+        var url = $('custom-pin-url').value.trim();
+        var title = $('custom-pin-title').value.trim();
+        if (!url) { setStatus('Enter a YouTube or direct HTTPS video URL first.', false); return null; }
+        var ytId = extractYtId(url);
+        if (ytId) {
+          return {
+            id: 'yt_' + ytId,
+            title: title || 'YouTube Featured Video',
+            posterUrl: 'https://i.ytimg.com/vi/' + ytId + '/hqdefault.jpg',
+            backdropUrl: 'https://i.ytimg.com/vi/' + ytId + '/sddefault.jpg',
+            mediaType: 'MOVIE',
+            source: 'youtube',
+            year: String(new Date().getFullYear()),
+            rating: '',
+            detailPath: 'https://www.youtube.com/watch?v=' + ytId,
+            description: ''
+          };
+        }
+        return {
+          id: 'dir_' + Date.now(),
+          title: title || 'Featured Stream',
+          posterUrl: '',
+          backdropUrl: '',
+          mediaType: 'MOVIE',
+          source: 'direct',
+          year: String(new Date().getFullYear()),
+          rating: '',
+          detailPath: url,
+          description: ''
+        };
       }
 
       function updatePreviews() {
@@ -699,7 +814,24 @@
       }
 
       function populateForm(cfg) {
-        currentConfig = cfg || {};
+        cfg = cfg || {};
+        pinnedHero = Array.isArray(cfg.pinnedHero) ? cfg.pinnedHero.slice() : [];
+        pinnedShelf = Array.isArray(cfg.pinnedShelf) ? cfg.pinnedShelf.slice() : [];
+        $('featuredShelfTitle').value = cfg.featuredShelfTitle || 'Featured Picks';
+        renderPinnedLists();
+
+        var rawOrder = Array.isArray(cfg.homeLayoutOrder) ? cfg.homeLayoutOrder : [];
+        var mergedOrder = [];
+        rawOrder.concat(DEFAULT_ORDER).forEach(function (k) {
+          if (DEFAULT_ORDER.indexOf(k) >= 0 && mergedOrder.indexOf(k) < 0) mergedOrder.push(k);
+        });
+        homeLayoutOrder = mergedOrder;
+        hiddenHomeSections = {};
+        (Array.isArray(cfg.hiddenHomeSections) ? cfg.hiddenHomeSections : []).forEach(function (k) {
+          hiddenHomeSections[k] = true;
+        });
+        renderLayoutList();
+
         $('noticeEnabled').checked = !!cfg.noticeEnabled;
         $('noticeTitle').value = cfg.noticeTitle || '';
         $('noticeMessage').value = cfg.noticeMessage || '';
@@ -734,16 +866,12 @@
           ]);
           var fileMeta = results[0];
           var releases = Array.isArray(results[1]) ? results[1] : [];
-
-          currentConfigSha = fileMeta.sha || '';
-          var cfg = JSON.parse(decodeB64Utf8(fileMeta.content || ''));
+          var cfg = JSON.parse(decodeB64Utf8(fileMeta.content || '{}'));
           populateForm(cfg);
 
           var totalDl = 0;
           releases.forEach(function (rel) {
-            (rel.assets || []).forEach(function (a) {
-              totalDl += (a.download_count || 0);
-            });
+            (rel.assets || []).forEach(function (a) { totalDl += (a.download_count || 0); });
           });
           $('stat-total-dl').textContent = totalDl.toLocaleString();
 
@@ -751,7 +879,7 @@
           if (latest) {
             var apk = (latest.assets || []).find(function (a) { return (a.name || '').endsWith('.apk'); });
             $('stat-latest-ver').textContent = latest.tag_name || '—';
-            $('stat-latest-size').textContent = apk ? ((apk.size / 1048576).toFixed(1) + ' MB • ' + apk.download_count + ' DL') : 'Ready';
+            $('stat-latest-size').textContent = apk ? ((apk.size / 1048576).toFixed(2) + ' MB • ' + apk.download_count + ' DL') : 'Ready';
           }
 
           var listEl = $('release-list');
@@ -761,13 +889,7 @@
             (rel.assets || []).forEach(function (a) { dl += (a.download_count || 0); });
             var row = document.createElement('div');
             row.className = 'release-item';
-            var left = document.createElement('span');
-            left.innerHTML = '<strong>' + (rel.tag_name || '') + '</strong>';
-            var right = document.createElement('span');
-            right.style.color = 'var(--muted)';
-            right.textContent = dl + ' downloads';
-            row.appendChild(left);
-            row.appendChild(right);
+            row.innerHTML = '<strong>' + esc(rel.tag_name || '') + '</strong><span style="color:var(--muted)">' + dl + ' downloads</span>';
             listEl.appendChild(row);
           });
 
@@ -812,13 +934,17 @@
         var btn = $('publish-btn');
         btn.disabled = true;
         btn.textContent = 'Publishing…';
-        setStatus('Saving changes to live config.json…', false);
+        setStatus('Publishing live config.json…', false);
         try {
-          // Always re-fetch latest sha so CI version bumps never conflict
           var latestMeta = await ghApi('GET', '/repos/' + REPO + '/contents/config.json');
           var baseCfg = JSON.parse(decodeB64Utf8(latestMeta.content || '{}'));
 
           var updated = Object.assign({}, baseCfg, {
+            pinnedHero: pinnedHero,
+            featuredShelfTitle: $('featuredShelfTitle').value.trim() || 'Featured Picks',
+            pinnedShelf: pinnedShelf,
+            homeLayoutOrder: homeLayoutOrder,
+            hiddenHomeSections: Object.keys(hiddenHomeSections),
             noticeEnabled: $('noticeEnabled').checked,
             noticeTitle: $('noticeTitle').value.trim() || 'CineNova Update',
             noticeMessage: $('noticeMessage').value.trim(),
@@ -839,15 +965,12 @@
             supportUrl: $('supportUrl').value.trim()
           });
 
-          var jsonText = JSON.stringify(updated, null, 2) + '\n';
-          var res = await ghApi('PUT', '/repos/' + REPO + '/contents/config.json', {
-            message: 'Admin Panel update',
-            content: encodeB64Utf8(jsonText),
+          await ghApi('PUT', '/repos/' + REPO + '/contents/config.json', {
+            message: 'Admin Panel layout & content update',
+            content: encodeB64Utf8(JSON.stringify(updated, null, 2) + '\n'),
             sha: latestMeta.sha,
             branch: 'main'
           });
-          currentConfigSha = (res.content && res.content.sha) || latestMeta.sha;
-          currentConfig = updated;
           setStatus('Published live! Apps update on next open.', true);
         } catch (err) {
           setStatus('Publish failed: ' + err.message, false);
@@ -857,15 +980,16 @@
         }
       }
 
-      $('login-btn').addEventListener('click', function () {
-        verifyAndEnter($('token-input').value);
-      });
-      $('token-input').addEventListener('keydown', function (e) {
-        if (e.key === 'Enter') verifyAndEnter($('token-input').value);
-      });
-      $('refresh-btn').addEventListener('click', loadDashboardData);
-      $('publish-btn').addEventListener('click', publishConfig);
-      $('logout-btn').addEventListener('click', function () {
+      $('login-btn').onclick = function () { verifyAndEnter($('token-input').value); };
+      $('token-input').onkeydown = function (e) { if (e.key === 'Enter') verifyAndEnter($('token-input').value); };
+      $('refresh-btn').onclick = loadDashboardData;
+      $('publish-btn').onclick = publishConfig;
+      $('catalog-search-btn').onclick = searchCatalog;
+      $('catalog-search-input').onkeydown = function (e) { if (e.key === 'Enter') searchCatalog(); };
+      $('custom-pin-hero-btn').onclick = function () { var p = buildCustomLinkPin(); if (p) addPinnedItem(pinnedHero, p); };
+      $('custom-pin-shelf-btn').onclick = function () { var p = buildCustomLinkPin(); if (p) addPinnedItem(pinnedShelf, p); };
+      $('reset-layout-btn').onclick = function () { homeLayoutOrder = DEFAULT_ORDER.slice(); hiddenHomeSections = {}; renderLayoutList(); };
+      $('logout-btn').onclick = function () {
         localStorage.removeItem(STORAGE_KEY);
         authToken = '';
         $('token-input').value = '';
@@ -873,15 +997,13 @@
         $('header-actions').classList.add('hidden');
         $('save-bar').classList.add('hidden');
         $('login-view').classList.remove('hidden');
-      });
-      $('copy-share-btn').addEventListener('click', function () {
+      };
+      $('copy-share-btn').onclick = function () {
         var url = 'https://adriyanmimu-tech.github.io/CineNova-Releases/';
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(url).then(function () {
-            setStatus('Copied official download link!', true);
-          });
+          navigator.clipboard.writeText(url).then(function () { setStatus('Copied official download link!', true); });
         }
-      });
+      };
 
       [
         'noticeEnabled', 'noticeTitle', 'noticeMessage', 'noticeActionLabel', 'noticeActionUrl',
@@ -893,9 +1015,7 @@
       });
 
       var saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) {
-        verifyAndEnter(saved);
-      }
+      if (saved) verifyAndEnter(saved);
     })();
   </script>
 </body>
