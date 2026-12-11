@@ -1,0 +1,902 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#09090B" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>CineNova — Admin Control Panel</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23141418'/%3E%3Cpath d='M16 13L25 26V51H16Z' fill='%239B060D'/%3E%3Cpath d='M39 13H48V51L39 38Z' fill='%239B060D'/%3E%3Cpath d='M16 13H25L48 51H39Z' fill='%23E50914'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #09090B;
+      --surface: #121216;
+      --surface-2: #19191F;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #FAFAFA;
+      --muted: #A1A1AA;
+      --dim: #71717A;
+      --red: #E50914;
+      --gold: #F5C451;
+      --green: #22C55E;
+      --white: #FFFFFF;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Noto Sans Bengali", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100%;
+    }
+    body {
+      background-image: radial-gradient(700px 320px at 50% -120px, rgba(229, 9, 20, 0.15), transparent 72%);
+      padding-bottom: 98px;
+    }
+    .hidden { display: none !important; }
+    .wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 18px 16px 32px;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(9, 9, 11, 0.90);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(180deg, #1D1D23, #111115);
+      border: 1px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .brand-title {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(229, 9, 20, 0.16);
+      border: 1px solid rgba(229, 9, 20, 0.35);
+      color: #FF6B73;
+      letter-spacing: 0.3px;
+    }
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-ghost {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-ghost:active { opacity: 0.8; }
+    .btn-primary {
+      background: var(--white);
+      color: #09090B;
+      border: 0;
+      border-radius: 11px;
+      padding: 12px 18px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+    }
+    .btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary:active { transform: scale(0.985); }
+
+    /* Login Card */
+    .login-box {
+      max-width: 430px;
+      margin: 56px auto 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 26px 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+    .login-box h1 {
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .login-box p {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+      margin-bottom: 18px;
+    }
+
+    /* Dashboard Cards */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 12px;
+    }
+    .stat-label {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .stat-value {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+    }
+    .stat-sub {
+      font-size: 11px;
+      color: var(--dim);
+      margin-top: 2px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .card-title {
+      font-size: 15.5px;
+      font-weight: 700;
+    }
+    .card-desc {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Quick links */
+    .quick-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+    .quick-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .quick-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex: 0 0 8px;
+    }
+
+    /* Form Controls */
+    .field { margin-bottom: 11px; }
+    .field:last-child { margin-bottom: 0; }
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    label.lbl {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+    input[type="text"], input[type="url"], input[type="password"], textarea, select {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13.5px;
+      font-family: inherit;
+      outline: none;
+    }
+    input:focus, textarea:focus, select:focus {
+      border-color: rgba(255, 255, 255, 0.45);
+    }
+    textarea { min-height: 70px; resize: vertical; }
+
+    /* Switch */
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 48px;
+      height: 28px;
+      flex: 0 0 48px;
+    }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background: #27272F;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      transition: 0.2s;
+    }
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 20px;
+      width: 20px;
+      left: 3px;
+      top: 3px;
+      background: #E4E4E7;
+      border-radius: 50%;
+      transition: 0.2s;
+    }
+    .switch input:checked + .slider {
+      background: var(--red);
+      border-color: var(--red);
+    }
+    .switch input:checked + .slider:before {
+      transform: translateX(20px);
+      background: #FFF;
+    }
+
+    /* Live Preview */
+    .preview-box {
+      margin-top: 12px;
+      padding: 11px 12px;
+      border-radius: 12px;
+      background: #0D0D11;
+      border: 1px dashed var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .preview-pill {
+      display: inline-block;
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: rgba(245, 196, 81, 0.16);
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+    .preview-cta {
+      background: var(--white);
+      color: #09090B;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    .release-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .release-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 12.5px;
+    }
+
+    /* Sticky Save Bar */
+    .save-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 40;
+      background: rgba(14, 14, 18, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
+      padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    }
+    .save-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .save-status {
+      flex: 1;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .save-btn {
+      width: auto;
+      min-width: 170px;
+      padding: 12px 18px;
+    }
+    .err-text { color: #FCA5A5; font-size: 12.5px; margin-top: 8px; }
+    .ok-text { color: #86EFAC; }
+    @media (max-width: 520px) {
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+      .quick-grid, .field-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">
+          <svg width="20" height="20" viewBox="0 0 64 64" fill="none">
+            <path d="M15 12L24.5 25.5V52H15V12Z" fill="#9B060D"/>
+            <path d="M39.5 12H49V52L39.5 38.5V12Z" fill="#9B060D"/>
+            <path d="M15 12H24.5L49 52H39.5L15 12Z" fill="#E50914"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">CineNova <span class="badge">ADMIN</span></div>
+        </div>
+      </div>
+      <div class="top-actions hidden" id="header-actions">
+        <button class="btn-ghost" type="button" id="refresh-btn">Refresh</button>
+        <button class="btn-ghost" type="button" id="logout-btn">Sign Out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- Login View -->
+    <section id="login-view" class="login-box">
+      <h1>Admin Sign In</h1>
+      <p>Enter your private GitHub Access Token to unlock the CineNova live dashboard. It stays saved only inside your browser on this phone.</p>
+      <div class="field">
+        <label class="lbl" for="token-input">Admin Access Token</label>
+        <input type="password" id="token-input" placeholder="ghp_..." autocomplete="off" />
+      </div>
+      <button class="btn-primary" type="button" id="login-btn">Unlock Admin Panel</button>
+      <div class="err-text hidden" id="login-err"></div>
+    </section>
+
+    <!-- Dashboard View -->
+    <section id="dash-view" class="hidden">
+      <!-- Live Stats -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Total Downloads</div>
+          <div class="stat-value" id="stat-total-dl">—</div>
+          <div class="stat-sub">All APK releases</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Latest Release</div>
+          <div class="stat-value" id="stat-latest-ver">—</div>
+          <div class="stat-sub" id="stat-latest-size">Loading…</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">App Status</div>
+          <div class="stat-value" id="stat-app-status">Live</div>
+          <div class="stat-sub" id="stat-config-ver">config.json synced</div>
+        </div>
+      </div>
+
+      <!-- Firebase & App Shortcuts -->
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">Live Analytics & Push Shortcuts</div>
+            <div class="card-desc">Open Firebase Console tools &amp; official download links</div>
+          </div>
+        </div>
+        <div class="quick-grid">
+          <a class="quick-btn" target="_blank" rel="noopener" href="https://console.firebase.google.com/project/cine-nova-14434/analytics/realtime">
+            <span class="quick-dot" style="background: var(--green);"></span>
+            <span>Realtime Online Users</span>
+          </a>
+          <a class="quick-btn" target="_blank" rel="noopener" href="https://console.firebase.google.com/project/cine-nova-14434/messaging">
+            <span class="quick-dot" style="background: var(--red);"></span>
+            <span>Send Push Alert (FCM)</span>
+          </a>
+          <a class="quick-btn" target="_blank" rel="noopener" href="https://console.firebase.google.com/project/cine-nova-14434/analytics/app/android:com.aistudio.cinepulse.kxmrvq/overview">
+            <span class="quick-dot" style="background: var(--gold);"></span>
+            <span>Analytics Overview</span>
+          </a>
+          <button class="quick-btn" type="button" id="copy-share-btn">
+            <span class="quick-dot" style="background: #60A5FA;"></span>
+            <span>Copy Official Download Link</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- In-App Notice Banner -->
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">In-App Notice &amp; Telegram Banner</div>
+            <div class="card-desc">Shows at the top of CineNova Home screen</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="noticeEnabled" />
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label class="lbl" for="noticeTitle">Notice Title</label>
+            <input type="text" id="noticeTitle" placeholder="CineNova Update" />
+          </div>
+          <div class="field">
+            <label class="lbl" for="noticeActionLabel">Button Text</label>
+            <input type="text" id="noticeActionLabel" placeholder="Join Telegram" />
+          </div>
+        </div>
+        <div class="field">
+          <label class="lbl" for="noticeMessage">Notice Message</label>
+          <textarea id="noticeMessage" placeholder="New 2026 HD movies added daily! Join our official channel for updates."></textarea>
+        </div>
+        <div class="field">
+          <label class="lbl" for="noticeActionUrl">Button HTTPS URL</label>
+          <input type="url" id="noticeActionUrl" placeholder="https://t.me/yourchannel" />
+        </div>
+        <div class="preview-box" id="notice-preview">
+          <div>
+            <div style="font-size:13px;font-weight:700;" id="np-title">Notice Preview</div>
+            <div style="font-size:11.5px;color:var(--muted);" id="np-msg">Message appears here</div>
+          </div>
+          <span class="preview-cta" id="np-cta">Open</span>
+        </div>
+      </div>
+
+      <!-- Home Sponsor / Promo Ad Banner -->
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">Home Sponsor / Ad Promo Card</div>
+            <div class="card-desc">Monetized partner banner or promo card inside Home</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="sponsorEnabled" />
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label class="lbl" for="sponsorBadge">Badge Tag</label>
+            <input type="text" id="sponsorBadge" placeholder="SPONSORED" />
+          </div>
+          <div class="field">
+            <label class="lbl" for="sponsorActionLabel">Button Text</label>
+            <input type="text" id="sponsorActionLabel" placeholder="Visit" />
+          </div>
+        </div>
+        <div class="field">
+          <label class="lbl" for="sponsorTitle">Sponsor Headline</label>
+          <input type="text" id="sponsorTitle" placeholder="Try XYZ VPN / Partner Offer" />
+        </div>
+        <div class="field">
+          <label class="lbl" for="sponsorSubtitle">Short Subtitle</label>
+          <input type="text" id="sponsorSubtitle" placeholder="Fast streaming &amp; exclusive offer for CineNova users" />
+        </div>
+        <div class="field">
+          <label class="lbl" for="sponsorUrl">Target HTTPS Link</label>
+          <input type="url" id="sponsorUrl" placeholder="https://example.com" />
+        </div>
+        <div class="preview-box" id="sponsor-preview">
+          <div>
+            <span class="preview-pill" id="sp-badge">SPONSORED</span>
+            <div style="font-size:13px;font-weight:700;" id="sp-title">Sponsor Headline</div>
+            <div style="font-size:11.5px;color:var(--muted);" id="sp-sub">Subtitle preview</div>
+          </div>
+          <span class="preview-cta" id="sp-cta">Open</span>
+        </div>
+      </div>
+
+      <!-- Maintenance, Updates & Support -->
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">Maintenance Mode &amp; App Controls</div>
+            <div class="card-desc">Lock app during server upgrades, force update, or set support link</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="maintenanceMode" />
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div class="field">
+          <label class="lbl" for="maintenanceTitle">Maintenance Title</label>
+          <input type="text" id="maintenanceTitle" placeholder="Server Upgrade in Progress" />
+        </div>
+        <div class="field">
+          <label class="lbl" for="maintenanceMessage">Maintenance Message</label>
+          <textarea id="maintenanceMessage" placeholder="CineNova is getting faster servers right now. Please try again shortly."></textarea>
+        </div>
+
+        <div class="field-row" style="margin-top:12px;">
+          <div class="field">
+            <label class="lbl" for="defaultSource">Default Catalog Source</label>
+            <select id="defaultSource">
+              <option value="">Auto (Dual-Site)</option>
+              <option value="all">All Sources</option>
+              <option value="moviebox">MovieBox Only</option>
+              <option value="movielinkbd">MovieLinkBD Only</option>
+            </select>
+          </div>
+          <div class="field" style="display:flex;align-items:center;justify-content:space-between;background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin-top:20px;">
+            <span style="font-size:13px;font-weight:600;">Force Update</span>
+            <label class="switch">
+              <input type="checkbox" id="forceUpdate" />
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="field-row" style="margin-top:8px;">
+          <div class="field">
+            <label class="lbl" for="supportLabel">Community Button Label</label>
+            <input type="text" id="supportLabel" placeholder="Join Telegram Channel" />
+          </div>
+          <div class="field">
+            <label class="lbl" for="supportUrl">Official Community / Share URL</label>
+            <input type="url" id="supportUrl" placeholder="https://adriyanmimu-tech.github.io/CineNova-Releases/" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Release Download Breakdown -->
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">Recent APK Releases</div>
+            <div class="card-desc">Live download counter per version</div>
+          </div>
+        </div>
+        <div class="release-list" id="release-list">
+          <div class="release-item"><span>Loading releases…</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Sticky Save Footer -->
+  <div class="save-bar hidden" id="save-bar">
+    <div class="save-inner">
+      <div class="save-status" id="save-status">Ready • Loaded live config.json</div>
+      <button class="btn-primary save-btn" type="button" id="publish-btn">Publish Changes</button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var REPO = 'adriyanmimu-tech/CineNova-Releases';
+      var STORAGE_KEY = 'cinenova_admin_pat_v1';
+      var currentConfig = {};
+      var currentConfigSha = '';
+      var authToken = '';
+
+      function $(id) { return document.getElementById(id); }
+
+      function setStatus(msg, ok) {
+        var el = $('save-status');
+        el.textContent = msg;
+        el.className = 'save-status' + (ok ? ' ok-text' : '');
+      }
+
+      async function ghApi(method, path, body) {
+        var res = await fetch('https://api.github.com' + path, {
+          method: method,
+          headers: {
+            'Authorization': 'Bearer ' + authToken,
+            'Accept': 'application/vnd.github+json',
+            'Content-Type': 'application/json'
+          },
+          body: body ? JSON.stringify(body) : undefined
+        });
+        var text = await res.text();
+        var data = text ? JSON.parse(text) : {};
+        if (!res.ok) {
+          throw new Error(data.message || ('GitHub HTTP ' + res.status));
+        }
+        return data;
+      }
+
+      function decodeB64Utf8(b64) {
+        var bin = atob(b64.replace(/\s+/g, ''));
+        var bytes = new Uint8Array(bin.length);
+        for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return new TextDecoder('utf-8').decode(bytes);
+      }
+
+      function encodeB64Utf8(str) {
+        var bytes = new TextEncoder().encode(str);
+        var bin = '';
+        for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+        return btoa(bin);
+      }
+
+      function updatePreviews() {
+        var nOn = $('noticeEnabled').checked;
+        $('notice-preview').style.opacity = nOn ? '1' : '0.45';
+        $('np-title').textContent = $('noticeTitle').value.trim() || 'CineNova Update';
+        $('np-msg').textContent = $('noticeMessage').value.trim() || 'Notice message appears here';
+        $('np-cta').textContent = $('noticeActionLabel').value.trim() || 'Open';
+        $('np-cta').classList.toggle('hidden', !$('noticeActionUrl').value.trim());
+
+        var sOn = $('sponsorEnabled').checked;
+        $('sponsor-preview').style.opacity = sOn ? '1' : '0.45';
+        $('sp-badge').textContent = $('sponsorBadge').value.trim() || 'SPONSORED';
+        $('sp-title').textContent = $('sponsorTitle').value.trim() || 'Sponsor Headline';
+        $('sp-sub').textContent = $('sponsorSubtitle').value.trim() || 'Short description appears here';
+        $('sp-cta').textContent = $('sponsorActionLabel').value.trim() || 'Open';
+
+        var maint = $('maintenanceMode').checked;
+        $('stat-app-status').textContent = maint ? 'Maint.' : 'Live';
+        $('stat-app-status').style.color = maint ? '#FCA5A5' : '#86EFAC';
+      }
+
+      function populateForm(cfg) {
+        currentConfig = cfg || {};
+        $('noticeEnabled').checked = !!cfg.noticeEnabled;
+        $('noticeTitle').value = cfg.noticeTitle || '';
+        $('noticeMessage').value = cfg.noticeMessage || '';
+        $('noticeActionLabel').value = cfg.noticeActionLabel || '';
+        $('noticeActionUrl').value = cfg.noticeActionUrl || '';
+
+        $('sponsorEnabled').checked = !!cfg.sponsorEnabled;
+        $('sponsorBadge').value = cfg.sponsorBadge || 'SPONSORED';
+        $('sponsorTitle').value = cfg.sponsorTitle || '';
+        $('sponsorSubtitle').value = cfg.sponsorSubtitle || '';
+        $('sponsorActionLabel').value = cfg.sponsorActionLabel || 'Open';
+        $('sponsorUrl').value = cfg.sponsorUrl || '';
+
+        $('maintenanceMode').checked = !!cfg.maintenanceMode;
+        $('maintenanceTitle').value = cfg.maintenanceTitle || '';
+        $('maintenanceMessage').value = cfg.maintenanceMessage || '';
+        $('forceUpdate').checked = !!cfg.forceUpdate;
+        $('defaultSource').value = cfg.defaultSource || '';
+        $('supportLabel').value = cfg.supportLabel || '';
+        $('supportUrl').value = cfg.supportUrl || '';
+
+        $('stat-config-ver').textContent = 'Live config v' + (cfg.latestVersionName || '1.0');
+        updatePreviews();
+      }
+
+      async function loadDashboardData() {
+        setStatus('Syncing latest stats & config…', false);
+        try {
+          var results = await Promise.all([
+            ghApi('GET', '/repos/' + REPO + '/contents/config.json'),
+            ghApi('GET', '/repos/' + REPO + '/releases?per_page=30')
+          ]);
+          var fileMeta = results[0];
+          var releases = Array.isArray(results[1]) ? results[1] : [];
+
+          currentConfigSha = fileMeta.sha || '';
+          var cfg = JSON.parse(decodeB64Utf8(fileMeta.content || ''));
+          populateForm(cfg);
+
+          var totalDl = 0;
+          releases.forEach(function (rel) {
+            (rel.assets || []).forEach(function (a) {
+              totalDl += (a.download_count || 0);
+            });
+          });
+          $('stat-total-dl').textContent = totalDl.toLocaleString();
+
+          var latest = releases[0];
+          if (latest) {
+            var apk = (latest.assets || []).find(function (a) { return (a.name || '').endsWith('.apk'); });
+            $('stat-latest-ver').textContent = latest.tag_name || '—';
+            $('stat-latest-size').textContent = apk ? ((apk.size / 1048576).toFixed(1) + ' MB • ' + apk.download_count + ' DL') : 'Ready';
+          }
+
+          var listEl = $('release-list');
+          listEl.innerHTML = '';
+          releases.slice(0, 8).forEach(function (rel) {
+            var dl = 0;
+            (rel.assets || []).forEach(function (a) { dl += (a.download_count || 0); });
+            var row = document.createElement('div');
+            row.className = 'release-item';
+            var left = document.createElement('span');
+            left.innerHTML = '<strong>' + (rel.tag_name || '') + '</strong>';
+            var right = document.createElement('span');
+            right.style.color = 'var(--muted)';
+            right.textContent = dl + ' downloads';
+            row.appendChild(left);
+            row.appendChild(right);
+            listEl.appendChild(row);
+          });
+
+          setStatus('Synced • Ready to edit', true);
+        } catch (err) {
+          setStatus('Sync error: ' + err.message, false);
+        }
+      }
+
+      async function verifyAndEnter(token) {
+        authToken = (token || '').trim();
+        if (!authToken) {
+          $('login-err').textContent = 'Please paste your Admin Access Token.';
+          $('login-err').classList.remove('hidden');
+          return;
+        }
+        $('login-btn').disabled = true;
+        $('login-btn').textContent = 'Verifying…';
+        $('login-err').classList.add('hidden');
+        try {
+          var repoInfo = await ghApi('GET', '/repos/' + REPO);
+          if (!repoInfo.permissions || !repoInfo.permissions.push) {
+            throw new Error('This token does not have admin write permission on CineNova.');
+          }
+          localStorage.setItem(STORAGE_KEY, authToken);
+          $('login-view').classList.add('hidden');
+          $('dash-view').classList.remove('hidden');
+          $('header-actions').classList.remove('hidden');
+          $('save-bar').classList.remove('hidden');
+          await loadDashboardData();
+        } catch (err) {
+          localStorage.removeItem(STORAGE_KEY);
+          $('login-err').textContent = 'Login failed: ' + err.message;
+          $('login-err').classList.remove('hidden');
+        } finally {
+          $('login-btn').disabled = false;
+          $('login-btn').textContent = 'Unlock Admin Panel';
+        }
+      }
+
+      async function publishConfig() {
+        var btn = $('publish-btn');
+        btn.disabled = true;
+        btn.textContent = 'Publishing…';
+        setStatus('Saving changes to live config.json…', false);
+        try {
+          // Always re-fetch latest sha so CI version bumps never conflict
+          var latestMeta = await ghApi('GET', '/repos/' + REPO + '/contents/config.json');
+          var baseCfg = JSON.parse(decodeB64Utf8(latestMeta.content || '{}'));
+
+          var updated = Object.assign({}, baseCfg, {
+            noticeEnabled: $('noticeEnabled').checked,
+            noticeTitle: $('noticeTitle').value.trim() || 'CineNova Update',
+            noticeMessage: $('noticeMessage').value.trim(),
+            noticeActionLabel: $('noticeActionLabel').value.trim(),
+            noticeActionUrl: $('noticeActionUrl').value.trim(),
+            sponsorEnabled: $('sponsorEnabled').checked,
+            sponsorBadge: $('sponsorBadge').value.trim() || 'SPONSORED',
+            sponsorTitle: $('sponsorTitle').value.trim(),
+            sponsorSubtitle: $('sponsorSubtitle').value.trim(),
+            sponsorActionLabel: $('sponsorActionLabel').value.trim() || 'Open',
+            sponsorUrl: $('sponsorUrl').value.trim(),
+            maintenanceMode: $('maintenanceMode').checked,
+            maintenanceTitle: $('maintenanceTitle').value.trim() || 'Server Upgrade in Progress',
+            maintenanceMessage: $('maintenanceMessage').value.trim(),
+            forceUpdate: $('forceUpdate').checked,
+            defaultSource: $('defaultSource').value,
+            supportLabel: $('supportLabel').value.trim() || 'Official Download Page',
+            supportUrl: $('supportUrl').value.trim()
+          });
+
+          var jsonText = JSON.stringify(updated, null, 2) + '\n';
+          var res = await ghApi('PUT', '/repos/' + REPO + '/contents/config.json', {
+            message: 'Admin Panel update',
+            content: encodeB64Utf8(jsonText),
+            sha: latestMeta.sha,
+            branch: 'main'
+          });
+          currentConfigSha = (res.content && res.content.sha) || latestMeta.sha;
+          currentConfig = updated;
+          setStatus('Published live! Apps update on next open.', true);
+        } catch (err) {
+          setStatus('Publish failed: ' + err.message, false);
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Publish Changes';
+        }
+      }
+
+      $('login-btn').addEventListener('click', function () {
+        verifyAndEnter($('token-input').value);
+      });
+      $('token-input').addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') verifyAndEnter($('token-input').value);
+      });
+      $('refresh-btn').addEventListener('click', loadDashboardData);
+      $('publish-btn').addEventListener('click', publishConfig);
+      $('logout-btn').addEventListener('click', function () {
+        localStorage.removeItem(STORAGE_KEY);
+        authToken = '';
+        $('token-input').value = '';
+        $('dash-view').classList.add('hidden');
+        $('header-actions').classList.add('hidden');
+        $('save-bar').classList.add('hidden');
+        $('login-view').classList.remove('hidden');
+      });
+      $('copy-share-btn').addEventListener('click', function () {
+        var url = 'https://adriyanmimu-tech.github.io/CineNova-Releases/';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(function () {
+            setStatus('Copied official download link!', true);
+          });
+        }
+      });
+
+      [
+        'noticeEnabled', 'noticeTitle', 'noticeMessage', 'noticeActionLabel', 'noticeActionUrl',
+        'sponsorEnabled', 'sponsorBadge', 'sponsorTitle', 'sponsorSubtitle', 'sponsorActionLabel', 'sponsorUrl',
+        'maintenanceMode'
+      ].forEach(function (id) {
+        $(id).addEventListener('input', updatePreviews);
+        $(id).addEventListener('change', updatePreviews);
+      });
+
+      var saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        verifyAndEnter(saved);
+      }
+    })();
+  </script>
+</body>
+</html>
