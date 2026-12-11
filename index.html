@@ -9,6 +9,7 @@
   <meta property="og:title" content="CineNova — Official Android App" />
   <meta property="og:description" content="Stream HD movies, series, Bangla natok & anime with Bangla subtitles, zero clutter, and offline downloads." />
   <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://adriyanmimu-tech.github.io/CineNova-Releases/screenshots/player-controls.jpg" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23141418'/%3E%3Cpath d='M16 13L25 26V51H16Z' fill='%239B060D'/%3E%3Cpath d='M39 13H48V51L39 38Z' fill='%239B060D'/%3E%3Cpath d='M16 13H25L48 51H39Z' fill='%23E50914'/%3E%3C/svg%3E" />
   <style>
     :root {
@@ -168,142 +169,167 @@
     .sec-title { font-size: 17px; font-weight: 800; letter-spacing: -0.3px; }
     .sec-sub { font-size: 12px; color: var(--muted); }
 
-    /* Screen Previews Carousel */
+    /* Screen Previews Carousel (Real App Screenshots) */
     .preview-track {
       display: flex;
-      gap: 12px;
+      gap: 14px;
       overflow-x: auto;
-      padding-bottom: 8px;
+      padding: 4px 2px 10px;
       scroll-snap-type: x mandatory;
       -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
     }
     .preview-track::-webkit-scrollbar { display: none; }
     .phone-frame {
-      flex: 0 0 220px;
+      flex: 0 0 212px;
       scroll-snap-align: start;
-      background: #0B0B0F;
+      background: linear-gradient(180deg, #141419 0%, #0A0A0D 100%);
       border: 1.5px solid var(--border-strong);
-      border-radius: 24px;
-      padding: 10px;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+      border-radius: 26px;
+      padding: 9px 9px 11px;
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.58);
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 9px;
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.16s ease;
+      -webkit-tap-highlight-color: transparent;
     }
+    .phone-frame:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+    .phone-frame:active { transform: scale(0.985); }
     .phone-notch {
-      width: 56px;
+      width: 52px;
       height: 5px;
       border-radius: 99px;
       background: #27272F;
-      margin: 2px auto 2px;
+      margin: 2px auto 0;
     }
-    .screen-ui {
-      background: #09090B;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 10px;
-      height: 295px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+    .screen-shot-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 9 / 19;
+      border-radius: 17px;
       overflow: hidden;
+      border: 1px solid var(--border);
+      background: #09090B;
+    }
+    .screen-shot-wrap img {
+      position: absolute;
+      left: 0;
+      top: -4.2%;
+      width: 100%;
+      height: 104.2%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+    .screen-badge {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      background: rgba(9, 9, 11, 0.78);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #FAFAFA;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 7px;
+      border-radius: 999px;
+      pointer-events: none;
     }
     .screen-cap {
       text-align: center;
-      padding: 2px 4px 4px;
+      padding: 0 4px 2px;
     }
     .screen-cap strong { display: block; font-size: 13px; color: var(--text); }
     .screen-cap span { font-size: 11px; color: var(--muted); }
 
-    /* Mockup UI pieces */
-    .mk-top { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; }
-    .mk-logo {
-      width: 18px; height: 18px; border-radius: 5px; background: #191920;
-      display: flex; align-items: center; justify-content: center;
-      color: var(--red); font-weight: 900; font-size: 11px;
+    /* Screenshot Lightbox Modal */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(5, 5, 7, 0.92);
+      backdrop-filter: blur(10px);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 16px;
     }
-    .mk-search {
-      flex: 1; height: 18px; border-radius: 6px; background: #191920;
-      border: 1px solid var(--border); font-size: 9px; color: var(--muted);
-      display: flex; align-items: center; padding: 0 7px;
+    .lightbox.open { display: flex; }
+    .lb-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background: rgba(255, 255, 255, 0.08);
+      color: #FFF;
+      font-size: 19px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
-    .mk-hero {
-      height: 116px; border-radius: 11px;
-      background: linear-gradient(150deg, #3A0A12 0%, #171722 55%, #0B0B0F 100%);
-      border: 1px solid var(--border); padding: 10px;
-      display: flex; flex-direction: column; justify-content: flex-end; gap: 4px;
+    .lb-stage {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      max-width: 100%;
     }
-    .mk-tag {
-      display: inline-block; width: fit-content; font-size: 8px; font-weight: 800;
-      padding: 2px 6px; border-radius: 99px; background: var(--red); color: #FFF;
+    .lb-nav {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background: rgba(255, 255, 255, 0.08);
+      color: #FFF;
+      font-size: 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 38px;
     }
-    .mk-hero h4 { font-size: 13px; font-weight: 800; line-height: 1.1; }
-    .mk-btns { display: flex; gap: 5px; margin-top: 2px; }
-    .mk-btn-w {
-      background: #FFF; color: #09090B; font-size: 9px; font-weight: 800;
-      padding: 4px 9px; border-radius: 6px;
+    .lb-phone {
+      width: min(320px, 68vw);
+      background: #0F0F13;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 28px;
+      padding: 10px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.85);
     }
-    .mk-btn-g {
-      background: rgba(255,255,255,0.14); color: #FFF; font-size: 9px; font-weight: 700;
-      padding: 4px 8px; border-radius: 6px;
+    .lb-img-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 9 / 19;
+      max-height: 70vh;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #09090B;
     }
-    .mk-row-lbl { font-size: 10px; font-weight: 700; margin: 8px 0 5px; color: #E4E4E7; }
-    .mk-posters { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-    .mk-poster {
-      height: 78px; border-radius: 7px; padding: 5px;
-      border: 1px solid var(--border); display: flex; flex-direction: column; justify-content: space-between;
+    .lb-img-wrap img {
+      position: absolute;
+      left: 0;
+      top: -4.2%;
+      width: 100%;
+      height: 104.2%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
     }
-    .mk-rank {
-      font-size: 8.5px; font-weight: 800; padding: 1px 5px; border-radius: 4px;
-      background: var(--gold); color: #09090B; width: fit-content;
+    .lb-caption {
+      text-align: center;
+      margin-top: 14px;
     }
-    .mk-p-name { font-size: 8px; font-weight: 700; color: #FFF; line-height: 1.15; }
-    .mk-nav {
-      display: flex; justify-content: space-around; padding-top: 6px;
-      border-top: 1px solid var(--border); font-size: 8.5px; color: var(--dim);
-    }
-    .mk-nav span.act { color: #FFF; font-weight: 700; }
-
-    /* Player Mockup */
-    .mk-video {
-      height: 132px; border-radius: 10px;
-      background: radial-gradient(circle at 50% 42%, #242638 0%, #09090B 78%);
-      border: 1px solid var(--border); padding: 8px;
-      display: flex; flex-direction: column; justify-content: space-between;
-    }
-    .mk-v-top { display: flex; justify-content: space-between; font-size: 8.5px; color: #E4E4E7; }
-    .mk-v-mid { display: flex; justify-content: center; gap: 14px; align-items: center; }
-    .mk-play-circle {
-      width: 28px; height: 28px; border-radius: 50%; background: rgba(255,255,255,0.92);
-      color: #09090B; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 11px;
-    }
-    .mk-sub-pill {
-      margin: 0 auto; background: rgba(9,9,11,0.85); border: 1px solid var(--border-strong);
-      border-radius: 6px; padding: 3px 8px; font-size: 9px; font-weight: 700; color: #FFF;
-    }
-    .mk-seek { height: 3px; background: rgba(255,255,255,0.2); border-radius: 99px; overflow: hidden; }
-    .mk-seek > i { display: block; width: 46%; height: 100%; background: var(--red); }
-    .mk-chips { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 8px; }
-    .mk-chip {
-      font-size: 8.5px; font-weight: 600; padding: 4px 7px; border-radius: 7px;
-      background: var(--surface-2); border: 1px solid var(--border); color: #E4E4E7;
-    }
-    .mk-chip.on { background: #FFF; color: #09090B; font-weight: 800; }
-
-    /* Downloads / Audio Mockup */
-    .mk-dl-item {
-      display: flex; align-items: center; gap: 8px; padding: 7px;
-      border-radius: 10px; background: var(--surface); border: 1px solid var(--border);
-    }
-    .mk-dl-art {
-      width: 34px; height: 42px; border-radius: 6px; flex: 0 0 34px;
-      background: linear-gradient(135deg, #2B1018, #141828);
-      display: flex; align-items: center; justify-content: center; font-size: 12px;
-    }
-    .mk-dl-info { flex: 1; min-width: 0; }
-    .mk-dl-info strong { display: block; font-size: 9.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .mk-dl-info span { font-size: 8px; color: var(--green); font-weight: 600; }
+    .lb-caption strong { display: block; font-size: 15px; color: #FFF; }
+    .lb-caption span { font-size: 12.5px; color: var(--muted); }
 
     /* Feature Grid & Details */
     .grid {
@@ -473,180 +499,83 @@
       </div>
     </section>
 
-    <!-- Interactive App Screen Previews -->
+    <!-- Real App Screen Previews -->
     <div class="sec-head">
       <div class="sec-title">Inside CineNova</div>
-      <div class="sec-sub">Swipe screens →</div>
+      <div class="sec-sub">Tap to zoom · Swipe →</div>
     </div>
-    <section class="preview-track" aria-label="App Screen Previews">
-      <!-- Screen 1: Home -->
-      <div class="phone-frame">
+    <section class="preview-track" aria-label="CineNova App Screenshots">
+      <button type="button" class="phone-frame" data-shot="./screenshots/player-controls.jpg" data-title="Pro Cinema Player" data-sub="720p/1080p stream, -10s/+10s, PiP &amp; Lock mode">
         <div class="phone-notch"></div>
-        <div class="screen-ui">
-          <div>
-            <div class="mk-top">
-              <div class="mk-logo">N</div>
-              <div class="mk-search">Search movies, anime, natok…</div>
-            </div>
-            <div class="mk-hero">
-              <span class="mk-tag">NEW 2026 • ★ 8.9</span>
-              <h4>Cinema Spotlight</h4>
-              <div class="mk-btns">
-                <span class="mk-btn-w">▶ Play HD</span>
-                <span class="mk-btn-g">+ My List</span>
-              </div>
-            </div>
-            <div class="mk-row-lbl">New Releases 2026</div>
-            <div class="mk-posters">
-              <div class="mk-poster" style="background:linear-gradient(160deg,#1F2A44,#0F131E);">
-                <span class="mk-rank">#1</span>
-                <span class="mk-p-name">Action Hits</span>
-              </div>
-              <div class="mk-poster" style="background:linear-gradient(160deg,#3E1420,#140B10);">
-                <span class="mk-rank">#2</span>
-                <span class="mk-p-name">Top Anime</span>
-              </div>
-              <div class="mk-poster" style="background:linear-gradient(160deg,#1A3229,#0B1411);">
-                <span class="mk-rank">#3</span>
-                <span class="mk-p-name">Bangla Cinema</span>
-              </div>
-            </div>
-          </div>
-          <div class="mk-nav">
-            <span class="act">Home</span><span>Explore</span><span>Shorts</span><span>Vault</span><span>Me</span>
-          </div>
+        <div class="screen-shot-wrap">
+          <img src="./screenshots/player-controls.jpg" alt="CineNova video player controls in action" loading="lazy" />
+          <span class="screen-badge">1 / 6</span>
         </div>
         <div class="screen-cap">
-          <strong>Cinema OLED Home</strong>
-          <span>2026 Releases, Top 10 &amp; Anime</span>
+          <strong>Pro Cinema Player</strong>
+          <span>-10s / +10s, PiP &amp; Screen Lock</span>
         </div>
-      </div>
+      </button>
 
-      <!-- Screen 2: Player + Bangla Subtitle -->
-      <div class="phone-frame">
+      <button type="button" class="phone-frame" data-shot="./screenshots/detail-stream.jpg" data-title="HD Quality &amp; বাংলা Subtitles" data-sub="Instant quality picker, audio dubs &amp; CC: বাংলা">
         <div class="phone-notch"></div>
-        <div class="screen-ui">
-          <div>
-            <div class="mk-video">
-              <div class="mk-v-top"><span>‹ Back</span><span>720p HD • PiP</span></div>
-              <div class="mk-v-mid">
-                <span style="font-size:9px;color:#A1A1AA;">-10s</span>
-                <div class="mk-play-circle">▶</div>
-                <span style="font-size:9px;color:#A1A1AA;">+10s</span>
-              </div>
-              <div style="display:flex;flex-direction:column;gap:5px;">
-                <div class="mk-sub-pill">তুমি কি প্রস্তুত? (বাংলা সাবটাইটেল)</div>
-                <div class="mk-seek"><i></i></div>
-              </div>
-            </div>
-            <div class="mk-row-lbl">Instant Stream Controls</div>
-            <div class="mk-chips">
-              <span class="mk-chip on">CC: বাংলা</span>
-              <span class="mk-chip">Skip Intro</span>
-              <span class="mk-chip">Speed 1.5x</span>
-              <span class="mk-chip">PiP Mode</span>
-              <span class="mk-chip">Download MP4</span>
-              <span class="mk-chip">Sleep Timer</span>
-            </div>
-          </div>
-          <div class="mk-nav">
-            <span>Swipes: Brightness / Volume / 2x Hold</span>
-          </div>
+        <div class="screen-shot-wrap">
+          <img src="./screenshots/detail-stream.jpg" alt="CineNova movie detail screen with 720p and Bangla subtitles" loading="lazy" />
+          <span class="screen-badge">2 / 6</span>
         </div>
         <div class="screen-cap">
-          <strong>Pro Player + বাংলা Sub</strong>
-          <span>120MB Cache &amp; Custom Subtitles</span>
+          <strong>HD &amp; বাংলা Subtitles</strong>
+          <span>720p/1080p, Dub &amp; Episode Picker</span>
         </div>
-      </div>
+      </button>
 
-      <!-- Screen 3: Anime & Bangla Natok -->
-      <div class="phone-frame">
+      <button type="button" class="phone-frame" data-shot="./screenshots/explore-search.jpg" data-title="Smart Explore &amp; Charts" data-sub="Trending Searches, Movie, Series, Anime &amp; Drama ranks">
         <div class="phone-notch"></div>
-        <div class="screen-ui">
-          <div>
-            <div class="mk-top">
-              <div class="mk-search">Movies · Series · Anime · Natok</div>
-            </div>
-            <div class="mk-chips" style="margin-top:0;margin-bottom:8px;">
-              <span class="mk-chip on">Anime</span>
-              <span class="mk-chip">K-Drama</span>
-              <span class="mk-chip">Bangla Natok</span>
-              <span class="mk-chip">Bollywood</span>
-            </div>
-            <div class="mk-posters">
-              <div class="mk-poster" style="background:linear-gradient(160deg,#3B1B4A,#120B1A);">
-                <span class="mk-rank">9.1</span>
-                <span class="mk-p-name">Solo Leveling</span>
-              </div>
-              <div class="mk-poster" style="background:linear-gradient(160deg,#1B334A,#0B141D);">
-                <span class="mk-rank">8.8</span>
-                <span class="mk-p-name">My Hero Acad.</span>
-              </div>
-              <div class="mk-poster" style="background:linear-gradient(160deg,#442514,#190E08);">
-                <span class="mk-rank">NEW</span>
-                <span class="mk-p-name">Eid Natok</span>
-              </div>
-              <div class="mk-poster" style="background:linear-gradient(160deg,#1F3B2C,#0C1812);">
-                <span class="mk-rank">8.6</span>
-                <span class="mk-p-name">K-Drama Hits</span>
-              </div>
-              <div class="mk-poster" style="background:linear-gradient(160deg,#3D1820,#17090D);">
-                <span class="mk-rank">HD</span>
-                <span class="mk-p-name">Kolkata Bangla</span>
-              </div>
-              <div class="mk-poster" style="background:linear-gradient(160deg,#25283D,#0E1019);">
-                <span class="mk-rank">HD</span>
-                <span class="mk-p-name">Live Sports</span>
-              </div>
-            </div>
-          </div>
-          <div class="mk-nav">
-            <span>Home</span><span class="act">Explore</span><span>Shorts</span><span>Vault</span><span>Me</span>
-          </div>
+        <div class="screen-shot-wrap">
+          <img src="./screenshots/explore-search.jpg" alt="CineNova Explore search and trending charts screen" loading="lazy" />
+          <span class="screen-badge">3 / 6</span>
         </div>
         <div class="screen-cap">
-          <strong>All Categories in 1 App</strong>
-          <span>Anime, K-Drama, Natok &amp; Sports</span>
+          <strong>Explore &amp; Top Charts</strong>
+          <span>Trending Search, Anime &amp; K-Drama</span>
         </div>
-      </div>
+      </button>
 
-      <!-- Screen 4: Offline Vault & Screen-Off Audio -->
-      <div class="phone-frame">
+      <button type="button" class="phone-frame" data-shot="./screenshots/shorts-feed.jpg" data-title="Shorts &amp; Quick Spotlight" data-sub="Vertical reels &amp; trending clips with 1-tap play">
         <div class="phone-notch"></div>
-        <div class="screen-ui">
-          <div style="display:flex;flex-direction:column;gap:7px;">
-            <div class="mk-row-lbl" style="margin-top:0;">Offline Vault &amp; Background Audio</div>
-            <div class="mk-dl-item">
-              <div class="mk-dl-art">🎬</div>
-              <div class="mk-dl-info">
-                <strong>2026 Action Blockbuster</strong>
-                <span>Downloaded • 720p MP4 • Ready Offline</span>
-              </div>
-            </div>
-            <div class="mk-dl-item">
-              <div class="mk-dl-art">🎧</div>
-              <div class="mk-dl-info">
-                <strong>Trending Romantic Mix</strong>
-                <span>Screen-Off Audio • Lock-Screen Controls</span>
-              </div>
-            </div>
-            <div class="mk-dl-item">
-              <div class="mk-dl-art">⚡</div>
-              <div class="mk-dl-info">
-                <strong>In-App Auto Updater</strong>
-                <span>1-Tap Update • Keeps Watchlist &amp; History</span>
-              </div>
-            </div>
-          </div>
-          <div class="mk-nav">
-            <span>Home</span><span>Explore</span><span>Shorts</span><span class="act">Vault</span><span>Me</span>
-          </div>
+        <div class="screen-shot-wrap">
+          <img src="./screenshots/shorts-feed.jpg" alt="CineNova Shorts tab spotlight and trending clips" loading="lazy" />
+          <span class="screen-badge">4 / 6</span>
         </div>
         <div class="screen-cap">
-          <strong>Offline &amp; Screen-Off</strong>
-          <span>Save MP4s &amp; Listen Locked</span>
+          <strong>Shorts Spotlight</strong>
+          <span>Latest &amp; Hottest Vertical Reels</span>
         </div>
-      </div>
+      </button>
+
+      <button type="button" class="phone-frame" data-shot="./screenshots/offline-vault.jpg" data-title="Offline Download Vault" data-sub="Save MP4 movies &amp; watch anywhere without internet">
+        <div class="phone-notch"></div>
+        <div class="screen-shot-wrap">
+          <img src="./screenshots/offline-vault.jpg" alt="CineNova Offline Vault storage and downloads manager" loading="lazy" />
+          <span class="screen-badge">5 / 6</span>
+        </div>
+        <div class="screen-cap">
+          <strong>Offline Download Vault</strong>
+          <span>Save MP4s &amp; Watch Anywhere</span>
+        </div>
+      </button>
+
+      <button type="button" class="phone-frame" data-shot="./screenshots/profile-library.jpg" data-title="Personal Library &amp; History" data-sub="Watch History, My List, Release Reminders &amp; Settings">
+        <div class="phone-notch"></div>
+        <div class="screen-shot-wrap">
+          <img src="./screenshots/profile-library.jpg" alt="CineNova Me profile tab with Watch History and My List" loading="lazy" />
+          <span class="screen-badge">6 / 6</span>
+        </div>
+        <div class="screen-cap">
+          <strong>Library &amp; Watch History</strong>
+          <span>Resume Sync, My List &amp; Reminders</span>
+        </div>
+      </button>
     </section>
 
     <div class="sec-head">
@@ -752,6 +681,69 @@
           }
         })
         .catch(function () {});
+    })();
+  </script>
+  <!-- Screenshot Lightbox -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot Preview">
+    <button type="button" class="lb-close" id="lb-close" aria-label="Close">✕</button>
+    <div class="lb-stage">
+      <button type="button" class="lb-nav" id="lb-prev" aria-label="Previous screenshot">‹</button>
+      <div class="lb-phone">
+        <div class="lb-img-wrap">
+          <img id="lb-img" src="" alt="CineNova screenshot preview" />
+        </div>
+      </div>
+      <button type="button" class="lb-nav" id="lb-next" aria-label="Next screenshot">›</button>
+    </div>
+    <div class="lb-caption">
+      <strong id="lb-title"></strong>
+      <span id="lb-sub"></span>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var frames = Array.prototype.slice.call(document.querySelectorAll('.phone-frame[data-shot]'));
+      var lb = document.getElementById('lightbox');
+      var lbImg = document.getElementById('lb-img');
+      var lbTitle = document.getElementById('lb-title');
+      var lbSub = document.getElementById('lb-sub');
+      var idx = 0;
+
+      function showAt(i) {
+        if (!frames.length) return;
+        idx = (i + frames.length) % frames.length;
+        var el = frames[idx];
+        lbImg.src = el.getAttribute('data-shot');
+        lbTitle.textContent = el.getAttribute('data-title') || '';
+        lbSub.textContent = el.getAttribute('data-sub') || '';
+        lb.classList.add('open');
+      }
+
+      frames.forEach(function (el, i) {
+        el.addEventListener('click', function () { showAt(i); });
+      });
+
+      document.getElementById('lb-close').addEventListener('click', function () {
+        lb.classList.remove('open');
+      });
+      document.getElementById('lb-prev').addEventListener('click', function (e) {
+        e.stopPropagation();
+        showAt(idx - 1);
+      });
+      document.getElementById('lb-next').addEventListener('click', function (e) {
+        e.stopPropagation();
+        showAt(idx + 1);
+      });
+      lb.addEventListener('click', function (e) {
+        if (e.target === lb) lb.classList.remove('open');
+      });
+      document.addEventListener('keydown', function (e) {
+        if (!lb.classList.contains('open')) return;
+        if (e.key === 'Escape') lb.classList.remove('open');
+        if (e.key === 'ArrowLeft') showAt(idx - 1);
+        if (e.key === 'ArrowRight') showAt(idx + 1);
+      });
     })();
   </script>
 </body>
