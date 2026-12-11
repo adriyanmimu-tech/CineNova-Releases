@@ -16,5 +16,11 @@
   "noticeActionUrl": "",
   "defaultSource": "",
   "supportUrl": "https://adriyanmimu-tech.github.io/CineNova-Releases/",
-  "supportLabel": "Official Download Page"
+  "supportLabel": "Official Download Page",
+  "sponsorEnabled": false,
+  "sponsorBadge": "SPONSORED",
+  "sponsorTitle": "",
+  "sponsorSubtitle": "",
+  "sponsorActionLabel": "Open",
+  "sponsorUrl": ""
 }
