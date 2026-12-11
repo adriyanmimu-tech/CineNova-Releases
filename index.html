@@ -9,7 +9,7 @@
   <meta property="og:title" content="CineNova — Official Android App" />
   <meta property="og:description" content="Stream HD movies, series, Bangla natok & anime with Bangla subtitles, zero clutter, and offline downloads." />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="https://adriyanmimu-tech.github.io/CineNova-Releases/screenshots/promo-catalog.jpg" />
+  <meta property="og:image" content="https://adriyanmimu-tech.github.io/CineNova-Releases/screenshots/home-hero.jpg" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23141418'/%3E%3Cpath d='M16 13L25 26V51H16Z' fill='%239B060D'/%3E%3Cpath d='M39 13H48V51L39 38Z' fill='%239B060D'/%3E%3Cpath d='M16 13H25L48 51H39Z' fill='%23E50914'/%3E%3C/svg%3E" />
   <style>
     :root {
@@ -169,12 +169,12 @@
     .sec-title { font-size: 17px; font-weight: 800; letter-spacing: -0.3px; }
     .sec-sub { font-size: 12px; color: var(--muted); }
 
-    /* Play Store Showcase Carousel (Promo Posters + Real App Screens) */
+    /* Flagship Play Store Showcase Cards (100% Real CineNova Screens) */
     .preview-track {
       display: flex;
       gap: 14px;
       overflow-x: auto;
-      padding: 6px 2px 12px;
+      padding: 6px 2px 14px;
       scroll-snap-type: x mandatory;
       -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
@@ -182,84 +182,124 @@
     .preview-track::-webkit-scrollbar { display: none; }
 
     .poster-card {
-      flex: 0 0 226px;
+      position: relative;
+      flex: 0 0 236px;
       scroll-snap-align: start;
-      background: linear-gradient(180deg, #17171D 0%, #0C0C10 100%);
-      border: 1.5px solid var(--border-strong);
+      background:
+        radial-gradient(240px 150px at 50% 0%, var(--card-glow, rgba(229, 9, 20, 0.24)), transparent 75%),
+        linear-gradient(180deg, #17171E 0%, #0D0D11 60%, #09090B 100%);
+      border: 1.2px solid rgba(255, 255, 255, 0.16);
       border-radius: 26px;
-      padding: 12px 10px 10px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.62);
+      padding: 15px 12px 0;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.10);
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      justify-content: space-between;
+      gap: 12px;
       cursor: pointer;
-      text-align: left;
-      transition: transform 0.16s ease, border-color 0.16s ease;
+      text-align: center;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
       -webkit-tap-highlight-color: transparent;
       overflow: hidden;
     }
+    .poster-card.tone-red { --card-glow: rgba(229, 9, 20, 0.28); }
+    .poster-card.tone-gold { --card-glow: rgba(245, 196, 81, 0.22); }
+    .poster-card.tone-blue { --card-glow: rgba(56, 189, 248, 0.22); }
+    .poster-card.tone-green { --card-glow: rgba(34, 197, 94, 0.22); }
+    .poster-card.tone-white { --card-glow: rgba(255, 255, 255, 0.15); }
+
     .poster-card:hover {
-      transform: translateY(-2px);
+      transform: translateY(-3px);
       border-color: rgba(255, 255, 255, 0.30);
+      box-shadow: 0 24px 52px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.18);
     }
     .poster-card:active { transform: scale(0.985); }
 
-    .poster-card.is-full {
-      padding: 0;
-      gap: 0;
-      background: #09090B;
-    }
     .poster-head {
-      padding: 2px 4px 0;
-      text-align: center;
+      padding: 0 2px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
     }
     .poster-kicker {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
       font-size: 9.5px;
       font-weight: 800;
-      letter-spacing: 0.7px;
+      letter-spacing: 0.75px;
       text-transform: uppercase;
-      color: #FF4D57;
-      margin-bottom: 3px;
+      color: #FFFFFF;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 7px;
+    }
+    .poster-card.tone-red .poster-kicker {
+      background: rgba(229, 9, 20, 0.20);
+      border-color: rgba(229, 9, 20, 0.45);
+      color: #FFD7DA;
+    }
+    .poster-card.tone-gold .poster-kicker {
+      background: rgba(245, 196, 81, 0.16);
+      border-color: rgba(245, 196, 81, 0.40);
+      color: #FDE68A;
+    }
+    .poster-card.tone-green .poster-kicker {
+      background: rgba(34, 197, 94, 0.16);
+      border-color: rgba(34, 197, 94, 0.40);
+      color: #BBF7D0;
+    }
+    .poster-card.tone-blue .poster-kicker {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: rgba(56, 189, 248, 0.38);
+      color: #BAE6FD;
     }
     .poster-head strong {
       display: block;
-      font-size: 14px;
+      font-size: 15.5px;
       font-weight: 800;
-      color: var(--text);
+      letter-spacing: -0.25px;
+      color: #FFFFFF;
       line-height: 1.18;
     }
-    .poster-head span {
+    .poster-head span.sub {
       display: block;
-      font-size: 11px;
-      color: var(--muted);
-      margin-top: 2px;
+      font-size: 11.2px;
+      color: #B4B4BD;
+      margin-top: 3px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      max-width: 100%;
     }
 
     .poster-device {
-      background: #09090B;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 19px;
-      padding: 6px 6px 6px;
-      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.03);
+      background: linear-gradient(180deg, #1E1E26 0%, #0E0E12 100%);
+      border: 1.2px solid rgba(255, 255, 255, 0.20);
+      border-bottom: 0;
+      border-radius: 22px 22px 0 0;
+      padding: 7px 7px 0;
+      box-shadow: 0 -8px 26px rgba(0, 0, 0, 0.65);
+      transform: translateY(2px);
     }
     .phone-notch {
       width: 44px;
       height: 4px;
       border-radius: 99px;
-      background: #27272F;
+      background: rgba(255, 255, 255, 0.16);
       margin: 1px auto 6px;
     }
     .screen-shot-wrap {
       position: relative;
       width: 100%;
-      aspect-ratio: 9 / 17.8;
-      border-radius: 14px;
+      aspect-ratio: 9 / 17.5;
+      border-radius: 15px 15px 0 0;
       overflow: hidden;
       background: #09090B;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-bottom: 0;
     }
     .screen-shot-wrap img {
       position: absolute;
@@ -271,28 +311,13 @@
       object-position: top center;
       display: block;
     }
-    .poster-card.is-full .full-art-wrap {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      min-height: 408px;
-      overflow: hidden;
-      background: #09090B;
-    }
-    .poster-card.is-full .full-art-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-      display: block;
-    }
     .screen-badge {
       position: absolute;
-      bottom: 8px;
-      right: 8px;
-      background: rgba(9, 9, 11, 0.78);
-      backdrop-filter: blur(6px);
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      bottom: 9px;
+      right: 9px;
+      background: rgba(9, 9, 11, 0.82);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
       color: #FAFAFA;
       font-size: 10px;
       font-weight: 700;
@@ -377,11 +402,6 @@
       object-fit: cover;
       object-position: top center;
       display: block;
-    }
-    .lb-img-wrap.no-crop img {
-      top: 0;
-      height: 100%;
-      object-position: center;
     }
     .lb-caption {
       text-align: center;
@@ -558,172 +578,158 @@
       </div>
     </section>
 
-    <!-- Play Store Poster & Screen Previews -->
+    <!-- Real CineNova Play Store Showcase Cards -->
     <div class="sec-head">
       <div class="sec-title">Inside CineNova</div>
       <div class="sec-sub">Tap to zoom · Swipe →</div>
     </div>
-    <section class="preview-track" aria-label="CineNova Posters and App Previews">
-      <button type="button" class="poster-card is-full" data-shot="./screenshots/promo-catalog.jpg" data-crop="none" data-title="Everything You Watch" data-sub="HD Movies • Anime • K-Drama • Live Sports">
-        <div class="full-art-wrap">
-          <img src="./screenshots/promo-catalog.jpg" alt="Everything You Watch — HD Movies • Anime • K-Drama • Live Sports" loading="lazy" />
-          <span class="screen-badge">1 / 12</span>
-        </div>
-      </button>
-
-      <button type="button" class="poster-card" data-shot="./screenshots/home-hero.jpg" data-title="New Releases 2026" data-sub="Instant Hero Play & Fresh Drops">
+    <section class="preview-track" aria-label="CineNova Real App Previews">
+      <button type="button" class="poster-card tone-red" data-shot="./screenshots/home-hero.jpg" data-title="New Releases 2026" data-sub="Instant Hero Play & Fresh Drops">
         <div class="poster-head">
-          <span class="poster-kicker">HOME CINEMA</span>
+          <span class="poster-kicker">CINEMA HOME</span>
           <strong>New Releases 2026</strong>
-          <span>Instant Hero Play & Fresh Drops</span>
+          <span class="sub">Instant Hero Play & Fresh Drops</span>
         </div>
         <div class="poster-device">
           <div class="phone-notch"></div>
           <div class="screen-shot-wrap">
             <img src="./screenshots/home-hero.jpg" alt="New Releases 2026 — Instant Hero Play & Fresh Drops" loading="lazy" />
-            <span class="screen-badge">2 / 12</span>
+            <span class="screen-badge">1 / 10</span>
           </div>
         </div>
       </button>
 
-      <button type="button" class="poster-card is-full" data-shot="./screenshots/promo-home.jpg" data-crop="none" data-title="Trending & Top Picks" data-sub="Clean Apple TV+ / Netflix OLED UI">
-        <div class="full-art-wrap">
-          <img src="./screenshots/promo-home.jpg" alt="Trending & Top Picks — Clean Apple TV+ / Netflix OLED UI" loading="lazy" />
-          <span class="screen-badge">3 / 12</span>
-        </div>
-      </button>
-
-      <button type="button" class="poster-card" data-shot="./screenshots/player-controls.jpg" data-title="Instant Cinema Player" data-sub="-10s / +10s, PiP & Screen Lock">
+      <button type="button" class="poster-card tone-white" data-shot="./screenshots/player-controls.jpg" data-title="Fast Cinema Player" data-sub="-10s / +10s, PiP & Screen Lock">
         <div class="poster-head">
           <span class="poster-kicker">PRO PLAYER</span>
-          <strong>Instant Cinema Player</strong>
-          <span>-10s / +10s, PiP & Screen Lock</span>
+          <strong>Fast Cinema Player</strong>
+          <span class="sub">-10s / +10s, PiP & Screen Lock</span>
         </div>
         <div class="poster-device">
           <div class="phone-notch"></div>
           <div class="screen-shot-wrap">
-            <img src="./screenshots/player-controls.jpg" alt="Instant Cinema Player — -10s / +10s, PiP & Screen Lock" loading="lazy" />
-            <span class="screen-badge">4 / 12</span>
+            <img src="./screenshots/player-controls.jpg" alt="Fast Cinema Player — -10s / +10s, PiP & Screen Lock" loading="lazy" />
+            <span class="screen-badge">2 / 10</span>
           </div>
         </div>
       </button>
 
-      <button type="button" class="poster-card" data-shot="./screenshots/home-trending.jpg" data-title="Top 10 Trending" data-sub="Movies, Web Series & Rankings">
+      <button type="button" class="poster-card tone-gold" data-shot="./screenshots/home-trending.jpg" data-title="Trending Movies & Series" data-sub="Most Watched Ranked Picks">
         <div class="poster-head">
-          <span class="poster-kicker">CHARTS</span>
-          <strong>Top 10 Trending</strong>
-          <span>Movies, Web Series & Rankings</span>
+          <span class="poster-kicker">TOP 10 CHARTS</span>
+          <strong>Trending Movies & Series</strong>
+          <span class="sub">Most Watched Ranked Picks</span>
         </div>
         <div class="poster-device">
           <div class="phone-notch"></div>
           <div class="screen-shot-wrap">
-            <img src="./screenshots/home-trending.jpg" alt="Top 10 Trending — Movies, Web Series & Rankings" loading="lazy" />
-            <span class="screen-badge">5 / 12</span>
+            <img src="./screenshots/home-trending.jpg" alt="Trending Movies & Series — Most Watched Ranked Picks" loading="lazy" />
+            <span class="screen-badge">3 / 10</span>
           </div>
         </div>
       </button>
 
-      <button type="button" class="poster-card" data-shot="./screenshots/home-kdrama.jpg" data-title="Anime & K-Drama Hits" data-sub="Bangla Natok, Songs & Genres">
+      <button type="button" class="poster-card tone-blue" data-shot="./screenshots/home-kdrama.jpg" data-title="Asian Hits & Genres" data-sub="Bangla Natok, Songs & Moods">
         <div class="poster-head">
-          <span class="poster-kicker">ASIAN & NATOK</span>
-          <strong>Anime & K-Drama Hits</strong>
-          <span>Bangla Natok, Songs & Genres</span>
+          <span class="poster-kicker">ANIME & K-DRAMA</span>
+          <strong>Asian Hits & Genres</strong>
+          <span class="sub">Bangla Natok, Songs & Moods</span>
         </div>
         <div class="poster-device">
           <div class="phone-notch"></div>
           <div class="screen-shot-wrap">
-            <img src="./screenshots/home-kdrama.jpg" alt="Anime & K-Drama Hits — Bangla Natok, Songs & Genres" loading="lazy" />
-            <span class="screen-badge">6 / 12</span>
+            <img src="./screenshots/home-kdrama.jpg" alt="Asian Hits & Genres — Bangla Natok, Songs & Moods" loading="lazy" />
+            <span class="screen-badge">4 / 10</span>
           </div>
         </div>
       </button>
 
-      <button type="button" class="poster-card" data-shot="./screenshots/explore-search.jpg" data-title="Smart Explore & Search" data-sub="Trending Searches & Live Ranks">
+      <button type="button" class="poster-card tone-red" data-shot="./screenshots/explore-search.jpg" data-title="Search & Live Ranks" data-sub="Trending Searches & Top Lists">
         <div class="poster-head">
-          <span class="poster-kicker">DISCOVER</span>
-          <strong>Smart Explore & Search</strong>
-          <span>Trending Searches & Live Ranks</span>
+          <span class="poster-kicker">SMART EXPLORE</span>
+          <strong>Search & Live Ranks</strong>
+          <span class="sub">Trending Searches & Top Lists</span>
         </div>
         <div class="poster-device">
           <div class="phone-notch"></div>
           <div class="screen-shot-wrap">
-            <img src="./screenshots/explore-search.jpg" alt="Smart Explore & Search — Trending Searches & Live Ranks" loading="lazy" />
-            <span class="screen-badge">7 / 12</span>
+            <img src="./screenshots/explore-search.jpg" alt="Search & Live Ranks — Trending Searches & Top Lists" loading="lazy" />
+            <span class="screen-badge">5 / 10</span>
           </div>
         </div>
       </button>
 
-      <button type="button" class="poster-card" data-shot="./screenshots/home-editor.jpg" data-title="Editor's Pick & Anime" data-sub="Handpicked Shows & Top Anime">
+      <button type="button" class="poster-card tone-gold" data-shot="./screenshots/home-editor.jpg" data-title="Editor's Spotlight" data-sub="Handpicked Shows & Top Anime">
         <div class="poster-head">
-          <span class="poster-kicker">CURATED</span>
-          <strong>Editor's Pick & Anime</strong>
-          <span>Handpicked Shows & Top Anime</span>
+          <span class="poster-kicker">CURATED PICKS</span>
+          <strong>Editor's Spotlight</strong>
+          <span class="sub">Handpicked Shows & Top Anime</span>
         </div>
         <div class="poster-device">
           <div class="phone-notch"></div>
           <div class="screen-shot-wrap">
-            <img src="./screenshots/home-editor.jpg" alt="Editor's Pick & Anime — Handpicked Shows & Top Anime" loading="lazy" />
-            <span class="screen-badge">8 / 12</span>
+            <img src="./screenshots/home-editor.jpg" alt="Editor's Spotlight — Handpicked Shows & Top Anime" loading="lazy" />
+            <span class="screen-badge">6 / 10</span>
           </div>
         </div>
       </button>
 
-      <button type="button" class="poster-card" data-shot="./screenshots/shorts-feed.jpg" data-title="Shorts Spotlight" data-sub="Latest & Hottest Vertical Reels">
+      <button type="button" class="poster-card tone-white" data-shot="./screenshots/shorts-feed.jpg" data-title="Trending Shorts Feed" data-sub="Latest & Hottest Vertical Reels">
         <div class="poster-head">
-          <span class="poster-kicker">SHORTS</span>
-          <strong>Shorts Spotlight</strong>
-          <span>Latest & Hottest Vertical Reels</span>
+          <span class="poster-kicker">SHORTS HUB</span>
+          <strong>Trending Shorts Feed</strong>
+          <span class="sub">Latest & Hottest Vertical Reels</span>
         </div>
         <div class="poster-device">
           <div class="phone-notch"></div>
           <div class="screen-shot-wrap">
-            <img src="./screenshots/shorts-feed.jpg" alt="Shorts Spotlight — Latest & Hottest Vertical Reels" loading="lazy" />
-            <span class="screen-badge">9 / 12</span>
+            <img src="./screenshots/shorts-feed.jpg" alt="Trending Shorts Feed — Latest & Hottest Vertical Reels" loading="lazy" />
+            <span class="screen-badge">7 / 10</span>
           </div>
         </div>
       </button>
 
-      <button type="button" class="poster-card" data-shot="./screenshots/offline-vault.jpg" data-title="Offline Download Vault" data-sub="Save MP4s & Watch Anywhere">
+      <button type="button" class="poster-card tone-green" data-shot="./screenshots/offline-vault.jpg" data-title="Download & Watch" data-sub="Save MP4s • Zero Internet Needed">
         <div class="poster-head">
-          <span class="poster-kicker">OFFLINE</span>
-          <strong>Offline Download Vault</strong>
-          <span>Save MP4s & Watch Anywhere</span>
+          <span class="poster-kicker">OFFLINE VAULT</span>
+          <strong>Download & Watch</strong>
+          <span class="sub">Save MP4s • Zero Internet Needed</span>
         </div>
         <div class="poster-device">
           <div class="phone-notch"></div>
           <div class="screen-shot-wrap">
-            <img src="./screenshots/offline-vault.jpg" alt="Offline Download Vault — Save MP4s & Watch Anywhere" loading="lazy" />
-            <span class="screen-badge">10 / 12</span>
+            <img src="./screenshots/offline-vault.jpg" alt="Download & Watch — Save MP4s • Zero Internet Needed" loading="lazy" />
+            <span class="screen-badge">8 / 10</span>
           </div>
         </div>
       </button>
 
-      <button type="button" class="poster-card" data-shot="./screenshots/profile-library.jpg" data-title="History & My List" data-sub="Resume Sync & Release Alerts">
+      <button type="button" class="poster-card tone-blue" data-shot="./screenshots/detail-stream.jpg" data-title="720p/1080p & Audio Dubs" data-sub="1-Tap CC: বাংলা Translation">
         <div class="poster-head">
-          <span class="poster-kicker">LIBRARY</span>
+          <span class="poster-kicker">বাংলা SUBTITLES</span>
+          <strong>720p/1080p & Audio Dubs</strong>
+          <span class="sub">1-Tap CC: বাংলা Translation</span>
+        </div>
+        <div class="poster-device">
+          <div class="phone-notch"></div>
+          <div class="screen-shot-wrap">
+            <img src="./screenshots/detail-stream.jpg" alt="720p/1080p & Audio Dubs — 1-Tap CC: বাংলা Translation" loading="lazy" />
+            <span class="screen-badge">9 / 10</span>
+          </div>
+        </div>
+      </button>
+
+      <button type="button" class="poster-card tone-white" data-shot="./screenshots/profile-library.jpg" data-title="History & My List" data-sub="Resume Sync & Release Reminders">
+        <div class="poster-head">
+          <span class="poster-kicker">YOUR LIBRARY</span>
           <strong>History & My List</strong>
-          <span>Resume Sync & Release Alerts</span>
+          <span class="sub">Resume Sync & Release Reminders</span>
         </div>
         <div class="poster-device">
           <div class="phone-notch"></div>
           <div class="screen-shot-wrap">
-            <img src="./screenshots/profile-library.jpg" alt="History & My List — Resume Sync & Release Alerts" loading="lazy" />
-            <span class="screen-badge">11 / 12</span>
-          </div>
-        </div>
-      </button>
-
-      <button type="button" class="poster-card" data-shot="./screenshots/detail-stream.jpg" data-title="HD & বাংলা Subtitles" data-sub="720p/1080p, Dubs & CC: বাংলা">
-        <div class="poster-head">
-          <span class="poster-kicker">SUBTITLES</span>
-          <strong>HD & বাংলা Subtitles</strong>
-          <span>720p/1080p, Dubs & CC: বাংলা</span>
-        </div>
-        <div class="poster-device">
-          <div class="phone-notch"></div>
-          <div class="screen-shot-wrap">
-            <img src="./screenshots/detail-stream.jpg" alt="HD & বাংলা Subtitles — 720p/1080p, Dubs & CC: বাংলা" loading="lazy" />
-            <span class="screen-badge">12 / 12</span>
+            <img src="./screenshots/profile-library.jpg" alt="History & My List — Resume Sync & Release Reminders" loading="lazy" />
+            <span class="screen-badge">10 / 10</span>
           </div>
         </div>
       </button>
