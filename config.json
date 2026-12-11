@@ -1,7 +1,7 @@
 {
   "appName": "CineNova",
-  "latestVersionCode": 50,
-  "latestVersionName": "1.40",
+  "latestVersionCode": 51,
+  "latestVersionName": "1.41",
   "forceUpdate": false,
   "updateTitle": "New CineNova Update Available",
   "updateMessage": "Faster streaming, clean cinema player, and smoother playback.",
