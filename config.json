@@ -1,7 +1,7 @@
 {
   "appName": "CineNova",
-  "latestVersionCode": 118,
-  "latestVersionName": "1.108",
+  "latestVersionCode": 119,
+  "latestVersionName": "1.109",
   "forceUpdate": false,
   "updateTitle": "New CineNova Update Available",
   "updateMessage": "Faster streaming, clean cinema player, and smoother playback.",
@@ -42,8 +42,8 @@
     "popular"
   ],
   "hiddenHomeSections": [],
-  "mobileLatestVersionCode": 118,
-  "mobileLatestVersionName": "1.108",
-  "tvLatestVersionCode": 118,
-  "tvLatestVersionName": "1.108"
+  "mobileLatestVersionCode": 119,
+  "mobileLatestVersionName": "1.109",
+  "tvLatestVersionCode": 119,
+  "tvLatestVersionName": "1.109"
 }
