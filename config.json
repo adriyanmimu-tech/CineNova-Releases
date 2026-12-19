@@ -1,7 +1,7 @@
 {
   "appName": "CineNova",
-  "latestVersionCode": 138,
-  "latestVersionName": "1.128",
+  "latestVersionCode": 139,
+  "latestVersionName": "1.129",
   "forceUpdate": false,
   "updateTitle": "New CineNova Update Available",
   "updateMessage": "Faster streaming, clean cinema player, and smoother playback.",
@@ -42,10 +42,10 @@
     "popular"
   ],
   "hiddenHomeSections": [],
-  "mobileLatestVersionCode": 138,
-  "mobileLatestVersionName": "1.128",
-  "tvLatestVersionCode": 138,
-  "tvLatestVersionName": "1.128",
-  "mobileUpdateUrl": "https://github.com/adriyanmimu-tech/CineNova-Releases/releases/download/v1.128/CineNova-Mobile-release.apk",
-  "tvUpdateUrl": "https://github.com/adriyanmimu-tech/CineNova-Releases/releases/download/v1.128/CineNova-TV-release.apk"
+  "mobileLatestVersionCode": 139,
+  "mobileLatestVersionName": "1.129",
+  "tvLatestVersionCode": 139,
+  "tvLatestVersionName": "1.129",
+  "mobileUpdateUrl": "https://github.com/adriyanmimu-tech/CineNova-Releases/releases/download/v1.129/CineNova-Mobile-release.apk",
+  "tvUpdateUrl": "https://github.com/adriyanmimu-tech/CineNova-Releases/releases/download/v1.129/CineNova-TV-release.apk"
 }
