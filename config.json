@@ -1,7 +1,7 @@
 {
   "appName": "CineNova",
-  "latestVersionCode": 171,
-  "latestVersionName": "1.161",
+  "latestVersionCode": 172,
+  "latestVersionName": "1.162",
   "forceUpdate": false,
   "updateTitle": "New CineNova Update Available",
   "updateMessage": "Faster streaming, clean cinema player, and smoother playback.",
@@ -42,12 +42,12 @@
     "popular"
   ],
   "hiddenHomeSections": [],
-  "mobileLatestVersionCode": 171,
-  "mobileLatestVersionName": "1.161",
-  "tvLatestVersionCode": 171,
-  "tvLatestVersionName": "1.161",
-  "mobileUpdateUrl": "https://github.com/adriyanmimu-tech/CineNova-Releases/releases/download/v1.161/CineNova-Mobile-release.apk",
-  "tvUpdateUrl": "https://github.com/adriyanmimu-tech/CineNova-Releases/releases/download/v1.161/CineNova-TV-release.apk",
+  "mobileLatestVersionCode": 172,
+  "mobileLatestVersionName": "1.162",
+  "tvLatestVersionCode": 172,
+  "tvLatestVersionName": "1.162",
+  "mobileUpdateUrl": "https://github.com/adriyanmimu-tech/CineNova-Releases/releases/download/v1.162/CineNova-Mobile-release.apk",
+  "tvUpdateUrl": "https://github.com/adriyanmimu-tech/CineNova-Releases/releases/download/v1.162/CineNova-TV-release.apk",
   "winLatestVersionName": "1.131",
   "winUpdateUrl": "https://github.com/adriyanmimu-tech/CineNova-Releases/releases/download/v1.131/CineNova-Windows-Setup.msi"
 }
