@@ -497,6 +497,35 @@
         </div>
       </div>
 
+
+      <!-- Auto-Push Trending Movie Notifications -->
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">Auto-Push Notifications (MovieBox Style)</div>
+            <div class="card-desc">Control on/off, daily swipe-next limit (0–50), repeat interval &amp; first delay</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="autoPushEnabled" checked />
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label class="lbl" for="autoPushDailyCap">Daily Max Notifications (0–50)</label>
+            <input type="number" id="autoPushDailyCap" min="0" max="50" value="5" />
+          </div>
+          <div class="field">
+            <label class="lbl" for="autoPushIntervalMinutes">Repeat Interval (minutes, default 180 = 3h)</label>
+            <input type="number" id="autoPushIntervalMinutes" min="15" max="1440" value="180" />
+          </div>
+        </div>
+        <div class="field" style="margin-top:8px;">
+          <label class="lbl" for="autoPushFirstDelayMinutes">First Push Delay (minutes after open, default 10)</label>
+          <input type="number" id="autoPushFirstDelayMinutes" min="1" max="120" value="10" />
+        </div>
+      </div>
+
       <!-- Recent Release Download Breakdown -->
       <div class="card">
         <div class="card-head">
@@ -853,6 +882,11 @@
         $('supportLabel').value = cfg.supportLabel || '';
         $('supportUrl').value = cfg.supportUrl || '';
 
+        $('autoPushEnabled').checked = cfg.autoPushEnabled !== false;
+        $('autoPushDailyCap').value = (typeof cfg.autoPushDailyCap === 'number') ? cfg.autoPushDailyCap : 5;
+        $('autoPushIntervalMinutes').value = (typeof cfg.autoPushIntervalMinutes === 'number') ? cfg.autoPushIntervalMinutes : 180;
+        $('autoPushFirstDelayMinutes').value = (typeof cfg.autoPushFirstDelayMinutes === 'number') ? cfg.autoPushFirstDelayMinutes : 10;
+
         $('stat-config-ver').textContent = 'Live config v' + (cfg.latestVersionName || '1.0');
         updatePreviews();
       }
@@ -962,7 +996,11 @@
             forceUpdate: $('forceUpdate').checked,
             defaultSource: $('defaultSource').value,
             supportLabel: $('supportLabel').value.trim() || 'Official Download Page',
-            supportUrl: $('supportUrl').value.trim()
+            supportUrl: $('supportUrl').value.trim(),
+            autoPushEnabled: $('autoPushEnabled').checked,
+            autoPushDailyCap: Math.max(0, Math.min(50, parseInt($('autoPushDailyCap').value, 10) || 0)),
+            autoPushIntervalMinutes: Math.max(15, Math.min(1440, parseInt($('autoPushIntervalMinutes').value, 10) || 180)),
+            autoPushFirstDelayMinutes: Math.max(1, Math.min(120, parseInt($('autoPushFirstDelayMinutes').value, 10) || 10))
           });
 
           await ghApi('PUT', '/repos/' + REPO + '/contents/config.json', {
@@ -971,7 +1009,7 @@
             sha: latestMeta.sha,
             branch: 'main'
           });
-          setStatus('Published live! Apps update on next open.', true);
+          setStatus('Published live! Apps sync within seconds (no CDN delay).', true);
         } catch (err) {
           setStatus('Publish failed: ' + err.message, false);
         } finally {
