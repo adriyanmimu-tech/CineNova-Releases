@@ -6,7 +6,7 @@
   "updateTitle": "New CineNova Update Available",
   "updateMessage": "Faster streaming, clean cinema player, and smoother playback.",
   "updateUrl": "https://adriyanmimu-tech.github.io/CineNova-Releases/",
-  "maintenanceMode": false,
+  "maintenanceMode": true,
   "maintenanceTitle": "Server Upgrade in Progress",
   "maintenanceMessage": "CineNova is getting faster servers right now. Please try again in a few minutes.",
   "noticeEnabled": false,
