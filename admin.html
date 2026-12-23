@@ -3,23 +3,27 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#09090B" />
+  <meta name="theme-color" content="#070D1A" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>CineNova — Admin Control Panel</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23141418'/%3E%3Cpath d='M16 13L25 26V51H16Z' fill='%239B060D'/%3E%3Cpath d='M39 13H48V51L39 38Z' fill='%239B060D'/%3E%3Cpath d='M16 13H25L48 51H39Z' fill='%23E50914'/%3E%3C/svg%3E" />
+  <title>CineNova — Admin Command Center</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234DA3FF'/%3E%3Cstop offset='1' stop-color='%231E5EFF'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230D1730'/%3E%3Cpath d='M16 13H26V51H16Z' fill='%231B4CB8'/%3E%3Cpath d='M38 13H48V51H38Z' fill='%231B4CB8'/%3E%3Cpath d='M16 13H26L48 51H38Z' fill='url(%23g)'/%3E%3C/svg%3E" />
   <style>
     :root {
-      --bg: #09090B;
-      --surface: #121216;
-      --surface-2: #19191F;
-      --border: rgba(255, 255, 255, 0.09);
-      --border-strong: rgba(255, 255, 255, 0.16);
-      --text: #FAFAFA;
-      --muted: #A1A1AA;
-      --dim: #71717A;
-      --red: #E50914;
-      --gold: #F5C451;
+      --bg: #070D1A;
+      --bg-glow: rgba(59, 123, 248, 0.20);
+      --surface: #0F182E;
+      --surface-2: #15223F;
+      --surface-3: #1C2D52;
+      --border: rgba(148, 179, 235, 0.14);
+      --border-strong: rgba(148, 179, 235, 0.28);
+      --text: #F4F7FF;
+      --muted: #9CB0D4;
+      --dim: #6B80A8;
+      --accent: #3B82F6;
+      --cyan: #38BDF8;
       --green: #22C55E;
+      --gold: #F5C451;
+      --red: #EF4444;
       --white: #FFFFFF;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -31,195 +35,294 @@
       min-height: 100%;
     }
     body {
-      background-image: radial-gradient(700px 320px at 50% -120px, rgba(229, 9, 20, 0.15), transparent 72%);
-      padding-bottom: 104px;
+      background-image:
+        radial-gradient(900px 380px at 18% -80px, var(--bg-glow), transparent 70%),
+        radial-gradient(700px 320px at 88% -60px, rgba(56, 189, 248, 0.12), transparent 68%);
+      padding-bottom: 108px;
     }
     .hidden { display: none !important; }
-    .wrap { max-width: 740px; margin: 0 auto; padding: 18px 16px 32px; }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 16px 16px 32px; }
+
+    /* Top Header */
     .topbar {
-      position: sticky; top: 0; z-index: 30;
-      background: rgba(9, 9, 11, 0.90);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(7, 13, 26, 0.88);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--border);
     }
     .topbar-inner {
-      max-width: 740px; margin: 0 auto; padding: 12px 16px;
+      max-width: 920px; margin: 0 auto; padding: 11px 16px;
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
     }
-    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .brand-mark {
-      width: 34px; height: 34px; border-radius: 9px;
-      background: linear-gradient(180deg, #1D1D23, #111115);
-      border: 1px solid var(--border-strong);
+      width: 36px; height: 36px; border-radius: 10px; flex: 0 0 36px;
+      background: linear-gradient(145deg, #162952, #0C152B);
+      border: 1px solid rgba(59, 130, 246, 0.45);
+      box-shadow: 0 4px 18px rgba(59, 130, 246, 0.25);
       display: flex; align-items: center; justify-content: center;
     }
-    .brand-title { font-size: 16px; font-weight: 800; letter-spacing: -0.3px; }
+    .brand-title { font-size: 16px; font-weight: 800; letter-spacing: -0.3px; display: flex; align-items: center; gap: 7px; }
+    .brand-sub { font-size: 11px; color: var(--muted); }
     .badge {
-      display: inline-flex; align-items: center; gap: 5px;
-      font-size: 10.5px; font-weight: 700; padding: 3px 8px; border-radius: 999px;
-      background: rgba(229, 9, 20, 0.16); border: 1px solid rgba(229, 9, 20, 0.35);
-      color: #FF6B73; letter-spacing: 0.3px;
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 9.5px; font-weight: 800; padding: 2px 7px; border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.40);
+      color: var(--cyan); letter-spacing: 0.4px;
     }
-    .top-actions { display: flex; align-items: center; gap: 8px; }
+    .badge-dirty {
+      background: rgba(245, 196, 81, 0.16); border-color: rgba(245, 196, 81, 0.45); color: var(--gold);
+    }
+    .top-actions { display: flex; align-items: center; gap: 7px; }
+
+    /* Navigation Tab Bar */
+    .tab-bar {
+      max-width: 920px; margin: 0 auto; padding: 0 12px 10px;
+      display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none;
+    }
+    .tab-bar::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      flex: 0 0 auto;
+      background: var(--surface); color: var(--muted);
+      border: 1px solid var(--border); border-radius: 999px;
+      padding: 7px 14px; font-size: 12.5px; font-weight: 700;
+      cursor: pointer; transition: 0.18s ease;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .tab-btn:hover { color: var(--text); border-color: var(--border-strong); }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #FFFFFF, #DCEBFF);
+      color: #071022; border-color: #FFFFFF;
+      box-shadow: 0 4px 14px rgba(59, 130, 246, 0.30);
+    }
+
+    /* Buttons */
     .btn-ghost {
       background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
-      border-radius: 10px; padding: 8px 12px; font-size: 12.5px; font-weight: 600;
+      border-radius: 10px; padding: 8px 12px; font-size: 12px; font-weight: 700;
       cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+      transition: 0.15s;
     }
+    .btn-ghost:hover { border-color: var(--border-strong); background: var(--surface-3); }
     .btn-mini {
       background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
-      border-radius: 8px; padding: 5px 9px; font-size: 11.5px; font-weight: 700;
-      cursor: pointer; white-space: nowrap;
+      border-radius: 8px; padding: 6px 10px; font-size: 11.5px; font-weight: 700;
+      cursor: pointer; white-space: nowrap; transition: 0.15s;
+    }
+    .btn-mini:hover { background: var(--surface-3); border-color: var(--border-strong); }
+    .btn-mini-accent {
+      background: linear-gradient(135deg, var(--accent), #2563EB); color: #FFF; border: 0;
+      border-radius: 8px; padding: 6px 11px; font-size: 11.5px; font-weight: 800; cursor: pointer; white-space: nowrap;
     }
     .btn-mini-white {
-      background: var(--white); color: #09090B; border: 0;
-      border-radius: 8px; padding: 6px 10px; font-size: 11.5px; font-weight: 800;
-      cursor: pointer; white-space: nowrap;
+      background: var(--white); color: #071022; border: 0;
+      border-radius: 8px; padding: 6px 11px; font-size: 11.5px; font-weight: 800; cursor: pointer; white-space: nowrap;
     }
     .btn-mini-red {
-      background: rgba(229, 9, 20, 0.18); color: #FCA5A5; border: 1px solid rgba(229, 9, 20, 0.35);
-      border-radius: 8px; padding: 5px 9px; font-size: 11.5px; font-weight: 700; cursor: pointer;
+      background: rgba(239, 68, 68, 0.16); color: #FCA5A5; border: 1px solid rgba(239, 68, 68, 0.35);
+      border-radius: 8px; padding: 6px 9px; font-size: 11.5px; font-weight: 700; cursor: pointer;
     }
     .btn-primary {
-      background: var(--white); color: #09090B; border: 0; border-radius: 11px;
-      padding: 12px 18px; font-size: 14px; font-weight: 700; cursor: pointer;
+      background: linear-gradient(135deg, #3B82F6, #0EA5E9); color: #FFFFFF; border: 0; border-radius: 12px;
+      padding: 12px 18px; font-size: 14px; font-weight: 800; cursor: pointer;
       display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%;
+      box-shadow: 0 8px 24px rgba(59, 130, 246, 0.30); transition: 0.15s;
     }
-    .btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
-    .login-box {
-      max-width: 430px; margin: 56px auto 24px; background: var(--surface);
-      border: 1px solid var(--border); border-radius: 20px; padding: 26px 20px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
-    }
-    .login-box h1 { font-size: 22px; font-weight: 800; margin-bottom: 6px; }
-    .login-box p { font-size: 13px; color: var(--muted); line-height: 1.5; margin-bottom: 18px; }
+    .btn-primary:hover { filter: brightness(1.08); }
+    .btn-primary:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
 
+    /* Login */
+    .login-box {
+      max-width: 440px; margin: 54px auto 24px; background: var(--surface);
+      border: 1px solid var(--border-strong); border-radius: 22px; padding: 28px 22px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
+    }
+    .login-box h1 { font-size: 22px; font-weight: 800; margin-bottom: 6px; letter-spacing: -0.3px; }
+    .login-box p { font-size: 13px; color: var(--muted); line-height: 1.55; margin-bottom: 18px; }
+
+    /* KPI Stats */
     .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
     .stat-card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 13px 12px;
+      background: linear-gradient(180deg, #121D36, #0E172C);
+      border: 1px solid var(--border); border-radius: 16px; padding: 14px;
     }
-    .stat-label { font-size: 11px; color: var(--muted); font-weight: 600; margin-bottom: 4px; }
-    .stat-value { font-size: 20px; font-weight: 800; letter-spacing: -0.4px; }
-    .stat-sub { font-size: 11px; color: var(--dim); margin-top: 2px; }
+    .stat-label { font-size: 11px; color: var(--muted); font-weight: 700; margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.3px; }
+    .stat-value { font-size: 22px; font-weight: 800; letter-spacing: -0.5px; }
+    .stat-sub { font-size: 11px; color: var(--dim); margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
+    /* Cards & Grids */
     .card {
       background: var(--surface); border: 1px solid var(--border);
-      border-radius: 18px; padding: 16px; margin-bottom: 14px;
+      border-radius: 18px; padding: 17px; margin-bottom: 14px;
     }
     .card-head {
-      display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px;
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 13px;
     }
-    .card-title { font-size: 15.5px; font-weight: 700; }
-    .card-desc { font-size: 12px; color: var(--muted); margin-top: 2px; }
-
+    .card-title { font-size: 15.5px; font-weight: 800; letter-spacing: -0.2px; }
+    .card-desc { font-size: 12px; color: var(--muted); margin-top: 3px; line-height: 1.45; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .quick-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
     .quick-btn {
       display: flex; align-items: center; gap: 10px; background: var(--surface-2);
-      border: 1px solid var(--border); border-radius: 12px; padding: 11px 12px;
-      color: var(--text); text-decoration: none; font-size: 12.5px; font-weight: 600; cursor: pointer;
+      border: 1px solid var(--border); border-radius: 12px; padding: 12px 13px;
+      color: var(--text); text-decoration: none; font-size: 12.5px; font-weight: 700;
+      cursor: pointer; transition: 0.15s; text-align: left;
     }
-    .quick-dot { width: 8px; height: 8px; border-radius: 50%; flex: 0 0 8px; }
+    .quick-btn:hover { background: var(--surface-3); border-color: var(--border-strong); }
+    .quick-dot { width: 9px; height: 9px; border-radius: 50%; flex: 0 0 9px; }
 
+    /* Chip Row */
+    .chip-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 11px; }
+    .chip {
+      background: var(--surface-2); color: var(--muted); border: 1px solid var(--border);
+      border-radius: 999px; padding: 6px 11px; font-size: 11.5px; font-weight: 700;
+      cursor: pointer; transition: 0.15s;
+    }
+    .chip:hover { color: var(--text); border-color: var(--border-strong); }
+    .chip.active { background: rgba(56, 189, 248, 0.18); color: var(--cyan); border-color: rgba(56, 189, 248, 0.5); }
+
+    /* Forms */
     .field { margin-bottom: 11px; }
     .field:last-child { margin-bottom: 0; }
     .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    label.lbl { display: block; font-size: 11.5px; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
-    input[type="text"], input[type="url"], input[type="password"], textarea, select {
+    .field-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+    label.lbl { display: block; font-size: 11.5px; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
+    input[type="text"], input[type="url"], input[type="number"], input[type="password"], textarea, select {
       width: 100%; background: var(--surface-2); border: 1px solid var(--border);
       color: var(--text); border-radius: 10px; padding: 10px 12px; font-size: 13.5px;
-      font-family: inherit; outline: none;
+      font-family: inherit; outline: none; transition: 0.15s;
     }
-    input:focus, textarea:focus, select:focus { border-color: rgba(255, 255, 255, 0.45); }
-    textarea { min-height: 68px; resize: vertical; }
+    input:focus, textarea:focus, select:focus { border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.12); }
+    textarea { min-height: 70px; resize: vertical; }
+    textarea.code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px; min-height: 220px; line-height: 1.5; background: #081021;
+    }
 
+    /* Search & Media Rows */
     .search-bar { display: flex; gap: 8px; margin-bottom: 10px; }
     .search-bar input { flex: 1; }
-    .search-bar button { width: auto; padding: 0 16px; border-radius: 10px; }
-
-    .search-results, .pinned-list, .layout-list, .release-list {
+    .search-bar button { width: auto; padding: 0 18px; border-radius: 10px; }
+    .search-results, .pinned-list, .layout-list, .release-list, .health-list, .commit-list {
       display: flex; flex-direction: column; gap: 8px;
     }
     .media-row {
       display: flex; align-items: center; gap: 10px; background: var(--surface-2);
-      border: 1px solid var(--border); border-radius: 12px; padding: 8px;
+      border: 1px solid var(--border); border-radius: 12px; padding: 8px 10px;
     }
     .media-thumb {
-      width: 44px; height: 64px; border-radius: 7px; object-fit: cover;
-      background: #0D0D11; flex: 0 0 44px;
+      width: 44px; height: 64px; border-radius: 8px; object-fit: cover;
+      background: #0A1326; flex: 0 0 44px;
     }
     .media-info { flex: 1; min-width: 0; }
-    .media-name {
-      font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    }
+    .media-name { font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .media-meta { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
     .media-actions { display: flex; flex-direction: column; gap: 5px; }
     .row-actions { display: flex; align-items: center; gap: 5px; }
-
     .subhead {
-      font-size: 12px; font-weight: 700; color: var(--muted);
-      margin: 14px 0 8px; display: flex; align-items: center; justify-content: space-between;
+      font-size: 12px; font-weight: 800; color: var(--muted);
+      margin: 15px 0 8px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
     }
     .empty-note {
-      font-size: 12px; color: var(--dim); padding: 10px 12px; border-radius: 10px;
+      font-size: 12px; color: var(--dim); padding: 11px 13px; border-radius: 10px;
       background: rgba(255, 255, 255, 0.02); border: 1px dashed var(--border);
     }
 
+    /* Layout Rows */
     .layout-row {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
       background: var(--surface-2); border: 1px solid var(--border);
-      border-radius: 11px; padding: 9px 11px;
+      border-radius: 11px; padding: 9px 12px;
     }
-    .layout-row.is-hidden { opacity: 0.48; }
-    .layout-name { font-size: 13px; font-weight: 600; flex: 1; }
+    .layout-row.is-hidden { opacity: 0.45; }
+    .layout-idx { font-size: 11px; font-weight: 800; color: var(--dim); width: 22px; text-align: center; }
+    .layout-name { font-size: 13px; font-weight: 700; flex: 1; }
 
-    .switch {
-      position: relative; display: inline-block; width: 46px; height: 26px; flex: 0 0 46px;
-    }
+    /* Switches */
+    .switch { position: relative; display: inline-block; width: 46px; height: 26px; flex: 0 0 46px; }
     .switch input { opacity: 0; width: 0; height: 0; }
     .slider {
-      position: absolute; cursor: pointer; inset: 0; background: #27272F;
+      position: absolute; cursor: pointer; inset: 0; background: #233355;
       border: 1px solid var(--border); border-radius: 999px; transition: 0.2s;
     }
     .slider:before {
       position: absolute; content: ""; height: 18px; width: 18px; left: 3px; top: 3px;
-      background: #E4E4E7; border-radius: 50%; transition: 0.2s;
+      background: #DCE6FA; border-radius: 50%; transition: 0.2s;
     }
-    .switch input:checked + .slider { background: var(--red); border-color: var(--red); }
+    .switch input:checked + .slider { background: var(--accent); border-color: var(--accent); }
     .switch input:checked + .slider:before { transform: translateX(20px); background: #FFF; }
+    .switch.danger input:checked + .slider { background: var(--red); border-color: var(--red); }
+
+    /* Release Chart */
+    .bar-row { display: flex; align-items: center; gap: 10px; font-size: 12px; }
+    .bar-tag { width: 68px; font-weight: 800; color: var(--text); flex: 0 0 68px; }
+    .bar-track { flex: 1; height: 10px; background: #0A1326; border-radius: 999px; overflow: hidden; border: 1px solid var(--border); }
+    .bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #2563EB, #38BDF8); transition: width 0.4s ease; }
+    .bar-val { width: 64px; text-align: right; color: var(--muted); font-weight: 700; font-variant-numeric: tabular-nums; flex: 0 0 64px; }
+
+    /* MovieBox Notification Preview Card */
+    .notif-mock {
+      background: #141B2D; border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 16px; padding: 12px 13px; margin-top: 12px;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .notif-mock-body { flex: 1; min-width: 0; }
+    .notif-mock-head { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; font-size: 11px; color: var(--muted); }
+    .notif-mock-title { font-size: 13.5px; font-weight: 800; color: #FFF; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .notif-mock-desc { font-size: 12px; color: #BCCAE3; margin-top: 2px; line-height: 1.38; }
+    .notif-mock-meta { font-size: 10.5px; color: var(--cyan); font-weight: 700; margin-top: 5px; }
+    .notif-mock-poster {
+      width: 58px; height: 78px; border-radius: 10px; flex: 0 0 58px;
+      background: linear-gradient(145deg, #2563EB, #0C1A3B);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900; color: #FFF; font-size: 18px; overflow: hidden;
+    }
+
+    /* Health & Commit Rows */
+    .info-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 11px; padding: 10px 12px; font-size: 12.5px;
+    }
+    .pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 800;
+    }
+    .pill-ok { background: rgba(34, 197, 94, 0.16); color: #86EFAC; border: 1px solid rgba(34, 197, 94, 0.35); }
+    .pill-warn { background: rgba(245, 196, 81, 0.16); color: var(--gold); border: 1px solid rgba(245, 196, 81, 0.35); }
+    .pill-err { background: rgba(239, 68, 68, 0.16); color: #FCA5A5; border: 1px solid rgba(239, 68, 68, 0.35); }
 
     .preview-box {
-      margin-top: 12px; padding: 11px 12px; border-radius: 12px;
-      background: #0D0D11; border: 1px dashed var(--border-strong);
+      margin-top: 12px; padding: 12px 13px; border-radius: 12px;
+      background: #0A1326; border: 1px dashed var(--border-strong);
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
     }
-    .preview-pill {
-      display: inline-block; font-size: 9.5px; font-weight: 800; padding: 2px 6px;
-      border-radius: 5px; background: rgba(245, 196, 81, 0.16); color: var(--gold); margin-bottom: 4px;
-    }
     .preview-cta {
-      background: var(--white); color: #09090B; font-size: 11.5px; font-weight: 700;
-      padding: 6px 10px; border-radius: 8px; white-space: nowrap;
+      background: var(--white); color: #071022; font-size: 11.5px; font-weight: 800;
+      padding: 6px 11px; border-radius: 8px; white-space: nowrap;
     }
-    .release-item {
-      display: flex; align-items: center; justify-content: space-between;
-      background: var(--surface-2); border: 1px solid var(--border);
-      border-radius: 10px; padding: 9px 12px; font-size: 12.5px;
-    }
+    .muted-note { font-size: 11.5px; color: var(--dim); line-height: 1.45; margin-top: 6px; }
+
+    /* Save Bar */
     .save-bar {
-      position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
-      background: rgba(14, 14, 18, 0.94); backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px); border-top: 1px solid var(--border);
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 45;
+      background: rgba(7, 13, 26, 0.94); backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px); border-top: 1px solid var(--border);
       padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
     }
-    .save-inner { max-width: 740px; margin: 0 auto; display: flex; align-items: center; gap: 12px; }
-    .save-status { flex: 1; font-size: 12.5px; color: var(--muted); }
-    .save-btn { width: auto; min-width: 165px; padding: 12px 18px; }
+    .save-inner { max-width: 920px; margin: 0 auto; display: flex; align-items: center; gap: 12px; }
+    .save-status { flex: 1; font-size: 12.5px; color: var(--muted); min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .save-btn { width: auto; min-width: 170px; padding: 12px 18px; }
     .err-text { color: #FCA5A5; font-size: 12.5px; margin-top: 8px; }
     .ok-text { color: #86EFAC; }
-    @media (max-width: 520px) {
+    .warn-text { color: var(--gold); }
+
+    @media (max-width: 600px) {
       .stats-grid { grid-template-columns: 1fr 1fr; }
-      .quick-grid, .field-row { grid-template-columns: 1fr; }
+      .grid-2, .quick-grid, .field-row, .field-row-3 { grid-template-columns: 1fr; }
+      .brand-sub { display: none; }
+      .save-btn { min-width: 138px; padding: 11px 14px; font-size: 13px; }
     }
   </style>
 </head>
@@ -230,320 +333,524 @@
       <div class="brand">
         <div class="brand-mark">
           <svg width="20" height="20" viewBox="0 0 64 64" fill="none">
-            <path d="M15 12L24.5 25.5V52H15V12Z" fill="#9B060D"/>
-            <path d="M39.5 12H49V52L39.5 38.5V12Z" fill="#9B060D"/>
-            <path d="M15 12H24.5L49 52H39.5L15 12Z" fill="#E50914"/>
+            <defs>
+              <linearGradient id="cnN" x1="15" y1="12" x2="49" y2="52" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#60A5FA"/>
+                <stop offset="1" stop-color="#2563EB"/>
+              </linearGradient>
+            </defs>
+            <path d="M15 12H25V52H15V12Z" fill="#1D4ED8"/>
+            <path d="M39 12H49V52H39V12Z" fill="#1D4ED8"/>
+            <path d="M15 12H25L49 52H39L15 12Z" fill="url(#cnN)"/>
           </svg>
         </div>
         <div>
-          <div class="brand-title">CineNova <span class="badge">ADMIN PRO</span></div>
+          <div class="brand-title">CineNova <span class="badge">ADMIN PRO</span> <span class="badge badge-dirty hidden" id="dirty-badge">UNSAVED</span></div>
+          <div class="brand-sub">Remote Command Center • Zero-CDN Live Sync</div>
         </div>
       </div>
       <div class="top-actions hidden" id="header-actions">
-        <button class="btn-ghost" type="button" id="refresh-btn">Refresh</button>
+        <button class="btn-ghost" type="button" id="refresh-btn">Sync</button>
         <button class="btn-ghost" type="button" id="logout-btn">Sign Out</button>
       </div>
     </div>
+    <nav class="tab-bar hidden" id="tab-bar">
+      <button class="tab-btn active" data-tab="overview" type="button">Overview</button>
+      <button class="tab-btn" data-tab="content" type="button">Content &amp; Pins</button>
+      <button class="tab-btn" data-tab="layout" type="button">Home Layout</button>
+      <button class="tab-btn" data-tab="notify" type="button">Push &amp; Notice</button>
+      <button class="tab-btn" data-tab="updates" type="button">Updates &amp; App</button>
+      <button class="tab-btn" data-tab="system" type="button">System &amp; Tools</button>
+    </nav>
   </header>
 
   <main class="wrap">
+    <!-- LOGIN -->
     <section id="login-view" class="login-box">
-      <h1>Admin Sign In</h1>
-      <p>Enter your private GitHub Access Token to unlock the CineNova Admin Panel. Saved only inside your browser on this device.</p>
+      <h1>Admin Command Center</h1>
+      <p>Sign in with your private GitHub Access Token to control CineNova remotely — pinned titles, layout, push alerts, updates, maintenance, and server health. Stored only in this browser.</p>
       <div class="field">
-        <label class="lbl" for="token-input">Admin Access Token</label>
-        <input type="password" id="token-input" placeholder="ghp_..." autocomplete="off" />
+        <label class="lbl" for="token-input">GitHub Admin Access Token</label>
+        <input type="password" id="token-input" placeholder="ghp_... or github_pat_..." autocomplete="off" />
       </div>
-      <button class="btn-primary" type="button" id="login-btn">Unlock Admin Panel</button>
+      <button class="btn-primary" type="button" id="login-btn">Unlock Command Center</button>
       <div class="err-text hidden" id="login-err"></div>
     </section>
 
+    <!-- DASHBOARD -->
     <section id="dash-view" class="hidden">
-      <!-- Live Stats -->
-      <div class="stats-grid">
-        <div class="stat-card">
-          <div class="stat-label">Total Downloads</div>
-          <div class="stat-value" id="stat-total-dl">—</div>
-          <div class="stat-sub">All APK releases</div>
+
+      <!-- TAB 1: OVERVIEW -->
+      <div class="tab-panel" data-panel="overview">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-label">Total Downloads</div>
+            <div class="stat-value" id="stat-total-dl">—</div>
+            <div class="stat-sub" id="stat-dl-split">Mobile vs TV</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Latest Release</div>
+            <div class="stat-value" id="stat-latest-ver">—</div>
+            <div class="stat-sub" id="stat-latest-size">Loading…</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">App Status</div>
+            <div class="stat-value" id="stat-app-status">Live</div>
+            <div class="stat-sub" id="stat-config-ver">config.json synced</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Auto-Push Engine</div>
+            <div class="stat-value" id="stat-push">ON</div>
+            <div class="stat-sub" id="stat-push-sub">5/day • 180m</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Pinned Content</div>
+            <div class="stat-value" id="stat-pins">0</div>
+            <div class="stat-sub" id="stat-pins-sub">0 Hero • 0 Shelf</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Home Sections</div>
+            <div class="stat-value" id="stat-sections">14</div>
+            <div class="stat-sub" id="stat-sections-sub">0 hidden</div>
+          </div>
         </div>
-        <div class="stat-card">
-          <div class="stat-label">Latest Release</div>
-          <div class="stat-value" id="stat-latest-ver">—</div>
-          <div class="stat-sub" id="stat-latest-size">Loading…</div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title">Quick Shortcuts</div>
+              <div class="card-desc">Direct Firebase Console, downloads, and live config links</div>
+            </div>
+          </div>
+          <div class="quick-grid">
+            <a class="quick-btn" target="_blank" rel="noopener" href="https://console.firebase.google.com/project/cine-nova-14434/analytics/realtime">
+              <span class="quick-dot" style="background: var(--green);"></span>
+              <span>Realtime Online Users</span>
+            </a>
+            <a class="quick-btn" target="_blank" rel="noopener" href="https://console.firebase.google.com/project/cine-nova-14434/messaging">
+              <span class="quick-dot" style="background: var(--red);"></span>
+              <span>Send Instant Push (FCM)</span>
+            </a>
+            <a class="quick-btn" target="_blank" rel="noopener" href="https://console.firebase.google.com/project/cine-nova-14434/analytics/app/android:com.aistudio.cinepulse.kxmrvq/overview">
+              <span class="quick-dot" style="background: var(--gold);"></span>
+              <span>Analytics Overview</span>
+            </a>
+            <button class="quick-btn" type="button" id="copy-share-btn">
+              <span class="quick-dot" style="background: var(--cyan);"></span>
+              <span>Copy Download Page Link</span>
+            </button>
+          </div>
         </div>
-        <div class="stat-card">
-          <div class="stat-label">App Status</div>
-          <div class="stat-value" id="stat-app-status">Live</div>
-          <div class="stat-sub" id="stat-config-ver">config.json synced</div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title">Release Downloads Chart</div>
+              <div class="card-desc">Live GitHub release download counts per version</div>
+            </div>
+          </div>
+          <div class="release-list" id="release-chart">
+            <div class="empty-note">Loading release analytics…</div>
+          </div>
         </div>
       </div>
 
-      <!-- Firebase & App Shortcuts -->
-      <div class="card">
-        <div class="card-head">
-          <div>
-            <div class="card-title">Live Analytics &amp; Push Shortcuts</div>
-            <div class="card-desc">Open Firebase Console tools &amp; official download links</div>
+      <!-- TAB 2: CONTENT & PINS -->
+      <div class="tab-panel hidden" data-panel="content">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title">Live Catalog Search</div>
+              <div class="card-desc">Multi-domain MovieBox search (auto-failover: movieboxhd.net → moviebox01.com → themoviebox.xyz)</div>
+            </div>
+          </div>
+          <div class="chip-row" id="search-type-chips">
+            <button class="chip active" data-stype="0" type="button">All</button>
+            <button class="chip" data-stype="1" type="button">Movies</button>
+            <button class="chip" data-stype="2" type="button">Series &amp; Anime</button>
+          </div>
+          <div class="search-bar">
+            <input type="text" id="catalog-search-input" placeholder="Search Movie, Anime, K-Drama, Bangla Natok…" />
+            <button class="btn-primary" type="button" id="catalog-search-btn">Search</button>
+          </div>
+          <div class="search-results" id="catalog-search-results"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title">Pin Custom Video / YouTube / HLS</div>
+              <div class="card-desc">Feature any YouTube video, direct MP4, or M3U8 stream right inside CineNova Home</div>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label class="lbl" for="custom-pin-title">Title</label>
+              <input type="text" id="custom-pin-title" placeholder="Eid Special Natok 2026" />
+            </div>
+            <div class="field">
+              <label class="lbl" for="custom-pin-url">Video URL (YouTube / MP4 / M3U8)</label>
+              <input type="url" id="custom-pin-url" placeholder="https://youtu.be/... or https://.../video.mp4" />
+            </div>
+          </div>
+          <div class="field-row-3">
+            <div class="field">
+              <label class="lbl" for="custom-pin-poster">Poster URL (optional)</label>
+              <input type="url" id="custom-pin-poster" placeholder="https://.../poster.jpg" />
+            </div>
+            <div class="field">
+              <label class="lbl" for="custom-pin-type">Category</label>
+              <select id="custom-pin-type">
+                <option value="MOVIE">Movie</option>
+                <option value="SERIES">Series</option>
+                <option value="ANIME">Anime</option>
+                <option value="DRAMA">Drama</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="lbl" for="custom-pin-year">Year / Rating (optional)</label>
+              <input type="text" id="custom-pin-year" placeholder="2026" />
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+            <button class="btn-mini" type="button" id="custom-pin-hero-btn">+ Pin to Top Hero</button>
+            <button class="btn-mini-accent" type="button" id="custom-pin-shelf-btn">+ Pin to Featured Shelf</button>
           </div>
         </div>
-        <div class="quick-grid">
-          <a class="quick-btn" target="_blank" rel="noopener" href="https://console.firebase.google.com/project/cine-nova-14434/analytics/realtime">
-            <span class="quick-dot" style="background: var(--green);"></span>
-            <span>Realtime Online Users</span>
-          </a>
-          <a class="quick-btn" target="_blank" rel="noopener" href="https://console.firebase.google.com/project/cine-nova-14434/messaging">
-            <span class="quick-dot" style="background: var(--red);"></span>
-            <span>Send Push Alert (FCM)</span>
-          </a>
-          <a class="quick-btn" target="_blank" rel="noopener" href="https://console.firebase.google.com/project/cine-nova-14434/analytics/app/android:com.aistudio.cinepulse.kxmrvq/overview">
-            <span class="quick-dot" style="background: var(--gold);"></span>
-            <span>Analytics Overview</span>
-          </a>
-          <button class="quick-btn" type="button" id="copy-share-btn">
-            <span class="quick-dot" style="background: #60A5FA;"></span>
-            <span>Copy Official Download Link</span>
-          </button>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <div class="card-title">Hero Banners (<span id="hero-pin-count">0</span>)</div>
+                <div class="card-desc">Top carousel cards on Home</div>
+              </div>
+              <button class="btn-mini-red" type="button" id="clear-hero-btn">Clear</button>
+            </div>
+            <div class="pinned-list" id="pinned-hero-list"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <div class="card-title">Featured Shelf (<span id="shelf-pin-count">0</span>)</div>
+                <div class="card-desc">Custom pinned row on Home</div>
+              </div>
+              <button class="btn-mini-red" type="button" id="clear-shelf-btn">Clear</button>
+            </div>
+            <div class="field">
+              <label class="lbl" for="featuredShelfTitle">Shelf Title in App</label>
+              <input type="text" id="featuredShelfTitle" placeholder="Featured Picks" />
+            </div>
+            <div class="pinned-list" id="pinned-shelf-list"></div>
+          </div>
         </div>
       </div>
 
-      <!-- Pin Movies / Series / Anime / YouTube to Home -->
-      <div class="card">
-        <div class="card-head">
-          <div>
-            <div class="card-title">Pin Movies, Series &amp; Anime to Home</div>
-            <div class="card-desc">Search live catalog or paste a YouTube / MP4 link to feature at the top of Home</div>
+      <!-- TAB 3: HOME LAYOUT -->
+      <div class="tab-panel hidden" data-panel="layout">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title">Home Section Order &amp; Visibility</div>
+              <div class="card-desc" id="layout-summary">Reorder shelves up/down or toggle visibility live</div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button class="btn-mini" type="button" id="show-all-layout-btn">Show All</button>
+              <button class="btn-mini" type="button" id="reset-layout-btn">Reset Order</button>
+            </div>
           </div>
-        </div>
-
-        <div class="search-bar">
-          <input type="text" id="catalog-search-input" placeholder="Search Movie, Anime, K-Drama (e.g. Pushpa, Solo Leveling)…" />
-          <button class="btn-primary" type="button" id="catalog-search-btn">Search</button>
-        </div>
-        <div class="search-results" id="catalog-search-results"></div>
-
-        <div class="subhead">
-          <span>Quick Pin YouTube / Direct Video Link</span>
-        </div>
-        <div class="field-row">
-          <div class="field">
-            <input type="text" id="custom-pin-title" placeholder="Title (e.g. Eid Special Natok)" />
-          </div>
-          <div class="field">
-            <input type="url" id="custom-pin-url" placeholder="https://youtu.be/... or direct .mp4" />
-          </div>
-        </div>
-        <div style="display:flex;gap:8px;margin-top:6px;">
-          <button class="btn-mini" type="button" id="custom-pin-hero-btn">+ Pin Link to Hero</button>
-          <button class="btn-mini-white" type="button" id="custom-pin-shelf-btn">+ Pin Link to Featured Row</button>
-        </div>
-
-        <div class="subhead">
-          <span>Pinned Top Hero Banners (<span id="hero-pin-count">0</span>)</span>
-        </div>
-        <div class="pinned-list" id="pinned-hero-list"></div>
-
-        <div class="subhead">
-          <span>Pinned Featured Shelf (<span id="shelf-pin-count">0</span>)</span>
-        </div>
-        <div class="field">
-          <label class="lbl" for="featuredShelfTitle">Featured Shelf Title in App</label>
-          <input type="text" id="featuredShelfTitle" placeholder="Featured Picks" />
-        </div>
-        <div class="pinned-list" id="pinned-shelf-list"></div>
-      </div>
-
-      <!-- Customize Home Layout Order & Visibility -->
-      <div class="card">
-        <div class="card-head">
-          <div>
-            <div class="card-title">Customize Home Sections</div>
-            <div class="card-desc">Move rows up/down or toggle visibility (takes effect in v1.50+)</div>
-          </div>
-          <button class="btn-mini" type="button" id="reset-layout-btn">Reset Order</button>
-        </div>
-        <div class="layout-list" id="layout-list"></div>
-      </div>
-
-      <!-- In-App Notice Banner -->
-      <div class="card">
-        <div class="card-head">
-          <div>
-            <div class="card-title">In-App Notice &amp; Telegram Banner</div>
-            <div class="card-desc">Shows at the top of CineNova Home screen</div>
-          </div>
-          <label class="switch">
-            <input type="checkbox" id="noticeEnabled" />
-            <span class="slider"></span>
-          </label>
-        </div>
-        <div class="field-row">
-          <div class="field">
-            <label class="lbl" for="noticeTitle">Notice Title</label>
-            <input type="text" id="noticeTitle" placeholder="CineNova Update" />
-          </div>
-          <div class="field">
-            <label class="lbl" for="noticeActionLabel">Button Text</label>
-            <input type="text" id="noticeActionLabel" placeholder="Join Telegram" />
-          </div>
-        </div>
-        <div class="field">
-          <label class="lbl" for="noticeMessage">Notice Message</label>
-          <textarea id="noticeMessage" placeholder="New 2026 HD movies added daily! Join our official channel for updates."></textarea>
-        </div>
-        <div class="field">
-          <label class="lbl" for="noticeActionUrl">Button HTTPS URL</label>
-          <input type="url" id="noticeActionUrl" placeholder="https://t.me/yourchannel" />
-        </div>
-        <div class="preview-box" id="notice-preview">
-          <div>
-            <div style="font-size:13px;font-weight:700;" id="np-title">Notice Preview</div>
-            <div style="font-size:11.5px;color:var(--muted);" id="np-msg">Message appears here</div>
-          </div>
-          <span class="preview-cta" id="np-cta">Open</span>
+          <div class="layout-list" id="layout-list"></div>
         </div>
       </div>
 
-      <!-- Home Sponsor / Promo Ad Banner -->
-      <div class="card">
-        <div class="card-head">
-          <div>
-            <div class="card-title">Home Sponsor / Ad Promo Card</div>
-            <div class="card-desc">Monetized partner banner or promo card inside Home</div>
-          </div>
-          <label class="switch">
-            <input type="checkbox" id="sponsorEnabled" />
-            <span class="slider"></span>
-          </label>
-        </div>
-        <div class="field-row">
-          <div class="field">
-            <label class="lbl" for="sponsorBadge">Badge Tag</label>
-            <input type="text" id="sponsorBadge" placeholder="SPONSORED" />
-          </div>
-          <div class="field">
-            <label class="lbl" for="sponsorActionLabel">Button Text</label>
-            <input type="text" id="sponsorActionLabel" placeholder="Visit" />
-          </div>
-        </div>
-        <div class="field">
-          <label class="lbl" for="sponsorTitle">Sponsor Headline</label>
-          <input type="text" id="sponsorTitle" placeholder="Partner Offer" />
-        </div>
-        <div class="field">
-          <label class="lbl" for="sponsorSubtitle">Short Subtitle</label>
-          <input type="text" id="sponsorSubtitle" placeholder="Exclusive offer for CineNova users" />
-        </div>
-        <div class="field">
-          <label class="lbl" for="sponsorUrl">Target HTTPS Link</label>
-          <input type="url" id="sponsorUrl" placeholder="https://example.com" />
-        </div>
-        <div class="preview-box" id="sponsor-preview">
-          <div>
-            <span class="preview-pill" id="sp-badge">SPONSORED</span>
-            <div style="font-size:13px;font-weight:700;" id="sp-title">Sponsor Headline</div>
-            <div style="font-size:11.5px;color:var(--muted);" id="sp-sub">Subtitle preview</div>
-          </div>
-          <span class="preview-cta" id="sp-cta">Open</span>
-        </div>
-      </div>
-
-      <!-- Maintenance, Updates & Support -->
-      <div class="card">
-        <div class="card-head">
-          <div>
-            <div class="card-title">Maintenance Mode &amp; App Controls</div>
-            <div class="card-desc">Lock app during upgrades, force update, or set support link</div>
-          </div>
-          <label class="switch">
-            <input type="checkbox" id="maintenanceMode" />
-            <span class="slider"></span>
-          </label>
-        </div>
-        <div class="field">
-          <label class="lbl" for="maintenanceTitle">Maintenance Title</label>
-          <input type="text" id="maintenanceTitle" placeholder="Server Upgrade in Progress" />
-        </div>
-        <div class="field">
-          <label class="lbl" for="maintenanceMessage">Maintenance Message</label>
-          <textarea id="maintenanceMessage" placeholder="CineNova is getting faster servers right now. Please try again shortly."></textarea>
-        </div>
-        <div class="field-row" style="margin-top:12px;">
-          <div class="field">
-            <label class="lbl" for="defaultSource">Default Catalog Source</label>
-            <select id="defaultSource">
-              <option value="">Auto (Dual-Site)</option>
-              <option value="all">All Sources</option>
-              <option value="moviebox">MovieBox Only</option>
-              <option value="movielinkbd">MovieLinkBD Only</option>
-            </select>
-          </div>
-          <div class="field" style="display:flex;align-items:center;justify-content:space-between;background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin-top:20px;">
-            <span style="font-size:13px;font-weight:600;">Force Update</span>
+      <!-- TAB 4: PUSH & NOTICE -->
+      <div class="tab-panel hidden" data-panel="notify">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title">Auto-Push Scheduler (MovieBox Style)</div>
+              <div class="card-desc">Controls automated local poster alerts &amp; swipe-next rotation for all users</div>
+            </div>
             <label class="switch">
-              <input type="checkbox" id="forceUpdate" />
+              <input type="checkbox" id="autoPushEnabled" checked />
               <span class="slider"></span>
             </label>
           </div>
+          <div class="chip-row">
+            <button class="chip" type="button" data-push-preset="8,120,5">Aggressive (8/d • 2h)</button>
+            <button class="chip" type="button" data-push-preset="5,180,10">Balanced (5/d • 3h)</button>
+            <button class="chip" type="button" data-push-preset="2,360,15">Light (2/d • 6h)</button>
+            <button class="chip" type="button" data-push-preset="0,180,10">Pause Auto-Push</button>
+          </div>
+          <div class="field-row-3">
+            <div class="field">
+              <label class="lbl" for="autoPushDailyCap">Daily Cap (0–50)</label>
+              <input type="number" id="autoPushDailyCap" min="0" max="50" value="5" />
+            </div>
+            <div class="field">
+              <label class="lbl" for="autoPushIntervalMinutes">Interval (15–1440 min)</label>
+              <input type="number" id="autoPushIntervalMinutes" min="15" max="1440" value="180" />
+            </div>
+            <div class="field">
+              <label class="lbl" for="autoPushFirstDelayMinutes">First Delay (1–120 min)</label>
+              <input type="number" id="autoPushFirstDelayMinutes" min="1" max="120" value="10" />
+            </div>
+          </div>
+
+          <div class="notif-mock">
+            <div class="notif-mock-body">
+              <div class="notif-mock-head">
+                <span style="display:inline-flex;width:14px;height:14px;border-radius:4px;background:#2563EB;color:#FFF;font-size:9px;font-weight:900;align-items:center;justify-content:center;">N</span>
+                <span>CineNova • now</span>
+              </div>
+              <div class="notif-mock-title" id="mock-notif-title">Your friends are watching Avengers: Doomsday—join them!</div>
+              <div class="notif-mock-desc" id="mock-notif-body">Stream in crisp HD &amp; 4K with auto subtitles.</div>
+              <div class="notif-mock-meta" id="mock-notif-meta">2026 • ★ 8.4 • HD Movie • Watch Now</div>
+            </div>
+            <div class="notif-mock-poster">N</div>
+          </div>
         </div>
-        <div class="field-row" style="margin-top:8px;">
-          <div class="field">
-            <label class="lbl" for="supportLabel">Community Button Label</label>
-            <input type="text" id="supportLabel" placeholder="Join Telegram Channel" />
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title">In-App Notice &amp; Instant Broadcast Alert</div>
+              <div class="card-desc">Displays a banner inside Home AND immediately notifies users once when changed</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="noticeEnabled" />
+              <span class="slider"></span>
+            </label>
+          </div>
+          <div class="chip-row">
+            <button class="chip" type="button" data-notice-tpl="drop">Template: New Drop</button>
+            <button class="chip" type="button" data-notice-tpl="speed">Template: Fast Servers</button>
+            <button class="chip" type="button" data-notice-tpl="telegram">Template: Telegram</button>
+            <button class="chip" type="button" data-notice-tpl="update">Template: Update Live</button>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label class="lbl" for="noticeTitle">Notice Title</label>
+              <input type="text" id="noticeTitle" placeholder="CineNova Update" />
+            </div>
+            <div class="field">
+              <label class="lbl" for="noticeActionLabel">Button Text</label>
+              <input type="text" id="noticeActionLabel" placeholder="Join Telegram" />
+            </div>
           </div>
           <div class="field">
-            <label class="lbl" for="supportUrl">Official Community / Share URL</label>
-            <input type="url" id="supportUrl" placeholder="https://adriyanmimu-tech.github.io/CineNova-Releases/" />
+            <label class="lbl" for="noticeMessage">Notice Message</label>
+            <textarea id="noticeMessage" placeholder="New 2026 HD movies & anime episodes added daily!"></textarea>
+          </div>
+          <div class="field">
+            <label class="lbl" for="noticeActionUrl">Button HTTPS URL</label>
+            <input type="url" id="noticeActionUrl" placeholder="https://t.me/yourchannel" />
+          </div>
+          <div class="preview-box" id="notice-preview">
+            <div>
+              <div style="font-size:13px;font-weight:800;" id="np-title">Notice Preview</div>
+              <div style="font-size:11.5px;color:var(--muted);" id="np-msg">Message appears here</div>
+            </div>
+            <span class="preview-cta" id="np-cta">Open</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title">FCM Instant Push Payload Builder</div>
+              <div class="card-desc">Generate ready-to-paste data payload for Firebase Console / Cloud Messaging (topic: cinenova_all)</div>
+            </div>
+            <button class="btn-mini-accent" type="button" id="copy-fcm-btn">Copy JSON</button>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label class="lbl" for="fcm-title">Push Title</label>
+              <input type="text" id="fcm-title" placeholder="🔥 Solo Leveling S02 Now Live!" />
+            </div>
+            <div class="field">
+              <label class="lbl" for="fcm-image">Poster / Image URL (optional)</label>
+              <input type="url" id="fcm-image" placeholder="https://.../banner.jpg" />
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label class="lbl" for="fcm-body">Push Message</label>
+              <input type="text" id="fcm-body" placeholder="Watch Episode 1–12 in crisp 1080p HD." />
+            </div>
+            <div class="field">
+              <label class="lbl" for="fcm-url">Optional Deep Link / HTTPS URL</label>
+              <input type="url" id="fcm-url" placeholder="https://..." />
+            </div>
+          </div>
+          <textarea class="code" style="min-height:125px;" id="fcm-output" readonly></textarea>
+        </div>
+      </div>
+
+      <!-- TAB 5: UPDATES & APP -->
+      <div class="tab-panel hidden" data-panel="updates">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title">Maintenance Mode</div>
+              <div class="card-desc">Temporarily lock online browsing while users can still watch Offline Vault</div>
+            </div>
+            <label class="switch danger">
+              <input type="checkbox" id="maintenanceMode" />
+              <span class="slider"></span>
+            </label>
+          </div>
+          <div class="field">
+            <label class="lbl" for="maintenanceTitle">Maintenance Title</label>
+            <input type="text" id="maintenanceTitle" placeholder="Server Upgrade in Progress" />
+          </div>
+          <div class="field">
+            <label class="lbl" for="maintenanceMessage">Maintenance Message</label>
+            <textarea id="maintenanceMessage" placeholder="CineNova is upgrading servers right now. Please try again shortly."></textarea>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title">Remote Update Manager</div>
+              <div class="card-desc">Push APK updates to Mobile &amp; Android TV independently</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span style="font-size:12px;font-weight:700;color:var(--muted);">Force Update</span>
+              <label class="switch danger">
+                <input type="checkbox" id="forceUpdate" />
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label class="lbl" for="latestVersionCode">Global Version Code</label>
+              <input type="number" id="latestVersionCode" min="1" placeholder="1" />
+            </div>
+            <div class="field">
+              <label class="lbl" for="latestVersionName">Global Version Name</label>
+              <input type="text" id="latestVersionName" placeholder="1.0" />
+            </div>
+          </div>
+          <div class="field">
+            <label class="lbl" for="updateTitle">Update Dialog Title</label>
+            <input type="text" id="updateTitle" placeholder="New CineNova Update Available" />
+          </div>
+          <div class="field">
+            <label class="lbl" for="updateMessage">Update Changelog / Message</label>
+            <textarea id="updateMessage" placeholder="Faster downloads, crash fixes, and smoother streaming."></textarea>
+          </div>
+          <div class="field">
+            <label class="lbl" for="updateUrl">Default APK / Release URL</label>
+            <input type="url" id="updateUrl" placeholder="https://github.com/.../CineNova-release.apk" />
+          </div>
+          <div class="subhead"><span>Optional Platform Overrides (Mobile vs TV)</span></div>
+          <div class="field-row">
+            <div class="field">
+              <label class="lbl" for="mobileLatestVersionName">Mobile Version Name</label>
+              <input type="text" id="mobileLatestVersionName" placeholder="(Optional)" />
+            </div>
+            <div class="field">
+              <label class="lbl" for="mobileUpdateUrl">Mobile APK URL</label>
+              <input type="url" id="mobileUpdateUrl" placeholder="(Optional)" />
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label class="lbl" for="tvLatestVersionName">TV Version Name</label>
+              <input type="text" id="tvLatestVersionName" placeholder="(Optional)" />
+            </div>
+            <div class="field">
+              <label class="lbl" for="tvUpdateUrl">TV APK URL</label>
+              <input type="url" id="tvUpdateUrl" placeholder="(Optional)" />
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title">Catalog Source &amp; Community Links</div>
+              <div class="card-desc">Set default source behavior and support link across all installs</div>
+            </div>
+          </div>
+          <div class="field-row-3">
+            <div class="field">
+              <label class="lbl" for="defaultSource">Default Catalog Source</label>
+              <select id="defaultSource">
+                <option value="">Auto (Dual-Site)</option>
+                <option value="all">All Sources</option>
+                <option value="moviebox">MovieBox Only</option>
+                <option value="movielinkbd">MovieLinkBD Only</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="lbl" for="supportLabel">Community Button Label</label>
+              <input type="text" id="supportLabel" placeholder="Join Community" />
+            </div>
+            <div class="field">
+              <label class="lbl" for="supportUrl">Community HTTPS URL</label>
+              <input type="url" id="supportUrl" placeholder="https://t.me/..." />
+            </div>
+          </div>
+          <div class="muted-note">Sponsor / Ad banner fields remain stored in <code>config.json</code> for future builds (currently disabled inside the APK).</div>
+        </div>
+      </div>
+
+      <!-- TAB 6: SYSTEM & TOOLS -->
+      <div class="tab-panel hidden" data-panel="system">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title">Live Server Health Check</div>
+              <div class="card-desc">Ping MovieBox mirrors &amp; GitHub raw config directly from your browser</div>
+            </div>
+            <button class="btn-mini-accent" type="button" id="run-health-btn">Run Health Check</button>
+          </div>
+          <div class="health-list" id="health-list">
+            <div class="empty-note">Tap "Run Health Check" to test active domain response times.</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title">Backup, Restore &amp; Live JSON Editor</div>
+              <div class="card-desc">Export a dated backup, import a saved config, or edit raw JSON with validation</div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button class="btn-mini" type="button" id="export-json-btn">Export</button>
+              <button class="btn-mini" type="button" id="import-json-btn">Import</button>
+              <button class="btn-mini-white" type="button" id="apply-json-btn">Apply JSON</button>
+            </div>
+          </div>
+          <input type="file" id="import-file-input" accept="application/json,.json" class="hidden" />
+          <textarea class="code" id="raw-json-editor" spellcheck="false"></textarea>
+          <div class="muted-note" id="json-status">Showing live serialized config payload.</div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title">Recent Config Publish History</div>
+              <div class="card-desc">Last 8 commits to <code>config.json</code></div>
+            </div>
+          </div>
+          <div class="commit-list" id="commit-list">
+            <div class="empty-note">Loading commit history…</div>
           </div>
         </div>
       </div>
 
-
-      <!-- Auto-Push Trending Movie Notifications -->
-      <div class="card">
-        <div class="card-head">
-          <div>
-            <div class="card-title">Auto-Push Notifications (MovieBox Style)</div>
-            <div class="card-desc">Control on/off, daily swipe-next limit (0–50), repeat interval &amp; first delay</div>
-          </div>
-          <label class="switch">
-            <input type="checkbox" id="autoPushEnabled" checked />
-            <span class="slider"></span>
-          </label>
-        </div>
-        <div class="field-row">
-          <div class="field">
-            <label class="lbl" for="autoPushDailyCap">Daily Max Notifications (0–50)</label>
-            <input type="number" id="autoPushDailyCap" min="0" max="50" value="5" />
-          </div>
-          <div class="field">
-            <label class="lbl" for="autoPushIntervalMinutes">Repeat Interval (minutes, default 180 = 3h)</label>
-            <input type="number" id="autoPushIntervalMinutes" min="15" max="1440" value="180" />
-          </div>
-        </div>
-        <div class="field" style="margin-top:8px;">
-          <label class="lbl" for="autoPushFirstDelayMinutes">First Push Delay (minutes after open, default 10)</label>
-          <input type="number" id="autoPushFirstDelayMinutes" min="1" max="120" value="10" />
-        </div>
-      </div>
-
-      <!-- Recent Release Download Breakdown -->
-      <div class="card">
-        <div class="card-head">
-          <div>
-            <div class="card-title">Recent APK Releases</div>
-            <div class="card-desc">Live download counter per version</div>
-          </div>
-        </div>
-        <div class="release-list" id="release-list">
-          <div class="release-item"><span>Loading releases…</span></div>
-        </div>
-      </div>
     </section>
   </main>
 
   <div class="save-bar hidden" id="save-bar">
     <div class="save-inner">
-      <div class="save-status" id="save-status">Ready • Loaded live config.json</div>
+      <div class="save-status" id="save-status">Ready • Synced with config.json</div>
       <button class="btn-primary save-btn" type="button" id="publish-btn">Publish Changes</button>
     </div>
   </div>
@@ -552,39 +859,57 @@
     (function () {
       var REPO = 'adriyanmimu-tech/CineNova-Releases';
       var STORAGE_KEY = 'cinenova_admin_pat_v1';
+      var SEARCH_HOSTS = [
+        'https://movieboxhd.net',
+        'https://moviebox01.com',
+        'https://themoviebox.xyz',
+        'https://h5-api.aoneroom.com'
+      ];
       var DEFAULT_ORDER = [
-        'featured', 'sports', 'new2026', 'trending_movies', 'top_rated',
-        'trending_series', 'spotlight', 'anime', 'genres', 'sponsor',
-        'curated', 'upcoming', 'popular'
+        'featured', 'sports', 'new2026', 'genres', 'trending_movies',
+        'recommended', 'top_rated', 'trending_series', 'spotlight', 'anime',
+        'sponsor', 'curated', 'upcoming', 'popular'
       ];
       var SECTION_LABELS = {
         featured: 'Admin Featured Picks (Pinned Row)',
         sports: 'Live Sports Shelf',
         new2026: 'New Releases 2026',
+        genres: 'Browse Moods & Genres',
         trending_movies: 'Top 10 Trending Movies',
+        recommended: 'Recommended For You',
         top_rated: 'Top Rated Masterpieces (IMDb 7.2+)',
         trending_series: 'Trending Series & K-Drama',
-        spotlight: "Mid-Page Editor's Spotlight Card",
+        spotlight: "Editor's Spotlight Card",
         anime: 'Top Anime Hits',
-        genres: 'Browse Categories Strip',
-        sponsor: 'Sponsor / Ad Promo Card',
+        sponsor: 'Sponsor / Ad Promo Card (Disabled in APK)',
         curated: 'Genre & Country Shelves (Bangla, Bollywood, Action…)',
         upcoming: 'Coming Soon Trailers',
-        popular: 'Most Popular Grid (Bottom)'
+        popular: 'Most Popular Grid'
       };
 
       var authToken = '';
+      var baseConfigObj = {};
       var pinnedHero = [];
       var pinnedShelf = [];
       var homeLayoutOrder = DEFAULT_ORDER.slice();
       var hiddenHomeSections = {};
+      var activeSearchType = 0;
+      var isDirty = false;
 
       function $(id) { return document.getElementById(id); }
 
-      function setStatus(msg, ok) {
+      function setDirty(dirty) {
+        isDirty = !!dirty;
+        $('dirty-badge').classList.toggle('hidden', !isDirty);
+        if (isDirty) {
+          setStatus('Unsaved edits — tap Publish Changes to push live', false, 'warn');
+        }
+      }
+
+      function setStatus(msg, ok, tone) {
         var el = $('save-status');
         el.textContent = msg;
-        el.className = 'save-status' + (ok ? ' ok-text' : '');
+        el.className = 'save-status' + (tone === 'warn' ? ' warn-text' : ok ? ' ok-text' : '');
       }
 
       function esc(str) {
@@ -628,6 +953,16 @@
         return m ? m[1] : '';
       }
 
+      function switchTab(name) {
+        document.querySelectorAll('.tab-btn').forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-tab') === name);
+        });
+        document.querySelectorAll('.tab-panel').forEach(function (panel) {
+          panel.classList.toggle('hidden', panel.getAttribute('data-panel') !== name);
+        });
+        if (name === 'system') syncRawJsonEditor();
+      }
+
       function mapMbItemToPin(it) {
         var gRaw = String(it.genre || '');
         var genres = gRaw.split(/[,/|]/).map(function (s) { return s.trim(); }).filter(Boolean);
@@ -650,7 +985,7 @@
           genres: genres.slice(0, 3),
           country: String(it.countryName || ''),
           detailPath: String(it.detailPath || ''),
-          description: String(it.description || '').slice(0, 200)
+          description: String(it.description || '').slice(0, 220)
         };
       }
 
@@ -665,13 +1000,13 @@
         }
         targetArr.unshift(pin);
         renderPinnedLists();
-        setStatus('Pinned "' + pin.title + '" — tap Publish Changes to push live!', true);
+        setDirty(true);
       }
 
       function renderOnePinnedList(container, arr) {
         container.innerHTML = '';
         if (!arr.length) {
-          container.innerHTML = '<div class="empty-note">No pinned items yet. Search above to pin movies, series, or anime.</div>';
+          container.innerHTML = '<div class="empty-note">No pinned items yet. Search above or add a custom link.</div>';
           return;
         }
         arr.forEach(function (it, idx) {
@@ -687,13 +1022,13 @@
               '<button class="btn-mini-red" data-act="del" type="button">✕</button>' +
             '</div>';
           row.querySelector('[data-act="up"]').onclick = function () {
-            if (idx > 0) { var t = arr[idx - 1]; arr[idx - 1] = arr[idx]; arr[idx] = t; renderPinnedLists(); }
+            if (idx > 0) { var t = arr[idx - 1]; arr[idx - 1] = arr[idx]; arr[idx] = t; renderPinnedLists(); setDirty(true); }
           };
           row.querySelector('[data-act="down"]').onclick = function () {
-            if (idx < arr.length - 1) { var t = arr[idx + 1]; arr[idx + 1] = arr[idx]; arr[idx] = t; renderPinnedLists(); }
+            if (idx < arr.length - 1) { var t = arr[idx + 1]; arr[idx + 1] = arr[idx]; arr[idx] = t; renderPinnedLists(); setDirty(true); }
           };
           row.querySelector('[data-act="del"]').onclick = function () {
-            arr.splice(idx, 1); renderPinnedLists();
+            arr.splice(idx, 1); renderPinnedLists(); setDirty(true);
           };
           container.appendChild(row);
         });
@@ -702,6 +1037,8 @@
       function renderPinnedLists() {
         $('hero-pin-count').textContent = pinnedHero.length;
         $('shelf-pin-count').textContent = pinnedShelf.length;
+        $('stat-pins').textContent = pinnedHero.length + pinnedShelf.length;
+        $('stat-pins-sub').textContent = pinnedHero.length + ' Hero • ' + pinnedShelf.length + ' Shelf';
         renderOnePinnedList($('pinned-hero-list'), pinnedHero);
         renderOnePinnedList($('pinned-shelf-list'), pinnedShelf);
       }
@@ -709,11 +1046,16 @@
       function renderLayoutList() {
         var box = $('layout-list');
         box.innerHTML = '';
+        var hiddenCount = Object.keys(hiddenHomeSections).length;
+        $('layout-summary').textContent = (homeLayoutOrder.length - hiddenCount) + ' visible • ' + hiddenCount + ' hidden';
+        $('stat-sections').textContent = homeLayoutOrder.length - hiddenCount;
+        $('stat-sections-sub').textContent = hiddenCount + ' hidden';
         homeLayoutOrder.forEach(function (key, idx) {
           var isHidden = !!hiddenHomeSections[key];
           var row = document.createElement('div');
           row.className = 'layout-row' + (isHidden ? ' is-hidden' : '');
           row.innerHTML =
+            '<span class="layout-idx">' + (idx + 1) + '</span>' +
             '<span class="layout-name">' + esc(SECTION_LABELS[key] || key) + '</span>' +
             '<div class="row-actions">' +
               '<button class="btn-mini" data-act="up" type="button">↑</button>' +
@@ -725,7 +1067,7 @@
               var t = homeLayoutOrder[idx - 1];
               homeLayoutOrder[idx - 1] = homeLayoutOrder[idx];
               homeLayoutOrder[idx] = t;
-              renderLayoutList();
+              renderLayoutList(); setDirty(true);
             }
           };
           row.querySelector('[data-act="down"]').onclick = function () {
@@ -733,13 +1075,13 @@
               var t = homeLayoutOrder[idx + 1];
               homeLayoutOrder[idx + 1] = homeLayoutOrder[idx];
               homeLayoutOrder[idx] = t;
-              renderLayoutList();
+              renderLayoutList(); setDirty(true);
             }
           };
           row.querySelector('input[type="checkbox"]').onchange = function (ev) {
             if (ev.target.checked) delete hiddenHomeSections[key];
             else hiddenHomeSections[key] = true;
-            renderLayoutList();
+            renderLayoutList(); setDirty(true);
           };
           box.appendChild(row);
         });
@@ -751,38 +1093,46 @@
         if (!q) return;
         $('catalog-search-btn').disabled = true;
         $('catalog-search-btn').textContent = '…';
-        resEl.innerHTML = '<div class="empty-note">Searching CineNova catalog…</div>';
+        resEl.innerHTML = '<div class="empty-note">Searching across CineNova mirrors…</div>';
         try {
-          var resp = await fetch('https://h5-api.aoneroom.com/wefeed-h5api-bff/subject/search', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ keyword: q, page: 1, perPage: 10, subjectType: 0 })
-          });
-          var json = await resp.json();
-          var items = (json && json.data && json.data.items) || [];
+          var items = [];
+          var lastErr = null;
+          for (var i = 0; i < SEARCH_HOSTS.length; i++) {
+            try {
+              var resp = await fetch(SEARCH_HOSTS[i] + '/wefeed-h5api-bff/subject/search', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ keyword: q, page: 1, perPage: 12, subjectType: activeSearchType })
+              });
+              if (!resp.ok) throw new Error('HTTP ' + resp.status);
+              var json = await resp.json();
+              var got = (json && json.data && json.data.items) || [];
+              if (got.length) { items = got; break; }
+            } catch (e) {
+              lastErr = e;
+            }
+          }
           resEl.innerHTML = '';
           if (!items.length) {
-            resEl.innerHTML = '<div class="empty-note">No matches found for "' + esc(q) + '". Try another spelling.</div>';
+            resEl.innerHTML = '<div class="empty-note">No matches found for "' + esc(q) + '"' + (lastErr ? ' (' + esc(lastErr.message) + ')' : '') + '.</div>';
             return;
           }
-          items.slice(0, 8).forEach(function (raw) {
+          items.slice(0, 10).forEach(function (raw) {
             var pin = mapMbItemToPin(raw);
             var row = document.createElement('div');
             row.className = 'media-row';
             var meta = [pin.year, pin.mediaType, pin.rating ? ('★ ' + pin.rating) : '', pin.country].filter(Boolean).join(' • ');
             row.innerHTML =
-              '<img class="media-thumb" src="' + esc(pin.posterUrl) + '" alt="" />' +
+              '<img class="media-thumb" src="' + esc(pin.posterUrl) + '" alt="" onerror="this.style.visibility=\'hidden\'" />' +
               '<div class="media-info"><div class="media-name">' + esc(pin.title) + '</div><div class="media-meta">' + esc(meta) + '</div></div>' +
               '<div class="media-actions">' +
                 '<button class="btn-mini" data-pin="hero" type="button">+ Hero</button>' +
-                '<button class="btn-mini-white" data-pin="shelf" type="button">+ Featured</button>' +
+                '<button class="btn-mini-accent" data-pin="shelf" type="button">+ Shelf</button>' +
               '</div>';
             row.querySelector('[data-pin="hero"]').onclick = function () { addPinnedItem(pinnedHero, pin); };
             row.querySelector('[data-pin="shelf"]').onclick = function () { addPinnedItem(pinnedShelf, pin); };
             resEl.appendChild(row);
           });
-        } catch (err) {
-          resEl.innerHTML = '<div class="empty-note">Search failed: ' + esc(err.message) + '</div>';
         } finally {
           $('catalog-search-btn').disabled = false;
           $('catalog-search-btn').textContent = 'Search';
@@ -792,17 +1142,20 @@
       function buildCustomLinkPin() {
         var url = $('custom-pin-url').value.trim();
         var title = $('custom-pin-title').value.trim();
-        if (!url) { setStatus('Enter a YouTube or direct HTTPS video URL first.', false); return null; }
+        var poster = $('custom-pin-poster').value.trim();
+        var type = $('custom-pin-type').value || 'MOVIE';
+        var year = $('custom-pin-year').value.trim() || String(new Date().getFullYear());
+        if (!url) { setStatus('Enter a YouTube, MP4, or M3U8 URL first.', false); return null; }
         var ytId = extractYtId(url);
         if (ytId) {
           return {
             id: 'yt_' + ytId,
-            title: title || 'YouTube Featured Video',
-            posterUrl: 'https://i.ytimg.com/vi/' + ytId + '/hqdefault.jpg',
-            backdropUrl: 'https://i.ytimg.com/vi/' + ytId + '/sddefault.jpg',
-            mediaType: 'MOVIE',
+            title: title || 'Featured YouTube Video',
+            posterUrl: poster || ('https://i.ytimg.com/vi/' + ytId + '/hqdefault.jpg'),
+            backdropUrl: poster || ('https://i.ytimg.com/vi/' + ytId + '/sddefault.jpg'),
+            mediaType: type,
             source: 'youtube',
-            year: String(new Date().getFullYear()),
+            year: year,
             rating: '',
             detailPath: 'https://www.youtube.com/watch?v=' + ytId,
             description: ''
@@ -811,15 +1164,28 @@
         return {
           id: 'dir_' + Date.now(),
           title: title || 'Featured Stream',
-          posterUrl: '',
-          backdropUrl: '',
-          mediaType: 'MOVIE',
+          posterUrl: poster,
+          backdropUrl: poster,
+          mediaType: type,
           source: 'direct',
-          year: String(new Date().getFullYear()),
+          year: year,
           rating: '',
           detailPath: url,
           description: ''
         };
+      }
+
+      function buildFcmPayload() {
+        var payload = {
+          to: '/topics/cinenova_all',
+          data: {
+            title: $('fcm-title').value.trim() || 'CineNova Update',
+            body: $('fcm-body').value.trim() || 'New HD movies & anime added!',
+            image: $('fcm-image').value.trim(),
+            url: $('fcm-url').value.trim()
+          }
+        };
+        $('fcm-output').value = JSON.stringify(payload, null, 2);
       }
 
       function updatePreviews() {
@@ -830,20 +1196,72 @@
         $('np-cta').textContent = $('noticeActionLabel').value.trim() || 'Open';
         $('np-cta').classList.toggle('hidden', !$('noticeActionUrl').value.trim());
 
-        var sOn = $('sponsorEnabled').checked;
-        $('sponsor-preview').style.opacity = sOn ? '1' : '0.45';
-        $('sp-badge').textContent = $('sponsorBadge').value.trim() || 'SPONSORED';
-        $('sp-title').textContent = $('sponsorTitle').value.trim() || 'Sponsor Headline';
-        $('sp-sub').textContent = $('sponsorSubtitle').value.trim() || 'Short description appears here';
-        $('sp-cta').textContent = $('sponsorActionLabel').value.trim() || 'Open';
-
         var maint = $('maintenanceMode').checked;
         $('stat-app-status').textContent = maint ? 'Maint.' : 'Live';
         $('stat-app-status').style.color = maint ? '#FCA5A5' : '#86EFAC';
+
+        var pushOn = $('autoPushEnabled').checked;
+        var cap = Math.max(0, Math.min(50, parseInt($('autoPushDailyCap').value, 10) || 0));
+        var interval = Math.max(15, Math.min(1440, parseInt($('autoPushIntervalMinutes').value, 10) || 180));
+        $('stat-push').textContent = pushOn ? 'ON' : 'OFF';
+        $('stat-push').style.color = pushOn ? '#38BDF8' : '#9CB0D4';
+        $('stat-push-sub').textContent = cap + '/day • ' + interval + 'm';
+
+        $('mock-notif-meta').textContent = pushOn
+          ? (cap + '/day limit • every ' + interval + ' min • Watch Now')
+          : 'Auto-push paused in Admin Panel';
+
+        buildFcmPayload();
+      }
+
+      function collectConfigObject() {
+        var out = Object.assign({}, baseConfigObj, {
+          pinnedHero: pinnedHero,
+          featuredShelfTitle: $('featuredShelfTitle').value.trim() || 'Featured Picks',
+          pinnedShelf: pinnedShelf,
+          homeLayoutOrder: homeLayoutOrder,
+          hiddenHomeSections: Object.keys(hiddenHomeSections),
+          noticeEnabled: $('noticeEnabled').checked,
+          noticeTitle: $('noticeTitle').value.trim() || 'CineNova Update',
+          noticeMessage: $('noticeMessage').value.trim(),
+          noticeActionLabel: $('noticeActionLabel').value.trim(),
+          noticeActionUrl: $('noticeActionUrl').value.trim(),
+          maintenanceMode: $('maintenanceMode').checked,
+          maintenanceTitle: $('maintenanceTitle').value.trim() || 'Server Upgrade in Progress',
+          maintenanceMessage: $('maintenanceMessage').value.trim(),
+          forceUpdate: $('forceUpdate').checked,
+          latestVersionCode: Math.max(1, parseInt($('latestVersionCode').value, 10) || 1),
+          latestVersionName: $('latestVersionName').value.trim() || '1.0',
+          updateTitle: $('updateTitle').value.trim() || 'New CineNova Update Available',
+          updateMessage: $('updateMessage').value.trim(),
+          updateUrl: $('updateUrl').value.trim(),
+          defaultSource: $('defaultSource').value,
+          supportLabel: $('supportLabel').value.trim() || 'Join Community',
+          supportUrl: $('supportUrl').value.trim(),
+          autoPushEnabled: $('autoPushEnabled').checked,
+          autoPushDailyCap: Math.max(0, Math.min(50, parseInt($('autoPushDailyCap').value, 10) || 0)),
+          autoPushIntervalMinutes: Math.max(15, Math.min(1440, parseInt($('autoPushIntervalMinutes').value, 10) || 180)),
+          autoPushFirstDelayMinutes: Math.max(1, Math.min(120, parseInt($('autoPushFirstDelayMinutes').value, 10) || 10))
+        });
+
+        var mobVer = $('mobileLatestVersionName').value.trim();
+        var mobUrl = $('mobileUpdateUrl').value.trim();
+        var tvVer = $('tvLatestVersionName').value.trim();
+        var tvUrl = $('tvUpdateUrl').value.trim();
+        if (mobVer) out.mobileLatestVersionName = mobVer; else delete out.mobileLatestVersionName;
+        if (mobUrl) out.mobileUpdateUrl = mobUrl; else delete out.mobileUpdateUrl;
+        if (tvVer) out.tvLatestVersionName = tvVer; else delete out.tvLatestVersionName;
+        if (tvUrl) out.tvUpdateUrl = tvUrl; else delete out.tvUpdateUrl;
+        return out;
+      }
+
+      function syncRawJsonEditor() {
+        $('raw-json-editor').value = JSON.stringify(collectConfigObject(), null, 2);
       }
 
       function populateForm(cfg) {
         cfg = cfg || {};
+        baseConfigObj = Object.assign({}, cfg);
         pinnedHero = Array.isArray(cfg.pinnedHero) ? cfg.pinnedHero.slice() : [];
         pinnedShelf = Array.isArray(cfg.pinnedShelf) ? cfg.pinnedShelf.slice() : [];
         $('featuredShelfTitle').value = cfg.featuredShelfTitle || 'Featured Picks';
@@ -867,17 +1285,20 @@
         $('noticeActionLabel').value = cfg.noticeActionLabel || '';
         $('noticeActionUrl').value = cfg.noticeActionUrl || '';
 
-        $('sponsorEnabled').checked = !!cfg.sponsorEnabled;
-        $('sponsorBadge').value = cfg.sponsorBadge || 'SPONSORED';
-        $('sponsorTitle').value = cfg.sponsorTitle || '';
-        $('sponsorSubtitle').value = cfg.sponsorSubtitle || '';
-        $('sponsorActionLabel').value = cfg.sponsorActionLabel || 'Open';
-        $('sponsorUrl').value = cfg.sponsorUrl || '';
-
         $('maintenanceMode').checked = !!cfg.maintenanceMode;
         $('maintenanceTitle').value = cfg.maintenanceTitle || '';
         $('maintenanceMessage').value = cfg.maintenanceMessage || '';
         $('forceUpdate').checked = !!cfg.forceUpdate;
+        $('latestVersionCode').value = cfg.latestVersionCode || 1;
+        $('latestVersionName').value = cfg.latestVersionName || '1.0';
+        $('updateTitle').value = cfg.updateTitle || '';
+        $('updateMessage').value = cfg.updateMessage || '';
+        $('updateUrl').value = cfg.updateUrl || '';
+        $('mobileLatestVersionName').value = cfg.mobileLatestVersionName || '';
+        $('mobileUpdateUrl').value = cfg.mobileUpdateUrl || '';
+        $('tvLatestVersionName').value = cfg.tvLatestVersionName || '';
+        $('tvUpdateUrl').value = cfg.tvUpdateUrl || '';
+
         $('defaultSource').value = cfg.defaultSource || '';
         $('supportLabel').value = cfg.supportLabel || '';
         $('supportUrl').value = cfg.supportUrl || '';
@@ -889,43 +1310,112 @@
 
         $('stat-config-ver').textContent = 'Live config v' + (cfg.latestVersionName || '1.0');
         updatePreviews();
+        syncRawJsonEditor();
+        setDirty(false);
+      }
+
+      async function runHealthCheck() {
+        var targets = [
+          { name: 'MovieBox Primary', url: 'https://movieboxhd.net/' },
+          { name: 'MovieBox Backup 1', url: 'https://moviebox01.com/' },
+          { name: 'MovieBox Backup 2', url: 'https://themoviebox.xyz/' },
+          { name: 'Legacy API Mirror', url: 'https://h5-api.aoneroom.com/' },
+          { name: 'GitHub Raw Config', url: 'https://raw.githubusercontent.com/' + REPO + '/main/config.json' }
+        ];
+        var box = $('health-list');
+        box.innerHTML = '<div class="empty-note">Checking server mirrors…</div>';
+        var results = await Promise.all(targets.map(async function (t) {
+          var start = performance.now();
+          try {
+            await fetch(t.url, { method: 'GET', mode: 'no-cors', cache: 'no-store' });
+            var ms = Math.round(performance.now() - start);
+            return { name: t.name, ok: true, ms: ms };
+          } catch (e) {
+            return { name: t.name, ok: false, err: e.message || 'Unreachable' };
+          }
+        }));
+        box.innerHTML = '';
+        results.forEach(function (r) {
+          var row = document.createElement('div');
+          row.className = 'info-row';
+          var pillClass = !r.ok ? 'pill-err' : (r.ms < 900 ? 'pill-ok' : 'pill-warn');
+          var badgeText = r.ok ? (r.ms + ' ms') : 'Offline';
+          row.innerHTML = '<strong>' + esc(r.name) + '</strong><span class="pill ' + pillClass + '">' + esc(badgeText) + '</span>';
+          box.appendChild(row);
+        });
       }
 
       async function loadDashboardData() {
-        setStatus('Syncing latest stats & config…', false);
+        setStatus('Syncing live stats, releases & config…', false);
         try {
           var results = await Promise.all([
             ghApi('GET', '/repos/' + REPO + '/contents/config.json'),
-            ghApi('GET', '/repos/' + REPO + '/releases?per_page=30')
+            ghApi('GET', '/repos/' + REPO + '/releases?per_page=30'),
+            ghApi('GET', '/repos/' + REPO + '/commits?path=config.json&per_page=8').catch(function () { return []; })
           ]);
           var fileMeta = results[0];
           var releases = Array.isArray(results[1]) ? results[1] : [];
+          var commits = Array.isArray(results[2]) ? results[2] : [];
           var cfg = JSON.parse(decodeB64Utf8(fileMeta.content || '{}'));
           populateForm(cfg);
 
-          var totalDl = 0;
+          var totalDl = 0, mobDl = 0, tvDl = 0;
+          var releaseCounts = [];
           releases.forEach(function (rel) {
-            (rel.assets || []).forEach(function (a) { totalDl += (a.download_count || 0); });
+            var rDl = 0;
+            (rel.assets || []).forEach(function (a) {
+              var c = a.download_count || 0;
+              totalDl += c; rDl += c;
+              var nm = (a.name || '').toLowerCase();
+              if (nm.indexOf('tv') >= 0) tvDl += c;
+              else if (nm.endsWith('.apk')) mobDl += c;
+            });
+            releaseCounts.push({ tag: rel.tag_name || '—', count: rDl });
           });
+
           $('stat-total-dl').textContent = totalDl.toLocaleString();
+          $('stat-dl-split').textContent = mobDl.toLocaleString() + ' Mobile • ' + tvDl.toLocaleString() + ' TV';
 
           var latest = releases[0];
           if (latest) {
             var apk = (latest.assets || []).find(function (a) { return (a.name || '').endsWith('.apk'); });
             $('stat-latest-ver').textContent = latest.tag_name || '—';
-            $('stat-latest-size').textContent = apk ? ((apk.size / 1048576).toFixed(2) + ' MB • ' + apk.download_count + ' DL') : 'Ready';
+            $('stat-latest-size').textContent = apk ? ((apk.size / 1048576).toFixed(1) + ' MB • ' + apk.download_count + ' DL') : 'Ready';
           }
 
-          var listEl = $('release-list');
-          listEl.innerHTML = '';
-          releases.slice(0, 8).forEach(function (rel) {
-            var dl = 0;
-            (rel.assets || []).forEach(function (a) { dl += (a.download_count || 0); });
-            var row = document.createElement('div');
-            row.className = 'release-item';
-            row.innerHTML = '<strong>' + esc(rel.tag_name || '') + '</strong><span style="color:var(--muted)">' + dl + ' downloads</span>';
-            listEl.appendChild(row);
-          });
+          var chartEl = $('release-chart');
+          chartEl.innerHTML = '';
+          var topReleases = releaseCounts.slice(0, 8);
+          var maxDl = Math.max.apply(null, [1].concat(topReleases.map(function (r) { return r.count; })));
+          if (!topReleases.length) {
+            chartEl.innerHTML = '<div class="empty-note">No releases published yet.</div>';
+          } else {
+            topReleases.forEach(function (r) {
+              var pct = Math.max(4, Math.round((r.count / maxDl) * 100));
+              var row = document.createElement('div');
+              row.className = 'bar-row';
+              row.innerHTML =
+                '<span class="bar-tag">' + esc(r.tag) + '</span>' +
+                '<div class="bar-track"><div class="bar-fill" style="width:' + pct + '%"></div></div>' +
+                '<span class="bar-val">' + r.count.toLocaleString() + ' DL</span>';
+              chartEl.appendChild(row);
+            });
+          }
+
+          var cList = $('commit-list');
+          cList.innerHTML = '';
+          if (!commits.length) {
+            cList.innerHTML = '<div class="empty-note">No commit history available.</div>';
+          } else {
+            commits.forEach(function (c) {
+              var msg = (c.commit && c.commit.message) || 'Config update';
+              var date = (c.commit && c.commit.author && c.commit.author.date) ? new Date(c.commit.author.date).toLocaleString() : '';
+              var row = document.createElement('div');
+              row.className = 'info-row';
+              row.innerHTML = '<span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"><strong>' + esc(msg.split('\n')[0]) + '</strong></span><span style="font-size:11px;color:var(--muted);flex:0 0 auto;">' + esc(date) + '</span>';
+              cList.appendChild(row);
+            });
+          }
 
           setStatus('Synced • Ready to edit', true);
         } catch (err) {
@@ -936,7 +1426,7 @@
       async function verifyAndEnter(token) {
         authToken = (token || '').trim();
         if (!authToken) {
-          $('login-err').textContent = 'Please paste your Admin Access Token.';
+          $('login-err').textContent = 'Please paste your GitHub Admin Access Token.';
           $('login-err').classList.remove('hidden');
           return;
         }
@@ -946,12 +1436,13 @@
         try {
           var repoInfo = await ghApi('GET', '/repos/' + REPO);
           if (!repoInfo.permissions || !repoInfo.permissions.push) {
-            throw new Error('This token does not have admin write permission on CineNova.');
+            throw new Error('This token does not have write permission on CineNova.');
           }
           localStorage.setItem(STORAGE_KEY, authToken);
           $('login-view').classList.add('hidden');
           $('dash-view').classList.remove('hidden');
           $('header-actions').classList.remove('hidden');
+          $('tab-bar').classList.remove('hidden');
           $('save-bar').classList.remove('hidden');
           await loadDashboardData();
         } catch (err) {
@@ -960,7 +1451,7 @@
           $('login-err').classList.remove('hidden');
         } finally {
           $('login-btn').disabled = false;
-          $('login-btn').textContent = 'Unlock Admin Panel';
+          $('login-btn').textContent = 'Unlock Command Center';
         }
       }
 
@@ -971,45 +1462,19 @@
         setStatus('Publishing live config.json…', false);
         try {
           var latestMeta = await ghApi('GET', '/repos/' + REPO + '/contents/config.json');
-          var baseCfg = JSON.parse(decodeB64Utf8(latestMeta.content || '{}'));
-
-          var updated = Object.assign({}, baseCfg, {
-            pinnedHero: pinnedHero,
-            featuredShelfTitle: $('featuredShelfTitle').value.trim() || 'Featured Picks',
-            pinnedShelf: pinnedShelf,
-            homeLayoutOrder: homeLayoutOrder,
-            hiddenHomeSections: Object.keys(hiddenHomeSections),
-            noticeEnabled: $('noticeEnabled').checked,
-            noticeTitle: $('noticeTitle').value.trim() || 'CineNova Update',
-            noticeMessage: $('noticeMessage').value.trim(),
-            noticeActionLabel: $('noticeActionLabel').value.trim(),
-            noticeActionUrl: $('noticeActionUrl').value.trim(),
-            sponsorEnabled: $('sponsorEnabled').checked,
-            sponsorBadge: $('sponsorBadge').value.trim() || 'SPONSORED',
-            sponsorTitle: $('sponsorTitle').value.trim(),
-            sponsorSubtitle: $('sponsorSubtitle').value.trim(),
-            sponsorActionLabel: $('sponsorActionLabel').value.trim() || 'Open',
-            sponsorUrl: $('sponsorUrl').value.trim(),
-            maintenanceMode: $('maintenanceMode').checked,
-            maintenanceTitle: $('maintenanceTitle').value.trim() || 'Server Upgrade in Progress',
-            maintenanceMessage: $('maintenanceMessage').value.trim(),
-            forceUpdate: $('forceUpdate').checked,
-            defaultSource: $('defaultSource').value,
-            supportLabel: $('supportLabel').value.trim() || 'Official Download Page',
-            supportUrl: $('supportUrl').value.trim(),
-            autoPushEnabled: $('autoPushEnabled').checked,
-            autoPushDailyCap: Math.max(0, Math.min(50, parseInt($('autoPushDailyCap').value, 10) || 0)),
-            autoPushIntervalMinutes: Math.max(15, Math.min(1440, parseInt($('autoPushIntervalMinutes').value, 10) || 180)),
-            autoPushFirstDelayMinutes: Math.max(1, Math.min(120, parseInt($('autoPushFirstDelayMinutes').value, 10) || 10))
-          });
+          var remoteBase = JSON.parse(decodeB64Utf8(latestMeta.content || '{}'));
+          var updated = Object.assign({}, remoteBase, collectConfigObject());
 
           await ghApi('PUT', '/repos/' + REPO + '/contents/config.json', {
-            message: 'Admin Panel layout & content update',
+            message: 'Admin Command Center update',
             content: encodeB64Utf8(JSON.stringify(updated, null, 2) + '\n'),
             sha: latestMeta.sha,
             branch: 'main'
           });
-          setStatus('Published live! Apps sync within seconds (no CDN delay).', true);
+          baseConfigObj = updated;
+          syncRawJsonEditor();
+          setDirty(false);
+          setStatus('Published live! Connected apps sync automatically.', true);
         } catch (err) {
           setStatus('Publish failed: ' + err.message, false);
         } finally {
@@ -1018,6 +1483,53 @@
         }
       }
 
+      // Wire Tabs
+      document.querySelectorAll('.tab-btn').forEach(function (btn) {
+        btn.onclick = function () { switchTab(btn.getAttribute('data-tab')); };
+      });
+
+      // Wire Search Type Chips
+      document.querySelectorAll('#search-type-chips .chip').forEach(function (ch) {
+        ch.onclick = function () {
+          document.querySelectorAll('#search-type-chips .chip').forEach(function (x) { x.classList.remove('active'); });
+          ch.classList.add('active');
+          activeSearchType = parseInt(ch.getAttribute('data-stype'), 10) || 0;
+        };
+      });
+
+      // Wire Push Presets
+      document.querySelectorAll('[data-push-preset]').forEach(function (btn) {
+        btn.onclick = function () {
+          var parts = btn.getAttribute('data-push-preset').split(',');
+          var cap = parseInt(parts[0], 10);
+          $('autoPushEnabled').checked = cap > 0;
+          $('autoPushDailyCap').value = cap;
+          $('autoPushIntervalMinutes').value = parts[1];
+          $('autoPushFirstDelayMinutes').value = parts[2];
+          updatePreviews(); setDirty(true);
+        };
+      });
+
+      // Wire Notice Templates
+      var NOTICE_TPLS = {
+        drop: ['🔥 New HD Movie Drop!', 'Fresh 2026 HD movies & new anime episodes are live now. Tap to stream!', 'Watch Now'],
+        speed: ['⚡ Faster Servers Live', 'Upgraded streaming mirrors & multi-connection downloads are now active.', 'Explore'],
+        telegram: ['📢 Join Our Community', 'Get instant movie requests, updates, and APK announcements.', 'Join Now'],
+        update: ['🚀 New Update Ready', 'Update CineNova for faster downloads, bug fixes, and smoother playback.', 'Update']
+      };
+      document.querySelectorAll('[data-notice-tpl]').forEach(function (btn) {
+        btn.onclick = function () {
+          var tpl = NOTICE_TPLS[btn.getAttribute('data-notice-tpl')];
+          if (!tpl) return;
+          $('noticeEnabled').checked = true;
+          $('noticeTitle').value = tpl[0];
+          $('noticeMessage').value = tpl[1];
+          $('noticeActionLabel').value = tpl[2];
+          updatePreviews(); setDirty(true);
+        };
+      });
+
+      // Wire Core Buttons
       $('login-btn').onclick = function () { verifyAndEnter($('token-input').value); };
       $('token-input').onkeydown = function (e) { if (e.key === 'Enter') verifyAndEnter($('token-input').value); };
       $('refresh-btn').onclick = loadDashboardData;
@@ -1026,16 +1538,12 @@
       $('catalog-search-input').onkeydown = function (e) { if (e.key === 'Enter') searchCatalog(); };
       $('custom-pin-hero-btn').onclick = function () { var p = buildCustomLinkPin(); if (p) addPinnedItem(pinnedHero, p); };
       $('custom-pin-shelf-btn').onclick = function () { var p = buildCustomLinkPin(); if (p) addPinnedItem(pinnedShelf, p); };
-      $('reset-layout-btn').onclick = function () { homeLayoutOrder = DEFAULT_ORDER.slice(); hiddenHomeSections = {}; renderLayoutList(); };
-      $('logout-btn').onclick = function () {
-        localStorage.removeItem(STORAGE_KEY);
-        authToken = '';
-        $('token-input').value = '';
-        $('dash-view').classList.add('hidden');
-        $('header-actions').classList.add('hidden');
-        $('save-bar').classList.add('hidden');
-        $('login-view').classList.remove('hidden');
-      };
+      $('clear-hero-btn').onclick = function () { pinnedHero = []; renderPinnedLists(); setDirty(true); };
+      $('clear-shelf-btn').onclick = function () { pinnedShelf = []; renderPinnedLists(); setDirty(true); };
+      $('show-all-layout-btn').onclick = function () { hiddenHomeSections = {}; renderLayoutList(); setDirty(true); };
+      $('reset-layout-btn').onclick = function () { homeLayoutOrder = DEFAULT_ORDER.slice(); hiddenHomeSections = {}; renderLayoutList(); setDirty(true); };
+      $('run-health-btn').onclick = runHealthCheck;
+
       $('copy-share-btn').onclick = function () {
         var url = 'https://adriyanmimu-tech.github.io/CineNova-Releases/';
         if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -1043,13 +1551,89 @@
         }
       };
 
+      $('copy-fcm-btn').onclick = function () {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText($('fcm-output').value).then(function () {
+            setStatus('Copied FCM push payload JSON!', true);
+          });
+        }
+      };
+
+      $('export-json-btn').onclick = function () {
+        var blob = new Blob([JSON.stringify(collectConfigObject(), null, 2) + '\n'], { type: 'application/json' });
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'cinenova-config-' + new Date().toISOString().slice(0, 10) + '.json';
+        a.click();
+        setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+        setStatus('Exported config backup JSON.', true);
+      };
+
+      $('import-json-btn').onclick = function () { $('import-file-input').click(); };
+      $('import-file-input').onchange = function (e) {
+        var file = e.target.files && e.target.files[0];
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function () {
+          try {
+            var parsed = JSON.parse(String(reader.result || '{}'));
+            populateForm(parsed);
+            setDirty(true);
+            setStatus('Imported backup JSON — review and tap Publish Changes.', true);
+          } catch (err) {
+            $('json-status').textContent = 'Invalid JSON file: ' + err.message;
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      };
+
+      $('apply-json-btn').onclick = function () {
+        try {
+          var parsed = JSON.parse($('raw-json-editor').value);
+          populateForm(parsed);
+          setDirty(true);
+          $('json-status').textContent = 'Valid JSON applied to form. Tap Publish Changes to go live.';
+        } catch (err) {
+          $('json-status').textContent = 'JSON error: ' + err.message;
+        }
+      };
+
+      $('logout-btn').onclick = function () {
+        if (isDirty && !confirm('You have unsaved changes. Sign out anyway?')) return;
+        localStorage.removeItem(STORAGE_KEY);
+        authToken = '';
+        setDirty(false);
+        $('token-input').value = '';
+        $('dash-view').classList.add('hidden');
+        $('header-actions').classList.add('hidden');
+        $('tab-bar').classList.add('hidden');
+        $('save-bar').classList.add('hidden');
+        $('login-view').classList.remove('hidden');
+      };
+
+      window.addEventListener('beforeunload', function (e) {
+        if (isDirty) { e.preventDefault(); e.returnValue = ''; }
+      });
+
+      // Track dirty state on editable fields
       [
-        'noticeEnabled', 'noticeTitle', 'noticeMessage', 'noticeActionLabel', 'noticeActionUrl',
-        'sponsorEnabled', 'sponsorBadge', 'sponsorTitle', 'sponsorSubtitle', 'sponsorActionLabel', 'sponsorUrl',
-        'maintenanceMode'
+        'featuredShelfTitle', 'noticeEnabled', 'noticeTitle', 'noticeMessage',
+        'noticeActionLabel', 'noticeActionUrl', 'maintenanceMode', 'maintenanceTitle',
+        'maintenanceMessage', 'forceUpdate', 'latestVersionCode', 'latestVersionName',
+        'updateTitle', 'updateMessage', 'updateUrl', 'mobileLatestVersionName',
+        'mobileUpdateUrl', 'tvLatestVersionName', 'tvUpdateUrl', 'defaultSource',
+        'supportLabel', 'supportUrl', 'autoPushEnabled', 'autoPushDailyCap',
+        'autoPushIntervalMinutes', 'autoPushFirstDelayMinutes'
       ].forEach(function (id) {
-        $(id).addEventListener('input', updatePreviews);
-        $(id).addEventListener('change', updatePreviews);
+        var el = $(id);
+        if (!el) return;
+        el.addEventListener('input', function () { updatePreviews(); setDirty(true); });
+        el.addEventListener('change', function () { updatePreviews(); setDirty(true); });
+      });
+
+      ['fcm-title', 'fcm-body', 'fcm-image', 'fcm-url'].forEach(function (id) {
+        $(id).addEventListener('input', buildFcmPayload);
       });
 
       var saved = localStorage.getItem(STORAGE_KEY);
