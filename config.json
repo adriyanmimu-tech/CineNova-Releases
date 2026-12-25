@@ -44,15 +44,15 @@
   "hiddenHomeSections": [],
   "mobileLatestVersionCode": 182,
   "mobileLatestVersionName": "1.172",
-  "tvLatestVersionCode": 189,
-  "tvLatestVersionName": "1.179",
+  "tvLatestVersionCode": 190,
+  "tvLatestVersionName": "1.180",
   "mobileUpdateUrl": "https://github.com/adriyanmimu-tech/CineNova-Releases/releases/download/v1.172/CineNova-Mobile-release.apk",
-  "tvUpdateUrl": "https://github.com/adriyanmimu-tech/CineNova-Releases/releases/download/tv-v1.179/CineNova-TV-release.apk",
+  "tvUpdateUrl": "https://github.com/adriyanmimu-tech/CineNova-Releases/releases/download/tv-v1.180/CineNova-TV-release.apk",
   "winLatestVersionName": "1.131",
   "winUpdateUrl": "https://github.com/adriyanmimu-tech/CineNova-Releases/releases/download/v1.131/CineNova-Windows-Setup.msi",
   "autoPushEnabled": true,
   "autoPushDailyCap": 5,
   "autoPushIntervalMinutes": 180,
   "autoPushFirstDelayMinutes": 10,
-  "tvUpdateMessage": "\u2022 New top navigation bar with all categories (Home, Movies, Series, Anime, Dramas, 4K, 18+, Upcoming)\n\u2022 Split auto-advancing hero banner with poster thumbnails\n\u2022 Sleek Categories cards and D-Pad clickable Browse by OTT shelf\n\u2022 Compact horizontal Continue Watching cards with clock tile & Clear button\n\u2022 Fixed 50% black backdrop cutoff & smoother TV scrolling performance\n\u2022 Fixed DS4K titles falsely labeled as 4K\n\u2022 Strict TV vs Mobile update isolation"
+  "tvUpdateMessage": "\u2022 New TV side rail & clean top categories\n\u2022 Smoother startup & fixed TV crash\n\u2022 Offline downloads now play with subtitles"
 }
