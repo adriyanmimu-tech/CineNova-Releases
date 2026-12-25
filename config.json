@@ -1,10 +1,10 @@
 {
   "appName": "CineNova",
-  "latestVersionCode": 193,
-  "latestVersionName": "1.183",
+  "latestVersionCode": 194,
+  "latestVersionName": "1.184",
   "forceUpdate": false,
   "updateTitle": "New CineNova Update Available",
-  "updateMessage": "• Offline downloads now play with subtitles\n• Faster, smoother playback & stability fixes\n• Improved update dialog & episode sorting",
+  "updateMessage": "\u2022 Offline downloads now play with subtitles\n\u2022 Faster, smoother playback & stability fixes\n\u2022 Improved update dialog & episode sorting",
   "updateUrl": "https://adriyanmimu-tech.github.io/CineNova-Releases/",
   "maintenanceMode": true,
   "maintenanceTitle": "Server Upgrade in Progress",
@@ -43,11 +43,11 @@
     "recommended"
   ],
   "hiddenHomeSections": [],
-  "mobileLatestVersionCode": 193,
-  "mobileLatestVersionName": "1.183",
+  "mobileLatestVersionCode": 194,
+  "mobileLatestVersionName": "1.184",
   "tvLatestVersionCode": 190,
   "tvLatestVersionName": "1.180",
-  "mobileUpdateUrl": "https://github.com/adriyanmimu-tech/CineNova-Releases/releases/download/v1.183/CineNova-Mobile-release.apk",
+  "mobileUpdateUrl": "https://github.com/adriyanmimu-tech/CineNova-Releases/releases/download/v1.184/CineNova-Mobile-release.apk",
   "tvUpdateUrl": "https://github.com/adriyanmimu-tech/CineNova-Releases/releases/download/tv-v1.180/CineNova-TV-release.apk",
   "winLatestVersionName": "1.131",
   "winUpdateUrl": "https://github.com/adriyanmimu-tech/CineNova-Releases/releases/download/v1.131/CineNova-Windows-Setup.msi",
@@ -55,6 +55,6 @@
   "autoPushDailyCap": 5,
   "autoPushIntervalMinutes": 180,
   "autoPushFirstDelayMinutes": 10,
-  "tvUpdateMessage": "• New TV side rail & clean top categories\n• Smoother startup & fixed TV crash\n• Offline downloads now play with subtitles",
-  "mobileUpdateMessage": "• Offline downloads now play with subtitles\n• Faster, smoother playback & stability fixes\n• Improved update dialog & episode sorting"
+  "tvUpdateMessage": "\u2022 New TV side rail & clean top categories\n\u2022 Smoother startup & fixed TV crash\n\u2022 Offline downloads now play with subtitles",
+  "mobileUpdateMessage": "\u2022 Offline downloads now play with subtitles\n\u2022 Faster, smoother playback & stability fixes\n\u2022 Improved update dialog & episode sorting"
 }
