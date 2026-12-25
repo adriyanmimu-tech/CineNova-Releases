@@ -1,10 +1,10 @@
 {
   "appName": "CineNova",
-  "latestVersionCode": 182,
-  "latestVersionName": "1.172",
+  "latestVersionCode": 191,
+  "latestVersionName": "1.181",
   "forceUpdate": false,
   "updateTitle": "New CineNova Update Available",
-  "updateMessage": "\u2022 Restored MovieBox 1080p & DASH playback (x-fetc-url handshake fix)\n\u2022 Grouped downloaded series episodes in order (S01 E01, E02, E03...)\n\u2022 Offline Next Episode & auto-play countdown for downloaded episodes\n\u2022 Watch progress % and Watched status on each downloaded episode\n\u2022 Improved What's New changelog box inside the update dialog\n\u2022 TV Home: OTT Platforms moved higher, Search shortcut added top-right, smoother scrolling & 4K audio fixes\n\u2022 TV Continue Watching: Remove & Remove All options added",
+  "updateMessage": "\u2022 Offline downloads now play with subtitles\n\u2022 Faster, smoother playback & stability fixes\n\u2022 Improved update dialog & episode sorting",
   "updateUrl": "https://adriyanmimu-tech.github.io/CineNova-Releases/",
   "maintenanceMode": false,
   "maintenanceTitle": "Server Upgrade in Progress",
@@ -42,11 +42,11 @@
     "popular"
   ],
   "hiddenHomeSections": [],
-  "mobileLatestVersionCode": 182,
-  "mobileLatestVersionName": "1.172",
+  "mobileLatestVersionCode": 191,
+  "mobileLatestVersionName": "1.181",
   "tvLatestVersionCode": 190,
   "tvLatestVersionName": "1.180",
-  "mobileUpdateUrl": "https://github.com/adriyanmimu-tech/CineNova-Releases/releases/download/v1.172/CineNova-Mobile-release.apk",
+  "mobileUpdateUrl": "https://github.com/adriyanmimu-tech/CineNova-Releases/releases/download/v1.181/CineNova-Mobile-release.apk",
   "tvUpdateUrl": "https://github.com/adriyanmimu-tech/CineNova-Releases/releases/download/tv-v1.180/CineNova-TV-release.apk",
   "winLatestVersionName": "1.131",
   "winUpdateUrl": "https://github.com/adriyanmimu-tech/CineNova-Releases/releases/download/v1.131/CineNova-Windows-Setup.msi",
@@ -54,5 +54,6 @@
   "autoPushDailyCap": 5,
   "autoPushIntervalMinutes": 180,
   "autoPushFirstDelayMinutes": 10,
-  "tvUpdateMessage": "\u2022 New TV side rail & clean top categories\n\u2022 Smoother startup & fixed TV crash\n\u2022 Offline downloads now play with subtitles"
+  "tvUpdateMessage": "\u2022 New TV side rail & clean top categories\n\u2022 Smoother startup & fixed TV crash\n\u2022 Offline downloads now play with subtitles",
+  "mobileUpdateMessage": "\u2022 Offline downloads now play with subtitles\n\u2022 Faster, smoother playback & stability fixes\n\u2022 Improved update dialog & episode sorting"
 }
