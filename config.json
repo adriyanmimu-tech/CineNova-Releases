@@ -75,5 +75,7 @@
     "enableTrailerButton": true,
     "enableSceneGallery": true,
     "enableEpisodeBadges": true
-  }
+  },
+  "macLatestVersionName": "1.191",
+  "macUpdateUrl": "https://github.com/adriyanmimu-tech/CineNova-Releases/releases/download/v1.191/CineNova-macOS.dmg"
 }
