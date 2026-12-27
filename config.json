@@ -6,7 +6,7 @@
   "updateTitle": "New CineNova Update Available",
   "updateMessage": "• Restored missing Anime/Series seasons & fixed endless spinner hang\n• Fixed repeat update prompt loop + added Smart Delta Patch (~90% smaller future updates) & Live Hot-Patch config\n• Added dedicated Bangla category tab (Phone, TV & PC) + moved TV Search to left side\n• Add custom .srt subtitles directly inside Fullscreen + disabled mini/small screen on Android TV\n• Compacted Home top bar, hero banner, posters & bottom nav + limited Latest Releases to last 7 days\n• Added Official Trailers, Scenes & Stills gallery, EP badges, Ambient poster colors & OTT Monthly Calendar",
   "updateUrl": "https://adriyanmimu-tech.github.io/CineNova-Releases/",
-  "maintenanceMode": true,
+  "maintenanceMode": false,
   "maintenanceTitle": "Server Upgrade in Progress",
   "maintenanceMessage": "CineNova is getting faster servers right now. Please try again in a few minutes.",
   "noticeEnabled": false,
