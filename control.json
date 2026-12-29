@@ -1,10 +1,10 @@
 {
   "meta": {
     "schemaVersion": 1,
-    "revision": 5,
-    "updatedAt": "2026-12-29T11:08:25Z",
+    "revision": 6,
+    "updatedAt": "2026-12-29T13:54:13Z",
     "updatedBy": "CineNova Master Control",
-    "controlServerUrl": ""
+    "controlServerUrl": "https://cinenova-control.whoi87698.workers.dev"
   },
   "branding": {
     "activeIcon": "default",
@@ -27,7 +27,7 @@
     "enableBanglaAutoSub": true,
     "enableCloudSync": true,
     "enableTrailerButton": true,
-    "enableSceneGallery": true,
+    "enableSceneGallery": false,
     "enableEpisodeBadges": true,
     "enableMovieRequest": true,
     "enableAutoTelemetry": true,
@@ -49,6 +49,9 @@
     "autoMaxHeightTv": 2160,
     "initialBitrateMobileKbps": 850,
     "initialBitrateTvKbps": 1500,
+    "bufferForPlaybackMobileMs": 150,
+    "bufferForPlaybackTvMs": 350,
+    "posterProxyBaseUrl": "https://cinenova-control.whoi87698.workers.dev/img",
     "batchDownloadDelayMs": 450,
     "detailPathOverrides": {}
   },
