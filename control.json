@@ -1,0 +1,58 @@
+{
+  "meta": {
+    "schemaVersion": 1,
+    "revision": 1,
+    "updatedAt": "2026-12-29T00:05:00Z",
+    "updatedBy": "CineNova Master Control",
+    "controlServerUrl": ""
+  },
+  "branding": {
+    "activeIcon": "default",
+    "appName": "CineNova",
+    "accentColorHex": "",
+    "backgroundColorHex": "",
+    "surfaceColorHex": "",
+    "splashLogoUrl": "",
+    "homeBannerEnabled": false,
+    "homeBannerText": "",
+    "homeBannerColorHex": "#E52D38",
+    "homeBannerActionUrl": ""
+  },
+  "features": {
+    "enableDownloads": true,
+    "enableBatchDownload": true,
+    "enableLiveSports": true,
+    "enableReels": true,
+    "enableComments": true,
+    "enableBanglaAutoSub": true,
+    "enableCloudSync": true,
+    "enableTrailerButton": true,
+    "enableSceneGallery": true,
+    "enableEpisodeBadges": true,
+    "enableMovieRequest": true,
+    "enableAutoTelemetry": true,
+    "disabledSources": []
+  },
+  "playerAndNetwork": {
+    "movieBoxHosts": [],
+    "movieBoxMobileHosts": [],
+    "movieBoxH5SecHeader": "",
+    "movieBoxThiefHeader": "",
+    "movieBoxDefaultReferer": "",
+    "edgeNextFallbackPops": [],
+    "hdHub4uDomain": "",
+    "movieLinkBdDomain": "",
+    "myFlixBdDomain": "",
+    "ffmpegAudioMode": "auto",
+    "preferDashOverMp4": true,
+    "autoMaxHeightMobile": 1080,
+    "autoMaxHeightTv": 2160,
+    "initialBitrateMobileKbps": 2200,
+    "initialBitrateTvKbps": 2400,
+    "batchDownloadDelayMs": 450,
+    "detailPathOverrides": {}
+  },
+  "customShelves": [],
+  "customCatalog": [],
+  "streamOverrides": {}
+}
