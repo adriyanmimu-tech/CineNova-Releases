@@ -244,10 +244,54 @@ def fetch_moviebox_home():
             if banners or sections:
                 if not trending and sections:
                     trending = sections[0]["items"][:16]
+                # Guarantee 18 distinct pure-MovieBox hero banners so all 12 app banner slots stay
+                # 100% MovieBox (never falling back to secondary-site items like Brother/Police Complaint).
+                seen_banner_keys = set()
+                curated_banners = []
+
+                def banner_norm_key(title):
+                    t = re.sub(r"\[[^\]]*\]|\([^\)]*\)", " ", str(title or "")).lower()
+                    t = re.sub(r"\b(?:season|s)\s*\d+\b", " ", t)
+                    return re.sub(r"[^a-z0-9]+", "", t)
+
+                def add_banner_candidate(item, skip_cam=False):
+                    if not item:
+                        return
+                    title = str(item.get("title") or "").strip()
+                    if not title:
+                        return
+                    tl = title.lower()
+                    if any(bad in tl for bad in ("join communities", "join moviebox", "install on tv")):
+                        return
+                    if skip_cam and any(cam in tl for cam in ("[cam]", "camrip", "hdts", "hdtc")):
+                        return
+                    if not (item.get("posterUrl") or item.get("backdropUrl")):
+                        return
+                    key = banner_norm_key(title) or str(item.get("id") or "")
+                    if not key or key in seen_banner_keys:
+                        return
+                    seen_banner_keys.add(key)
+                    curated_banners.append(item)
+
+                # 1) Official MovieBox hero banners first (clean ones first, then any remaining)
+                for bi in banners:
+                    add_banner_candidate(bi, skip_cam=True)
+                for bi in banners:
+                    add_banner_candidate(bi, skip_cam=False)
+                # 2) Top up to 18 pure MovieBox items from MovieBox Trending & Featured sections
+                pool = list(trending)
+                for sec in sections:
+                    pool.extend(sec.get("items") or [])
+                for cand in pool:
+                    if len(curated_banners) >= 18:
+                        break
+                    if str(cand.get("source") or "").lower() == "moviebox":
+                        add_banner_candidate(cand, skip_cam=True)
+                banners = curated_banners
                 break
         except Exception as e:
             print(f"MovieBox home error on {host}: {e}")
-    return banners[:10], sections[:14], trending[:16]
+    return banners[:18], sections[:14], trending[:16]
 
 
 def main():
