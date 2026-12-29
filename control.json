@@ -1,8 +1,8 @@
 {
   "meta": {
     "schemaVersion": 1,
-    "revision": 2,
-    "updatedAt": "2026-12-29T05:35:13Z",
+    "revision": 3,
+    "updatedAt": "2026-12-29T08:20:59Z",
     "updatedBy": "CineNova Master Control",
     "controlServerUrl": ""
   },
@@ -31,7 +31,11 @@
     "enableEpisodeBadges": true,
     "enableMovieRequest": true,
     "enableAutoTelemetry": true,
-    "disabledSources": []
+    "disabledSources": [
+      "movielinkbd",
+      "myflixbd",
+      "hdhub4u"
+    ]
   },
   "playerAndNetwork": {
     "movieBoxHosts": [],
