@@ -1,8 +1,8 @@
 {
   "meta": {
     "schemaVersion": 1,
-    "revision": 4,
-    "updatedAt": "2026-12-29T08:23:14Z",
+    "revision": 5,
+    "updatedAt": "2026-12-29T11:08:25Z",
     "updatedBy": "CineNova Master Control",
     "controlServerUrl": ""
   },
@@ -47,8 +47,8 @@
     "preferDashOverMp4": true,
     "autoMaxHeightMobile": 720,
     "autoMaxHeightTv": 2160,
-    "initialBitrateMobileKbps": 900,
-    "initialBitrateTvKbps": 2400,
+    "initialBitrateMobileKbps": 850,
+    "initialBitrateTvKbps": 1500,
     "batchDownloadDelayMs": 450,
     "detailPathOverrides": {}
   },
