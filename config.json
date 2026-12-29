@@ -14,7 +14,7 @@
   "noticeMessage": "",
   "noticeActionLabel": "",
   "noticeActionUrl": "",
-  "defaultSource": "moviebox",
+  "defaultSource": "all",
   "supportUrl": "https://adriyanmimu-tech.github.io/CineNova-Releases/",
   "supportLabel": "Official Download Page",
   "sponsorEnabled": false,
