@@ -1,0 +1,29 @@
+name: Refresh CineNova Edge CDN Feeds
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh-feeds:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Generate Edge JSON Feeds
+        run: FEEDS_OUT_DIR=feeds python3 scripts/build_edge_feeds.py
+      - name: Commit & Push Fresh Feeds
+        run: |
+          git config user.name "CineNova Edge Bot"
+          git config user.email "bot@cinenova.app"
+          git add feeds/*.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Auto-refresh Edge CDN feeds"
+            git push
+          fi
