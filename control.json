@@ -1,8 +1,8 @@
 {
   "meta": {
     "schemaVersion": 1,
-    "revision": 7,
-    "updatedAt": "2026-12-29T15:19:53.745Z",
+    "revision": 8,
+    "updatedAt": "2026-12-29T15:47:25.920Z",
     "updatedBy": "CineNova Master Control",
     "controlServerUrl": "https://cinenova-control.whoi87698.workers.dev"
   },
@@ -47,10 +47,10 @@
     "preferDashOverMp4": false,
     "autoMaxHeightMobile": 720,
     "autoMaxHeightTv": 2160,
-    "initialBitrateMobileKbps": 850,
-    "initialBitrateTvKbps": 1500,
-    "bufferForPlaybackMobileMs": 150,
-    "bufferForPlaybackTvMs": 350,
+    "initialBitrateMobileKbps": 650,
+    "initialBitrateTvKbps": 1100,
+    "bufferForPlaybackMobileMs": 100,
+    "bufferForPlaybackTvMs": 180,
     "posterProxyBaseUrl": "https://cinenova-control.whoi87698.workers.dev/img",
     "batchDownloadDelayMs": 450,
     "detailPathOverrides": {}
