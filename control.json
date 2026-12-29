@@ -1,8 +1,8 @@
 {
   "meta": {
     "schemaVersion": 1,
-    "revision": 9,
-    "updatedAt": "2026-12-29T16:03:31.664Z",
+    "revision": 10,
+    "updatedAt": "2026-12-29T18:08:14.560Z",
     "updatedBy": "CineNova Master Control",
     "controlServerUrl": "https://cinenova-control.whoi87698.workers.dev"
   },
@@ -51,7 +51,7 @@
     "initialBitrateTvKbps": 1100,
     "bufferForPlaybackMobileMs": 100,
     "bufferForPlaybackTvMs": 180,
-    "posterProxyBaseUrl": "https://cinenova-control.whoi87698.workers.dev/img",
+    "posterProxyBaseUrl": "",
     "batchDownloadDelayMs": 450,
     "detailPathOverrides": {}
   },
