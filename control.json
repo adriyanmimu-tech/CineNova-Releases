@@ -1,8 +1,8 @@
 {
   "meta": {
     "schemaVersion": 1,
-    "revision": 1,
-    "updatedAt": "2026-12-29T00:05:00Z",
+    "revision": 2,
+    "updatedAt": "2026-12-29T05:35:13Z",
     "updatedBy": "CineNova Master Control",
     "controlServerUrl": ""
   },
@@ -45,9 +45,9 @@
     "myFlixBdDomain": "",
     "ffmpegAudioMode": "auto",
     "preferDashOverMp4": true,
-    "autoMaxHeightMobile": 1080,
+    "autoMaxHeightMobile": 720,
     "autoMaxHeightTv": 2160,
-    "initialBitrateMobileKbps": 2200,
+    "initialBitrateMobileKbps": 900,
     "initialBitrateTvKbps": 2400,
     "batchDownloadDelayMs": 450,
     "detailPathOverrides": {}
