@@ -1,9 +1,9 @@
 {
   "meta": {
     "schemaVersion": 1,
-    "revision": 11,
-    "updatedAt": "2026-12-30T07:55:00.000Z",
-    "updatedBy": "CineNova Hot-Patch (x-fetch-thief1)",
+    "revision": 13,
+    "updatedAt": "2026-12-30T09:49:55.287Z",
+    "updatedBy": "CineNova Hot-Patch (api.inmoviebox.com first)",
     "controlServerUrl": "https://cinenova-control.whoi87698.workers.dev"
   },
   "branding": {
@@ -35,7 +35,14 @@
   },
   "playerAndNetwork": {
     "movieBoxHosts": [],
-    "movieBoxMobileHosts": [],
+    "movieBoxMobileHosts": [
+      "https://api.inmoviebox.com",
+      "https://api4sg.aoneroom.com",
+      "https://api5.aoneroom.com",
+      "https://api4.aoneroom.com",
+      "https://api6.aoneroom.com",
+      "https://api3.aoneroom.com"
+    ],
     "movieBoxH5SecHeader": "h5sec ",
     "movieBoxThiefHeader": "everyday \r\nx-fetch-thief1: everyday1 ",
     "movieBoxDefaultReferer": "",
