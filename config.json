@@ -4,7 +4,7 @@
   "latestVersionName": "1.255",
   "forceUpdate": false,
   "updateTitle": "New CineNova Update Available",
-  "updateMessage": "\u2022 Turbo Instant-Play Engine: 150ms Mobile / 350ms TV first-frame start, 1MB first-chunk & HLS segment disk prefetcher, persistent BandwidthMeter, hot CDN TLS pool & parallel first-winner fallback\n\u2022 Dedicated YouTube category tab (Trending, Natok, Music, Movies, Comedy + built-in YouTube Search) \u2014 normal Search stays 100% pure Movies, Series & Anime\n\u2022 Fixed YouTube / Natok click crash on Android 12-15 phones (safe WebView + onRenderProcessGone recovery)\n\u2022 Fixed Bangla / MyFlixBD movies & web series ('Kalo Bou' & more) + permanent In-App Update fix (V1+V2 signing)",
+  "updateMessage": "• Turbo Instant-Play Engine: 150ms Mobile / 350ms TV first-frame start, 1MB first-chunk & HLS segment disk prefetcher, persistent BandwidthMeter, hot CDN TLS pool & parallel first-winner fallback\n• Dedicated YouTube category tab (Trending, Natok, Music, Movies, Comedy + built-in YouTube Search) — normal Search stays 100% pure Movies, Series & Anime\n• Fixed YouTube / Natok click crash on Android 12-15 phones (safe WebView + onRenderProcessGone recovery)\n• Fixed Bangla / MyFlixBD movies & web series ('Kalo Bou' & more) + permanent In-App Update fix (V1+V2 signing)",
   "updateUrl": "https://adriyanmimu-tech.github.io/CineNova-Releases/",
   "maintenanceMode": false,
   "maintenanceTitle": "Server Upgrade in Progress",
@@ -55,8 +55,8 @@
   "autoPushDailyCap": 5,
   "autoPushIntervalMinutes": 180,
   "autoPushFirstDelayMinutes": 10,
-  "tvUpdateMessage": "\u2022 Turbo Instant-Play Engine: 150ms Mobile / 350ms TV first-frame start, 1MB first-chunk & HLS segment disk prefetcher, persistent BandwidthMeter, hot CDN TLS pool & parallel first-winner fallback\n\u2022 Dedicated YouTube category tab (Trending, Natok, Music, Movies, Comedy + built-in YouTube Search) \u2014 normal Search stays 100% pure Movies, Series & Anime\n\u2022 Fixed YouTube / Natok click crash on Android 12-15 phones (safe WebView + onRenderProcessGone recovery)\n\u2022 Fixed Bangla / MyFlixBD movies & web series ('Kalo Bou' & more) + permanent In-App Update fix (V1+V2 signing)",
-  "mobileUpdateMessage": "\u2022 Turbo Instant-Play Engine: 150ms Mobile / 350ms TV first-frame start, 1MB first-chunk & HLS segment disk prefetcher, persistent BandwidthMeter, hot CDN TLS pool & parallel first-winner fallback\n\u2022 Dedicated YouTube category tab (Trending, Natok, Music, Movies, Comedy + built-in YouTube Search) \u2014 normal Search stays 100% pure Movies, Series & Anime\n\u2022 Fixed YouTube / Natok click crash on Android 12-15 phones (safe WebView + onRenderProcessGone recovery)\n\u2022 Fixed Bangla / MyFlixBD movies & web series ('Kalo Bou' & more) + permanent In-App Update fix (V1+V2 signing)",
+  "tvUpdateMessage": "• Turbo Instant-Play Engine: 150ms Mobile / 350ms TV first-frame start, 1MB first-chunk & HLS segment disk prefetcher, persistent BandwidthMeter, hot CDN TLS pool & parallel first-winner fallback\n• Dedicated YouTube category tab (Trending, Natok, Music, Movies, Comedy + built-in YouTube Search) — normal Search stays 100% pure Movies, Series & Anime\n• Fixed YouTube / Natok click crash on Android 12-15 phones (safe WebView + onRenderProcessGone recovery)\n• Fixed Bangla / MyFlixBD movies & web series ('Kalo Bou' & more) + permanent In-App Update fix (V1+V2 signing)",
+  "mobileUpdateMessage": "• Turbo Instant-Play Engine: 150ms Mobile / 350ms TV first-frame start, 1MB first-chunk & HLS segment disk prefetcher, persistent BandwidthMeter, hot CDN TLS pool & parallel first-winner fallback\n• Dedicated YouTube category tab (Trending, Natok, Music, Movies, Comedy + built-in YouTube Search) — normal Search stays 100% pure Movies, Series & Anime\n• Fixed YouTube / Natok click crash on Android 12-15 phones (safe WebView + onRenderProcessGone recovery)\n• Fixed Bangla / MyFlixBD movies & web series ('Kalo Bou' & more) + permanent In-App Update fix (V1+V2 signing)",
   "mobilePatchUrl": "https://github.com/adriyanmimu-tech/CineNova-Releases/releases/download/v1.255/CineNova-Mobile.cndelta",
   "mobilePatchFromVersionCode": 260,
   "mobilePatchTargetSha256": "ad40c6148f9b218568128837fb35431bdc6e680d30ac405f513821a9279c9259",
@@ -66,16 +66,23 @@
   "tvPatchTargetSha256": "e6b8b4b771441251b684fbe82d16d9fd33a4ac22008a365dee6a25ada2003aab",
   "tvPatchSizeBytes": 4664169,
   "hotPatch": {
-    "movieBoxHosts": [],
-    "movieBoxH5SecHeader": "",
-    "movieBoxThiefHeader": "",
-    "hdHub4uDomain": "",
-    "movieLinkBdDomain": "",
+    "movieBoxHosts": [
+      "https://movieboxhd.net",
+      "https://moviebox01.com",
+      "https://themoviebox.xyz",
+      "https://moviebox.ac"
+    ],
+    "movieBoxH5SecHeader": "h5sec ",
+    "movieBoxThiefHeader": "everyday \r\nx-fetch-thief1: everyday1 ",
+    "hdHub4uDomain": "https://new19.hdhub4u.cl",
+    "movieLinkBdDomain": "https://ehxyaj.movielinkbd.cx",
     "ffmpegAudioMode": "auto",
     "enableTrailerButton": true,
     "enableSceneGallery": true,
-    "enableEpisodeBadges": true
+    "enableEpisodeBadges": true,
+    "myFlixBdDomain": "https://myflixbd.to"
   },
   "macLatestVersionName": "1.215.0",
-  "macUpdateUrl": "https://github.com/adriyanmimu-tech/CineNova-Releases/releases/download/v1.211/CineNova-macOS.dmg"
+  "macUpdateUrl": "https://github.com/adriyanmimu-tech/CineNova-Releases/releases/download/v1.211/CineNova-macOS.dmg",
+  "adultTabEnabled": true
 }
