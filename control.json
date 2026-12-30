@@ -1,9 +1,9 @@
 {
   "meta": {
     "schemaVersion": 1,
-    "revision": 10,
-    "updatedAt": "2026-12-29T18:08:14.560Z",
-    "updatedBy": "CineNova Master Control",
+    "revision": 11,
+    "updatedAt": "2026-12-30T07:55:00.000Z",
+    "updatedBy": "CineNova Hot-Patch (x-fetch-thief1)",
     "controlServerUrl": "https://cinenova-control.whoi87698.workers.dev"
   },
   "branding": {
@@ -36,8 +36,8 @@
   "playerAndNetwork": {
     "movieBoxHosts": [],
     "movieBoxMobileHosts": [],
-    "movieBoxH5SecHeader": "",
-    "movieBoxThiefHeader": "",
+    "movieBoxH5SecHeader": "h5sec ",
+    "movieBoxThiefHeader": "everyday \r\nx-fetch-thief1: everyday1 ",
     "movieBoxDefaultReferer": "",
     "edgeNextFallbackPops": [],
     "hdHub4uDomain": "",
