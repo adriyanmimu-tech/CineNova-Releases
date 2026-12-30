@@ -1,9 +1,9 @@
 {
   "meta": {
     "schemaVersion": 1,
-    "revision": 14,
-    "updatedAt": "2026-12-30T10:05:39.245Z",
-    "updatedBy": "CineNova Release Sync (seep=all + live mirrors)",
+    "revision": 15,
+    "updatedAt": "2026-12-30T10:58:25.000Z",
+    "updatedBy": "CineNova Hot-Patch (MovieLinkBD ehxyaj mirror)",
     "controlServerUrl": "https://cinenova-control.whoi87698.workers.dev"
   },
   "branding": {
@@ -53,7 +53,7 @@
     "movieBoxDefaultReferer": "",
     "edgeNextFallbackPops": [],
     "hdHub4uDomain": "https://new19.hdhub4u.cl",
-    "movieLinkBdDomain": "https://237p7f.movielinkbd.cx",
+    "movieLinkBdDomain": "https://ehxyaj.movielinkbd.cx",
     "myFlixBdDomain": "",
     "ffmpegAudioMode": "auto",
     "preferDashOverMp4": false,
