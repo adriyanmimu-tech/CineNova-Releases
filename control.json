@@ -1,9 +1,9 @@
 {
   "meta": {
     "schemaVersion": 1,
-    "revision": 13,
-    "updatedAt": "2026-12-30T09:49:55.287Z",
-    "updatedBy": "CineNova Hot-Patch (api.inmoviebox.com first)",
+    "revision": 14,
+    "updatedAt": "2026-12-30T10:05:39.245Z",
+    "updatedBy": "CineNova Release Sync (seep=all + live mirrors)",
     "controlServerUrl": "https://cinenova-control.whoi87698.workers.dev"
   },
   "branding": {
@@ -34,7 +34,12 @@
     "disabledSources": []
   },
   "playerAndNetwork": {
-    "movieBoxHosts": [],
+    "movieBoxHosts": [
+      "https://movieboxhd.net",
+      "https://moviebox01.com",
+      "https://themoviebox.xyz",
+      "https://moviebox.ac"
+    ],
     "movieBoxMobileHosts": [
       "https://api.inmoviebox.com",
       "https://api4sg.aoneroom.com",
@@ -47,8 +52,8 @@
     "movieBoxThiefHeader": "everyday \r\nx-fetch-thief1: everyday1 ",
     "movieBoxDefaultReferer": "",
     "edgeNextFallbackPops": [],
-    "hdHub4uDomain": "",
-    "movieLinkBdDomain": "https://jyffab.movielinkbd.cx",
+    "hdHub4uDomain": "https://new19.hdhub4u.cl",
+    "movieLinkBdDomain": "https://237p7f.movielinkbd.cx",
     "myFlixBdDomain": "",
     "ffmpegAudioMode": "auto",
     "preferDashOverMp4": false,
@@ -60,7 +65,8 @@
     "bufferForPlaybackTvMs": 180,
     "posterProxyBaseUrl": "",
     "batchDownloadDelayMs": 450,
-    "detailPathOverrides": {}
+    "detailPathOverrides": {},
+    "movieBoxPlayExtraQuery": "seep=all"
   },
   "customShelves": [],
   "customCatalog": [],
