@@ -82,7 +82,7 @@
     "enableEpisodeBadges": true,
     "myFlixBdDomain": "https://myflixbd.to"
   },
-  "macLatestVersionName": "1.215.0",
-  "macUpdateUrl": "https://github.com/adriyanmimu-tech/CineNova-Releases/releases/download/v1.211/CineNova-macOS.dmg",
+  "macLatestVersionName": "2.0.0",
+  "macUpdateUrl": "https://github.com/adriyanmimu-tech/CineNova-Releases/releases/download/v1.255/CineNova-macOS.dmg",
   "adultTabEnabled": true
 }
