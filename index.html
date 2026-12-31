@@ -779,6 +779,82 @@
     }
     .sponsor-btn:hover { transform: translateY(-1px); opacity: 0.95; }
 
+    .ad-banner-slot {
+      margin: 22px 0 8px;
+      padding: 14px 18px;
+      border-radius: 16px;
+      background: linear-gradient(90deg, rgba(14, 22, 46, 0.94), rgba(38, 18, 56, 0.92), rgba(14, 22, 46, 0.94));
+      border: 1px solid rgba(245, 158, 11, 0.32);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      text-decoration: none;
+      color: inherit;
+      min-height: 76px;
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+    .ad-banner-slot:hover { transform: translateY(-1px); border-color: rgba(245, 158, 11, 0.65); }
+    .ad-banner-title { font-size: 0.96rem; font-weight: 800; color: #fff; }
+    .ad-banner-sub { font-size: 0.8rem; color: #cbd5e1; margin-top: 2px; }
+    .ad-banner-cta {
+      padding: 9px 16px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #111827;
+      font-weight: 800;
+      font-size: 0.84rem;
+      white-space: nowrap;
+    }
+
+    .dl-gate-bar {
+      margin: 0 0 18px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.82);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .dl-gate-bar.unlocked {
+      background: rgba(6, 78, 59, 0.32);
+      border-color: rgba(16, 185, 129, 0.45);
+    }
+    .dl-gate-text { font-size: 0.86rem; font-weight: 700; color: #e2e8f0; }
+    .dl-gate-bar.unlocked .dl-gate-text { color: #6ee7b7; }
+    .dl-gate-meter {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 140px;
+    }
+    .dl-gate-track {
+      width: 110px;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.22);
+      overflow: hidden;
+    }
+    .dl-gate-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #f59e0b, #10b981);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+    .dl-gate-count {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #fde68a;
+      min-width: 28px;
+      text-align: right;
+    }
+    .dl-gate-bar.unlocked .dl-gate-count { color: #6ee7b7; }
+
     @media (max-width: 900px) {
       .hero { grid-template-columns: 1fr; text-align: center; padding-top: 30px; }
       .hero-sub, .cta-primary, .quick-row { margin-left: auto; margin-right: auto; }
@@ -911,11 +987,32 @@
 
     <!-- 4-Platform Download Bento Grid -->
     <section id="downloads" class="section">
+      <!-- Top Banner Ad Slot (Download Page Only) -->
+      <!-- BANNER_AD_TOP_SCRIPT_SLOT: Replace inside this card if you add a 728x90 / 320x50 display script later -->
+      <a id="topBannerAd" class="ad-banner-slot" href="https://asiafilm.org/4/340c600d9867906ee9e089dc081d3cc9" target="_blank" rel="sponsored noopener noreferrer" aria-label="Sponsored banner">
+        <div class="sponsor-left">
+          <span class="sponsor-badge">AD · BANNER</span>
+          <div>
+            <div class="ad-banner-title" data-i18n="banner_title">CineNova ফ্রি ডাউনলোড সাপোর্ট করুন</div>
+            <div class="ad-banner-sub" data-i18n="banner_sub">ডাউনলোড আনলক করতে ২ বার স্পনসর অ্যাড ভিজিট করুন — অ্যাপের ভেতরে কোনো অ্যাড নেই</div>
+          </div>
+        </div>
+        <span class="ad-banner-cta" data-i18n="banner_cta">Open Ad ↗</span>
+      </a>
+
       <div class="sec-head">
         <div>
           <div class="sec-eyebrow">ALL PLATFORMS</div>
           <h2 class="sec-title" data-i18n="dl_title">যেকোনো ডিভাইসে ডাউনলোড করুন</h2>
           <p class="sec-sub" data-i18n="dl_sub">সব ভার্সন Cloudflare হাই-স্পিড সার্ভার থেকে সরাসরি ডাউনলোড হয়</p>
+        </div>
+      </div>
+
+      <div id="dlGateBar" class="dl-gate-bar" role="status" aria-live="polite">
+        <span id="dlGateText" class="dl-gate-text">🔒 ডাউনলোড আনলক করতে ২ বার অ্যাড দেখুন (0/2)</span>
+        <div class="dl-gate-meter">
+          <div class="dl-gate-track"><div id="dlGateFill" class="dl-gate-fill"></div></div>
+          <span id="dlGateCount" class="dl-gate-count">0/2</span>
         </div>
       </div>
 
@@ -1304,7 +1401,10 @@
         btn_join: "জয়েন →",
         sponsor_title: "CineNova ফ্রি রাখতে স্পনসর লিংকটি ভিজিট করুন",
         sponsor_sub: "অ্যাপের ভেতরে কোনো অ্যাড নেই — শুধু ডাউনলোড পেজে সাপোর্ট স্পনসর",
-        sponsor_btn: "স্পনসর ভিজিট করুন ↗"
+        sponsor_btn: "স্পনসর ভিজিট করুন ↗",
+        banner_title: "CineNova ফ্রি ডাউনলোড সাপোর্ট করুন",
+        banner_sub: "ডাউনলোড আনলক করতে ২ বার স্পনসর অ্যাড ভিজিট করুন — অ্যাপের ভেতরে কোনো অ্যাড নেই",
+        banner_cta: "অ্যাড দেখুন ↗"
       },
       en: {
         nav_dl: "Downloads", nav_guide: "Install Guide", nav_feat: "Features", nav_screens: "Screenshots",
@@ -1333,7 +1433,10 @@
         btn_join: "Join →",
         sponsor_title: "Support Free CineNova — Visit Our Sponsor",
         sponsor_sub: "Zero ads inside the app — download page sponsor only",
-        sponsor_btn: "Visit Sponsor ↗"
+        sponsor_btn: "Visit Sponsor ↗",
+        banner_title: "Support Free CineNova Downloads",
+        banner_sub: "View the sponsor ad 2 times to unlock download — zero ads inside the app",
+        banner_cta: "Open Ad ↗"
       }
     };
 
@@ -1405,14 +1508,89 @@
       });
     }
 
-    // Download-page-only Direct Link Ad (opens in a new tab on download click without blocking the real download)
+    // Download-page-only 2-step Direct Link Ad Unlock Gate
+    // Click 1 -> opens ad #1 (1/2), Click 2 -> opens ad #2 (2/2 & unlocks), Click 3 -> starts real download!
     const DL_PAGE_AD_URL = "https://asiafilm.org/4/340c600d9867906ee9e089dc081d3cc9";
+    const REQUIRED_AD_VIEWS = 2;
+    const AD_VIEW_KEY = "cinenova_dl_ad_views_v1";
+    let adViews = 0;
+    try {
+      adViews = Math.min(REQUIRED_AD_VIEWS, Math.max(0, parseInt(sessionStorage.getItem(AD_VIEW_KEY) || "0", 10) || 0));
+    } catch {}
+
+    function updateDlGateUI() {
+      const bar = document.getElementById("dlGateBar");
+      const txt = document.getElementById("dlGateText");
+      const fill = document.getElementById("dlGateFill");
+      const cnt = document.getElementById("dlGateCount");
+      const pct = Math.min(100, Math.round((adViews / REQUIRED_AD_VIEWS) * 100));
+      const isEn = document.documentElement.lang === "en";
+      if (fill) fill.style.width = pct + "%";
+      if (cnt) cnt.textContent = `${adViews}/${REQUIRED_AD_VIEWS}`;
+      if (adViews >= REQUIRED_AD_VIEWS) {
+        if (bar) bar.classList.add("unlocked");
+        if (txt) {
+          txt.textContent = isEn
+            ? "✅ Download unlocked! Click any button to download."
+            : "✅ ডাউনলোড আনলক হয়েছে! এখন যেকোনো বাটনে ক্লিক করে ডাউনলোড করুন।";
+        }
+      } else {
+        if (bar) bar.classList.remove("unlocked");
+        if (txt) {
+          txt.textContent = isEn
+            ? `🔒 View sponsor ad ${REQUIRED_AD_VIEWS - adViews} more time(s) to unlock download (${adViews}/${REQUIRED_AD_VIEWS})`
+            : `🔒 ডাউনলোড আনলক করতে আর ${REQUIRED_AD_VIEWS - adViews} বার অ্যাড দেখুন (${adViews}/${REQUIRED_AD_VIEWS})`;
+        }
+      }
+    }
+
+    function recordAdView() {
+      if (adViews < REQUIRED_AD_VIEWS) {
+        adViews += 1;
+        try { sessionStorage.setItem(AD_VIEW_KEY, String(adViews)); } catch {}
+      }
+      updateDlGateUI();
+    }
+
+    function openDirectAd() {
+      try {
+        const w = window.open(DL_PAGE_AD_URL, "_blank", "noopener,noreferrer");
+        if (w) w.opener = null;
+      } catch {}
+    }
+
+    updateDlGateUI();
+    document.getElementById("langBn").addEventListener("click", updateDlGateUI);
+    document.getElementById("langEn").addEventListener("click", updateDlGateUI);
+
+    ["topBannerAd", "sponsorDirectBtn"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.addEventListener("click", () => {
+          recordAdView();
+          const isEn = document.documentElement.lang === "en";
+          if (adViews >= REQUIRED_AD_VIEWS) {
+            showToast(isEn ? "✅ 2/2 done! Downloads are unlocked." : "✅ ২/২ সম্পন্ন! এখন ডাউনলোড করতে পারবেন।");
+          } else {
+            showToast(isEn ? `Step ${adViews}/${REQUIRED_AD_VIEWS} done! View 1 more ad to unlock.` : `ধাপ ${adViews}/${REQUIRED_AD_VIEWS} সম্পন্ন! আর ১ বার অ্যাড দেখলে আনলক হবে।`);
+          }
+        });
+      }
+    });
+
     document.querySelectorAll('a[href*="/dl/"]').forEach((link) => {
-      link.addEventListener("click", () => {
-        try {
-          const w = window.open(DL_PAGE_AD_URL, "_blank", "noopener,noreferrer");
-          if (w) w.opener = null;
-        } catch {}
+      link.addEventListener("click", (e) => {
+        if (adViews < REQUIRED_AD_VIEWS) {
+          e.preventDefault();
+          openDirectAd();
+          recordAdView();
+          const isEn = document.documentElement.lang === "en";
+          if (adViews >= REQUIRED_AD_VIEWS) {
+            showToast(isEn ? "✅ 2/2 ads completed! Click again to start download." : "✅ ২/২ অ্যাড সম্পন্ন! ডাউনলোড শুরু করতে এখন আবার ক্লিক করুন।");
+          } else {
+            showToast(isEn ? `Ad ${adViews}/${REQUIRED_AD_VIEWS} opened — click once more to unlock!` : `অ্যাড ${adViews}/${REQUIRED_AD_VIEWS} খোলা হয়েছে — আনলক করতে আর ১ বার ক্লিক করুন!`);
+          }
+        }
       });
     });
 
