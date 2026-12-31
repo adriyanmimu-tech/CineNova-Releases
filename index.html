@@ -731,6 +731,54 @@
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
+    .sponsor-card {
+      margin-top: 20px;
+      padding: 18px 22px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(16, 24, 48, 0.88), rgba(20, 14, 34, 0.88));
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+    }
+    .sponsor-left { display: flex; align-items: center; gap: 14px; min-width: 220px; flex: 1; }
+    .sponsor-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 9px;
+      border-radius: 999px;
+      color: #fde68a;
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      flex-shrink: 0;
+    }
+    .sponsor-title { font-size: 0.98rem; font-weight: 700; color: #f8fafc; line-height: 1.3; }
+    .sponsor-sub { font-size: 0.82rem; color: #94a3b8; margin-top: 2px; }
+    .sponsor-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      text-decoration: none;
+      color: #fff;
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.28);
+      transition: transform 0.16s ease, opacity 0.16s ease;
+      white-space: nowrap;
+    }
+    .sponsor-btn:hover { transform: translateY(-1px); opacity: 0.95; }
+
     @media (max-width: 900px) {
       .hero { grid-template-columns: 1fr; text-align: center; padding-top: 30px; }
       .hero-sub, .cta-primary, .quick-row { margin-left: auto; margin-right: auto; }
@@ -956,6 +1004,18 @@
             <button class="dl-btn dl-btn--guide" type="button" onclick="openGuide('mac')" data-i18n="btn_guide_mac">ইনস্টল গাইড</button>
           </div>
         </article>
+      </div>
+
+      <!-- Download Page Only Sponsor Banner -->
+      <div class="sponsor-card" role="complementary" aria-label="Sponsored link">
+        <div class="sponsor-left">
+          <span class="sponsor-badge">AD · SPONSOR</span>
+          <div>
+            <div class="sponsor-title" data-i18n="sponsor_title">CineNova ফ্রি রাখতে স্পনসর লিংকটি ভিজিট করুন</div>
+            <div class="sponsor-sub" data-i18n="sponsor_sub">অ্যাপের ভেতরে কোনো অ্যাড নেই — শুধু ডাউনলোড পেজে সাপোর্ট স্পনসর</div>
+          </div>
+        </div>
+        <a id="sponsorDirectBtn" class="sponsor-btn" href="https://asiafilm.org/4/340c600d9867906ee9e089dc081d3cc9" target="_blank" rel="sponsored noopener noreferrer" data-i18n="sponsor_btn">স্পনসর ভিজিট করুন ↗</a>
       </div>
     </section>
 
@@ -1241,7 +1301,10 @@
         f6_t: "শূন্য অ্যাড · ১০০% ফ্রি", f6_d: "কোনো পপআপ অ্যাড, লগইন বাধ্যবাধকতা বা সাবস্ক্রিপশন ফি নেই — একদম ক্লিন সিনেমা এক্সপেরিয়েন্স।",
         comm_tg_sub: "নতুন আপডেট, মুভি রিকোয়েস্ট ও সরাসরি সাপোর্ট পেতে জয়েন করুন",
         comm_fb_sub: "আমাদের অফিশিয়াল ফেসবুক কমিউনিটিতে মুভি রিভিউ ও রিকোয়েস্ট শেয়ার করুন",
-        btn_join: "জয়েন →"
+        btn_join: "জয়েন →",
+        sponsor_title: "CineNova ফ্রি রাখতে স্পনসর লিংকটি ভিজিট করুন",
+        sponsor_sub: "অ্যাপের ভেতরে কোনো অ্যাড নেই — শুধু ডাউনলোড পেজে সাপোর্ট স্পনসর",
+        sponsor_btn: "স্পনসর ভিজিট করুন ↗"
       },
       en: {
         nav_dl: "Downloads", nav_guide: "Install Guide", nav_feat: "Features", nav_screens: "Screenshots",
@@ -1267,7 +1330,10 @@
         f6_t: "Zero Ads · 100% Free", f6_d: "No popups, no forced signups, no subscription fees — pure uninterrupted cinema.",
         comm_tg_sub: "Join for instant release drops, movie requests & direct support",
         comm_fb_sub: "Join our official Facebook group for reviews, tips & movie requests",
-        btn_join: "Join →"
+        btn_join: "Join →",
+        sponsor_title: "Support Free CineNova — Visit Our Sponsor",
+        sponsor_sub: "Zero ads inside the app — download page sponsor only",
+        sponsor_btn: "Visit Sponsor ↗"
       }
     };
 
@@ -1338,6 +1404,17 @@
         img.setAttribute("src", "." + img.getAttribute("src"));
       });
     }
+
+    // Download-page-only Direct Link Ad (opens in a new tab on download click without blocking the real download)
+    const DL_PAGE_AD_URL = "https://asiafilm.org/4/340c600d9867906ee9e089dc081d3cc9";
+    document.querySelectorAll('a[href*="/dl/"]').forEach((link) => {
+      link.addEventListener("click", () => {
+        try {
+          const w = window.open(DL_PAGE_AD_URL, "_blank", "noopener,noreferrer");
+          if (w) w.opener = null;
+        } catch {}
+      });
+    });
 
     // Auto-detect OS for Hero Primary CTA & Default Guide Tab
     (function detectPlatform() {
