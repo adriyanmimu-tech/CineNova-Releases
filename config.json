@@ -50,7 +50,7 @@
   "mobileUpdateUrl": "https://github.com/adriyanmimu-tech/CineNova-Releases/releases/download/v1.272/CineNova-Mobile-release.apk",
   "tvUpdateUrl": "https://github.com/adriyanmimu-tech/CineNova-Releases/releases/download/tv-v1.274/CineNova-TV-release.apk",
   "winLatestVersionName": "2.0.0",
-  "winUpdateUrl": "https://github.com/adriyanmimu-tech/CineNova-Releases/releases/download/v1.255/CineNova-Windows-Setup.msi",
+  "winUpdateUrl": "https://github.com/adriyanmimu-tech/CineNova-Releases/releases/download/v1.272/CineNova-Windows-Setup.msi",
   "autoPushEnabled": true,
   "autoPushDailyCap": 5,
   "autoPushIntervalMinutes": 180,
