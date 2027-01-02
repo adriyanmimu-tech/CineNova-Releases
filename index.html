@@ -1,1744 +1,1008 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="bn">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>CineNova — Official Free Download (Android, Google TV, Windows &amp; macOS)</title>
-  <meta name="description" content="Download CineNova free for Android Mobile, Android TV / Google TV, Windows PC &amp; macOS. Ad-free 4K movies, web series, Bangla natok, K-Drama &amp; Anime with auto Bangla subtitles." />
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="CineNova — Free 4K Movies, Web Series, Smart TV &amp; PC" />
-  <meta property="og:description" content="100% Ad-Free 4K streaming with Auto Bangla Subtitles &amp; Cross-Device Cloud Sync across Mobile, Android/Google TV, Windows &amp; Mac." />
-  <link rel="canonical" href="https://cinenovadownloads.cv/" />
-  <meta property="og:url" content="https://cinenovadownloads.cv/" />
-  <meta property="og:image" content="https://cinenovadownloads.cv/screenshots/promo-banner.jpg" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="theme-color" content="#050814" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg: #040712;
-      --bg-elev: #0a1022;
-      --card: rgba(15, 22, 42, 0.72);
-      --card-solid: #0f162a;
-      --border: rgba(255, 255, 255, 0.09);
-      --border-hi: rgba(255, 255, 255, 0.22);
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --dim: #64748b;
-      --crimson: #e50914;
-      --crimson-hi: #ff2a36;
-      --gold: #f5b942;
-      --cyan: #22d3ee;
-      --emerald: #10b981;
-      --win: #38bdf8;
-      --mac: #e2e8f0;
-      --fb: #1877f2;
-      --tg: #26a5e4;
-      --radius: 22px;
-      --radius-sm: 14px;
-    }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>CineNova — Official Free Download (Android, Google TV, Windows &amp; macOS)</title>
+<meta name="description" content="Download CineNova free for Android Mobile (v1.279), Android TV (v1.280), Windows PC & macOS. True 4K, Bangla subtitles, Auto Full-Screen & Cloud Sync.">
+<link rel="canonical" href="https://cinenovadownloads.cv/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cinenovadownloads.cv/">
+<meta property="og:title" content="CineNova — Free Movies, Series, Bangla &amp; Anime">
+<meta property="og:description" content="Official free download for Android Mobile, Google TV, Windows PC & macOS. Fast 4K streaming, Bangla subtitles & Cloud Sync.">
+<meta property="og:image" content="https://cinenova-app.pages.dev/screenshots/promo-banner.jpg">
+<meta name="theme-color" content="#07080C">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ffffff'/%3E%3Cpath d='M19 47V17h8.2l11.6 18.2V17H45v30h-8.1L25.2 28.6V47H19z' fill='%2307080C'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #07080C;
+    --bg-soft: #0C0E14;
+    --card: #11131B;
+    --card-hover: #161923;
+    --border: rgba(255, 255, 255, 0.085);
+    --border-strong: rgba(255, 255, 255, 0.16);
+    --text: #F7F8FA;
+    --muted: #9AA3B5;
+    --dim: #6C7488;
+    --accent: #E52D38;
+    --gold: #FFC847;
+    --emerald: #22C55E;
+    --radius: 18px;
+  }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: 'Hind Siliguri', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.55;
-      overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
-    }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; background: var(--bg); color: var(--text); }
+  body {
+    font-family: "Plus Jakarta Sans", "Hind Siliguri", system-ui, -apple-system, sans-serif;
+    background:
+      radial-gradient(900px 460px at 50% -10%, rgba(229, 45, 56, 0.16), transparent 62%),
+      radial-gradient(700px 380px at 88% 8%, rgba(56, 189, 248, 0.08), transparent 60%),
+      var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
 
-    /* Ambient Cinema Background */
-    .aurora {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: -1;
-      background:
-        radial-gradient(60% 42% at 15% 0%, rgba(229, 9, 20, 0.20), transparent 65%),
-        radial-gradient(50% 40% at 88% 8%, rgba(34, 211, 238, 0.13), transparent 65%),
-        radial-gradient(45% 40% at 50% 95%, rgba(245, 185, 66, 0.09), transparent 70%),
-        linear-gradient(180deg, #040712 0%, #060b1a 55%, #04060f 100%);
-    }
+  a { color: inherit; text-decoration: none; }
+  .wrap { width: 100%; max-width: 1040px; margin: 0 auto; padding: 0 20px; }
 
-    .container {
-      width: 100%;
-      max-width: 1160px;
-      margin: 0 auto;
-      padding: 0 20px;
-    }
+  /* Sticky Clean Glass Header */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(7, 8, 12, 0.78);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner {
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 800;
+    font-size: 18px;
+    letter-spacing: -0.02em;
+  }
+  .logo-sq {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: #FFFFFF;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 6px 20px rgba(255, 255, 255, 0.12);
+    flex-shrink: 0;
+  }
+  .logo-sq svg { width: 20px; height: 20px; display: block; }
+  .nav-right { display: flex; align-items: center; gap: 10px; }
+  .nav-tg {
+    display: none;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    padding: 7px 12px;
+    border-radius: 99px;
+    border: 1px solid var(--border);
+    transition: .2s;
+  }
+  .nav-tg:hover { color: var(--text); border-color: var(--border-strong); }
+  .lang-toggle {
+    display: inline-flex;
+    padding: 3px;
+    border-radius: 99px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--border);
+  }
+  .lang-toggle button {
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 99px;
+    cursor: pointer;
+    transition: .18s;
+  }
+  .lang-toggle button.active {
+    background: #FFFFFF;
+    color: #07080C;
+  }
 
-    /* Glass Sticky Navbar */
-    .nav {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      background: rgba(4, 7, 18, 0.78);
-      border-bottom: 1px solid var(--border);
-    }
-    .nav-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 68px;
-      gap: 14px;
-    }
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 11px;
-      text-decoration: none;
-      color: var(--text);
-    }
-    .brand-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 11px;
-      background: linear-gradient(145deg, #1b243f, #090e1c);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      display: grid;
-      place-items: center;
-      box-shadow: 0 8px 24px rgba(229, 9, 20, 0.28);
-    }
-    .brand-name {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-weight: 800;
-      font-size: 1.18rem;
-      letter-spacing: -0.02em;
-    }
-    .brand-name span { color: var(--crimson-hi); }
-    .pill-ver {
-      font-family: 'Plus Jakarta Sans', monospace;
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: rgba(229, 9, 20, 0.16);
-      border: 1px solid rgba(229, 9, 20, 0.42);
-      color: #ff8e94;
-    }
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 22px;
-    }
-    .nav-links a {
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 0.92rem;
-      font-weight: 600;
-      transition: color 0.18s;
-    }
-    .nav-links a:hover { color: #fff; }
-    .nav-right {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .lang-switch {
-      display: inline-flex;
-      padding: 3px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--border);
-    }
-    .lang-btn {
-      border: 0;
-      background: transparent;
-      color: var(--muted);
-      font-family: inherit;
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 5px 11px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: all 0.18s;
-    }
-    .lang-btn.active {
-      background: #fff;
-      color: #050814;
-    }
+  /* Hero */
+  .hero {
+    text-align: center;
+    padding: 56px 0 34px;
+  }
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #D7DCE8;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border);
+    padding: 6px 14px;
+    border-radius: 99px;
+    margin-bottom: 22px;
+  }
+  .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--emerald);
+    box-shadow: 0 0 10px var(--emerald);
+  }
+  .hero h1 {
+    font-size: clamp(32px, 6.6vw, 56px);
+    line-height: 1.09;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    max-width: 780px;
+    margin: 0 auto 16px;
+    background: linear-gradient(180deg, #FFFFFF 35%, #AEB7CA 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .hero p {
+    font-size: clamp(14.5px, 2.2vw, 17.5px);
+    color: var(--muted);
+    max-width: 590px;
+    margin: 0 auto 28px;
+  }
+  .cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: #FFFFFF;
+    color: #07080C;
+    font-weight: 800;
+    font-size: 15px;
+    padding: 14px 26px;
+    border-radius: 14px;
+    border: 0;
+    cursor: pointer;
+    box-shadow: 0 14px 36px rgba(255, 255, 255, 0.14);
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 18px 42px rgba(255, 255, 255, 0.2); }
+  .btn-primary .sz {
+    font-size: 12px;
+    font-weight: 700;
+    background: rgba(7, 8, 12, 0.08);
+    padding: 3px 8px;
+    border-radius: 99px;
+  }
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text);
+    border: 1px solid var(--border-strong);
+    font-weight: 600;
+    font-size: 14px;
+    padding: 13px 20px;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: .18s;
+  }
+  .btn-secondary:hover { background: rgba(255, 255, 255, 0.09); }
 
-    /* Hero Section */
-    .hero {
-      padding: 46px 0 38px;
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 38px;
-      align-items: center;
-    }
-    .status-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: rgba(16, 185, 129, 0.11);
-      border: 1px solid rgba(16, 185, 129, 0.34);
-      color: #6ee7b7;
-      font-size: 0.82rem;
-      font-weight: 600;
-      margin-bottom: 18px;
-    }
-    .pulse-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--emerald);
-      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.25);
-    }
-    .hero h1 {
-      font-family: 'Plus Jakarta Sans', 'Hind Siliguri', sans-serif;
-      font-size: clamp(2.05rem, 4.3vw, 3.35rem);
-      font-weight: 800;
-      line-height: 1.13;
-      letter-spacing: -0.025em;
-      margin-bottom: 14px;
-    }
-    .hero h1 .grad {
-      background: linear-gradient(92deg, #ffffff 0%, #ffb3b8 48%, #f5b942 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .hero-sub {
-      color: var(--muted);
-      font-size: 1.03rem;
-      max-width: 560px;
-      margin-bottom: 24px;
-    }
-    .hero-badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 24px;
-    }
-    .mini-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 12px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--border);
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: #e2e8f0;
-    }
-    .cta-primary {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      width: 100%;
-      max-width: 430px;
-      padding: 14px 20px;
-      border-radius: 16px;
-      text-decoration: none;
-      color: #fff;
-      background: linear-gradient(135deg, var(--crimson-hi) 0%, #b9050f 100%);
-      box-shadow: 0 14px 36px rgba(229, 9, 20, 0.42), inset 0 1px 0 rgba(255,255,255,0.28);
-      transition: transform 0.18s, box-shadow 0.18s;
-      margin-bottom: 12px;
-    }
-    .cta-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 18px 44px rgba(229, 9, 20, 0.55);
-    }
-    .cta-left { display: flex; align-items: center; gap: 12px; }
-    .cta-eyebrow { display: block; font-size: 0.72rem; opacity: 0.86; font-weight: 600; }
-    .cta-title { display: block; font-size: 1.08rem; font-weight: 800; line-height: 1.2; }
-    .cta-pill {
-      font-family: 'Plus Jakarta Sans', monospace;
-      font-size: 0.76rem;
-      font-weight: 700;
-      padding: 6px 11px;
-      border-radius: 10px;
-      background: rgba(0, 0, 0, 0.26);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      white-space: nowrap;
-    }
-    .quick-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      max-width: 480px;
-      margin-bottom: 16px;
-    }
-    .btn-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 9px 14px;
-      border-radius: 12px;
-      text-decoration: none;
-      color: #e2e8f0;
-      font-size: 0.84rem;
-      font-weight: 700;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--border);
-      transition: all 0.18s;
-    }
-    .btn-chip:hover {
-      background: rgba(255, 255, 255, 0.12);
-      border-color: var(--border-hi);
-      transform: translateY(-1px);
-    }
-    .btn-chip--tg { border-color: rgba(38, 165, 228, 0.42); color: #7dd3fc; }
-    .btn-chip--fb { border-color: rgba(24, 119, 242, 0.45); color: #93c5fd; }
-    .trust-strip {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 12px;
-      color: var(--muted);
-      font-size: 0.82rem;
-    }
-    .trust-dl {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 11px;
-      border-radius: 999px;
-      background: rgba(34, 211, 238, 0.10);
-      border: 1px solid rgba(34, 211, 238, 0.30);
-      color: #67e8f9;
-      font-weight: 700;
-    }
+  /* Trust / Stats Strip */
+  .stats-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    max-width: 620px;
+    margin: 0 auto;
+    padding: 14px 16px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+  }
+  .stat b { display: block; font-size: 19px; font-weight: 800; letter-spacing: -0.02em; }
+  .stat span { font-size: 11.5px; color: var(--muted); }
 
-    /* Hero Device Showcase */
-    .hero-visual {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 14px;
-    }
-    .phone-frame {
-      position: relative;
-      width: 100%;
-      max-width: 315px;
-      padding: 10px;
-      border-radius: 34px;
-      background: linear-gradient(155deg, rgba(255,255,255,0.16), rgba(255,255,255,0.03));
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      box-shadow: 0 32px 70px rgba(0, 0, 0, 0.65), 0 0 60px rgba(229, 9, 20, 0.16);
-    }
-    .phone-screen {
-      border-radius: 26px;
-      overflow: hidden;
-      background: #060914;
-      aspect-ratio: 9 / 19.2;
-    }
-    .phone-screen img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: opacity 0.28s ease;
-    }
-    .preview-dots {
-      display: flex;
-      gap: 7px;
-      background: rgba(15, 22, 42, 0.78);
-      padding: 6px 10px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-    }
-    .p-dot {
-      border: 0;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: transparent;
-      color: var(--muted);
-      font-size: 0.74rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.18s;
-    }
-    .p-dot.active {
-      background: var(--crimson);
-      color: #fff;
-    }
+  /* Clean Ad Slot */
+  .ad-card {
+    margin: 26px auto;
+    padding: 14px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    text-align: center;
+  }
+  .ad-label {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--dim);
+    margin-bottom: 8px;
+    font-weight: 700;
+  }
 
-    /* Live Stats Bar */
-    .stats-bar {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-      margin: 10px 0 42px;
-    }
-    .stat-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 16px 18px;
-      backdrop-filter: blur(12px);
-    }
-    .stat-num {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 1.55rem;
-      font-weight: 800;
-      color: #fff;
-      letter-spacing: -0.02em;
-    }
-    .stat-lbl {
-      font-size: 0.8rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
+  /* Section Titles */
+  .sec { padding: 34px 0 12px; }
+  .sec-head {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-bottom: 24px;
+  }
+  .sec-kicker {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+  .sec-head h2 {
+    font-size: clamp(23px, 4vw, 32px);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+  }
+  .sec-head p {
+    font-size: 14px;
+    color: var(--muted);
+    margin-top: 6px;
+    max-width: 520px;
+  }
 
-    /* Section Headers */
-    .section { padding: 34px 0; }
-    .sec-head {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 22px;
-      flex-wrap: wrap;
-    }
-    .sec-eyebrow {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.74rem;
-      font-weight: 800;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--crimson-hi);
-      margin-bottom: 4px;
-    }
-    .sec-title {
-      font-size: clamp(1.45rem, 2.8vw, 2.05rem);
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-    .sec-sub { color: var(--muted); font-size: 0.94rem; margin-top: 4px; }
+  /* Platform Grid */
+  .plat-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  @media (min-width: 640px) {
+    .plat-grid { grid-template-columns: repeat(2, 1fr); }
+    .nav-tg { display: inline-flex; }
+  }
+  .plat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+    transition: border-color .2s, background .2s, transform .2s;
+  }
+  .plat-card:hover {
+    border-color: var(--border-strong);
+    background: var(--card-hover);
+    transform: translateY(-2px);
+  }
+  .plat-card.featured {
+    border-color: rgba(255, 255, 255, 0.22);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(17, 19, 27, 0.96));
+  }
+  .plat-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .plat-id { display: flex; align-items: center; gap: 12px; }
+  .plat-ico {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--border);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+  .plat-ico svg { width: 21px; height: 21px; stroke: #FFFFFF; }
+  .plat-title { font-size: 16.5px; font-weight: 800; letter-spacing: -0.015em; }
+  .plat-sub { font-size: 12px; color: var(--muted); }
+  .ver-tag {
+    font-size: 11px;
+    font-weight: 700;
+    color: #E2E6F0;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--border);
+    padding: 4px 9px;
+    border-radius: 99px;
+    white-space: nowrap;
+  }
+  .plat-desc { font-size: 13px; color: var(--muted); line-height: 1.5; }
+  .plat-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .plat-meta { font-size: 12px; color: var(--dim); font-weight: 600; }
+  .dl-btn {
+    border: 0;
+    cursor: pointer;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 10px 16px;
+    border-radius: 11px;
+    background: rgba(255, 255, 255, 0.09);
+    color: #FFFFFF;
+    border: 1px solid var(--border-strong);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: .18s;
+  }
+  .dl-btn:hover { background: #FFFFFF; color: #07080C; }
+  .plat-card.featured .dl-btn {
+    background: #FFFFFF;
+    color: #07080C;
+    border-color: #FFFFFF;
+  }
+  .plat-card.featured .dl-btn:hover { background: #E9ECF3; }
 
-    /* 4-Platform Download Bento Grid */
-    .dl-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
-    }
-    .dl-card {
-      position: relative;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 16px;
-      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
-    }
-    .dl-card:hover {
-      transform: translateY(-3px);
-      border-color: var(--border-hi);
-      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
-    }
-    .dl-card.recommended {
-      border-color: rgba(229, 9, 20, 0.55);
-      background: linear-gradient(155deg, rgba(229, 9, 20, 0.13), rgba(15, 22, 42, 0.85) 55%);
-    }
-    .dl-rec-tag {
-      position: absolute;
-      top: 16px;
-      right: 16px;
-      font-size: 0.7rem;
-      font-weight: 800;
-      padding: 3px 10px;
-      border-radius: 999px;
-      background: var(--crimson);
-      color: #fff;
-      letter-spacing: 0.03em;
-    }
-    .dl-top {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-    .dl-ico {
-      width: 50px;
-      height: 50px;
-      border-radius: 15px;
-      display: grid;
-      place-items: center;
-      font-size: 1.45rem;
-      flex-shrink: 0;
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-    }
-    .dl-ico--android { background: rgba(16, 185, 129, 0.15); border-color: rgba(16, 185, 129, 0.35); color: #34d399; }
-    .dl-ico--tv { background: rgba(34, 211, 238, 0.15); border-color: rgba(34, 211, 238, 0.35); color: #22d3ee; }
-    .dl-ico--win { background: rgba(56, 189, 248, 0.15); border-color: rgba(56, 189, 248, 0.35); color: #38bdf8; }
-    .dl-ico--mac { background: rgba(226, 232, 240, 0.13); border-color: rgba(226, 232, 240, 0.32); color: #f8fafc; }
-    .dl-name { font-size: 1.15rem; font-weight: 800; }
-    .dl-meta {
-      font-family: 'Plus Jakarta Sans', monospace;
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-    .dl-desc { color: #cbd5e1; font-size: 0.9rem; }
-    .dl-pills { display: flex; flex-wrap: wrap; gap: 6px; }
-    .dl-pill {
-      font-size: 0.74rem;
-      font-weight: 600;
-      padding: 3px 9px;
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--border);
-      color: #cbd5e1;
-    }
-    .dl-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-    .dl-btn {
-      flex: 1;
-      min-width: 170px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 12px 16px;
-      border-radius: 13px;
-      text-decoration: none;
-      font-weight: 800;
-      font-size: 0.92rem;
-      color: #fff;
-      background: rgba(255, 255, 255, 0.09);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      transition: all 0.18s;
-      cursor: pointer;
-    }
-    .dl-btn:hover { background: rgba(255, 255, 255, 0.16); }
-    .dl-btn--primary {
-      background: linear-gradient(135deg, var(--crimson-hi), #ba0711);
-      border-color: transparent;
-      box-shadow: 0 10px 26px rgba(229, 9, 20, 0.34);
-    }
-    .dl-btn--primary:hover { filter: brightness(1.08); }
-    .dl-btn--guide {
-      flex: 0 0 auto;
-      min-width: auto;
-      padding: 12px 14px;
-      font-size: 0.82rem;
-      color: #cbd5e1;
-      background: transparent;
-    }
+  /* Bento Features */
+  .feat-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  @media (min-width: 640px) {
+    .feat-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+  .feat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 18px;
+  }
+  .feat-ico {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.06);
+    display: grid;
+    place-items: center;
+    margin-bottom: 12px;
+    color: #FFFFFF;
+    font-size: 15px;
+    font-weight: 800;
+  }
+  .feat-card h3 { font-size: 14.5px; font-weight: 700; margin-bottom: 5px; }
+  .feat-card p { font-size: 12.5px; color: var(--muted); line-height: 1.5; }
 
-    /* Install Guide Tabs (Mobile / TV / Windows PC / macOS) */
-    .guide-shell {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px;
-      backdrop-filter: blur(14px);
-    }
-    .guide-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 22px;
-      padding-bottom: 16px;
-      border-bottom: 1px solid var(--border);
-    }
-    .g-tab {
-      border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.04);
-      color: var(--muted);
-      font-family: inherit;
-      font-size: 0.9rem;
-      font-weight: 700;
-      padding: 10px 18px;
-      border-radius: 12px;
-      cursor: pointer;
-      transition: all 0.18s;
-    }
-    .g-tab:hover { color: #fff; border-color: var(--border-hi); }
-    .g-tab.active {
-      background: #fff;
-      color: #050814;
-      border-color: #fff;
-    }
-    .guide-pane { display: none; }
-    .guide-pane.active { display: block; animation: fadeIn 0.22s ease; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+  /* FAQ */
+  .faq { max-width: 740px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
+  details {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 15px 18px;
+  }
+  summary {
+    cursor: pointer;
+    list-style: none;
+    font-size: 14px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; font-size: 18px; color: var(--muted); font-weight: 500; }
+  details[open] summary::after { content: "−"; color: #FFFFFF; }
+  details p { font-size: 13px; color: var(--muted); margin-top: 10px; line-height: 1.6; }
 
-    .steps-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
-      margin-bottom: 18px;
-    }
-    .step-card {
-      background: rgba(6, 10, 24, 0.72);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px 18px;
-      display: flex;
-      gap: 13px;
-      align-items: flex-start;
-    }
-    .step-num {
-      width: 32px;
-      height: 32px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, var(--crimson-hi), #990710);
-      color: #fff;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-weight: 800;
-      font-size: 0.9rem;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-    }
-    .step-title { font-weight: 800; font-size: 0.96rem; margin-bottom: 4px; color: #fff; }
-    .step-text { font-size: 0.87rem; color: #cbd5e1; }
-    .step-text code, .callout code {
-      font-family: 'Plus Jakarta Sans', monospace;
-      font-size: 0.8rem;
-      background: rgba(255, 255, 255, 0.10);
-      padding: 2px 7px;
-      border-radius: 6px;
-      color: #fde68a;
-    }
-    .callout {
-      border-radius: 16px;
-      padding: 15px 18px;
-      font-size: 0.88rem;
-      display: flex;
-      gap: 12px;
-      align-items: flex-start;
-      background: rgba(245, 185, 66, 0.09);
-      border: 1px solid rgba(245, 185, 66, 0.34);
-      color: #fef3c7;
-    }
-    .callout--cyan {
-      background: rgba(34, 211, 238, 0.09);
-      border-color: rgba(34, 211, 238, 0.32);
-      color: #cffafe;
-    }
-    .callout-ico { font-size: 1.25rem; line-height: 1.2; flex-shrink: 0; }
-    .callout b { color: #fff; }
+  /* Footer */
+  footer {
+    margin-top: 46px;
+    padding: 26px 0 36px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    color: var(--dim);
+    font-size: 12.5px;
+  }
+  .foot-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 18px;
+    margin-bottom: 12px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .foot-links a:hover { color: #FFFFFF; }
 
-    /* Features Bento */
-    .feat-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-    }
-    .feat-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 20px;
-    }
-    .feat-ico { font-size: 1.55rem; margin-bottom: 10px; display: block; }
-    .feat-title { font-weight: 800; font-size: 1rem; margin-bottom: 6px; }
-    .feat-desc { font-size: 0.86rem; color: var(--muted); }
-
-    /* Screenshots Strip */
-    .shots-row {
-      display: flex;
-      gap: 14px;
-      overflow-x: auto;
-      padding-bottom: 10px;
-      scroll-snap-type: x mandatory;
-    }
-    .shots-row::-webkit-scrollbar { height: 6px; }
-    .shots-row::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.18); border-radius: 99px; }
-    .shot-item {
-      flex: 0 0 210px;
-      scroll-snap-align: start;
-      border-radius: 18px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      background: #070b17;
-    }
-    .shot-item img { width: 100%; height: 380px; object-fit: cover; display: block; }
-    .shot-cap {
-      padding: 10px 12px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: #cbd5e1;
-      text-align: center;
-    }
-
-    /* Community Hub */
-    .comm-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
-    }
-    .comm-card {
-      border-radius: var(--radius);
-      padding: 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      text-decoration: none;
-      color: #fff;
-      border: 1px solid var(--border);
-      transition: transform 0.2s, border-color 0.2s;
-    }
-    .comm-card:hover { transform: translateY(-2px); border-color: var(--border-hi); }
-    .comm-card--tg { background: linear-gradient(135deg, rgba(38, 165, 228, 0.20), rgba(15, 22, 42, 0.85)); border-color: rgba(38, 165, 228, 0.38); }
-    .comm-card--fb { background: linear-gradient(135deg, rgba(24, 119, 242, 0.22), rgba(15, 22, 42, 0.85)); border-color: rgba(24, 119, 242, 0.40); }
-    .comm-title { font-size: 1.08rem; font-weight: 800; margin-bottom: 4px; }
-    .comm-sub { font-size: 0.85rem; color: #cbd5e1; }
-    .comm-go {
-      padding: 9px 15px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.14);
-      font-weight: 800;
-      font-size: 0.84rem;
-      white-space: nowrap;
-    }
-
-    /* Footer */
-    .footer {
-      border-top: 1px solid var(--border);
-      margin-top: 42px;
-      padding: 28px 0 40px;
-      color: var(--dim);
-      font-size: 0.84rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .toast {
-      position: fixed;
-      bottom: 24px;
-      left: 50%;
-      transform: translateX(-50%) translateY(20px);
-      background: #10b981;
-      color: #03150e;
-      font-weight: 800;
-      font-size: 0.88rem;
-      padding: 10px 20px;
-      border-radius: 999px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
-      opacity: 0;
-      pointer-events: none;
-      transition: all 0.22s ease;
-      z-index: 99;
-    }
-    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-
-    .sponsor-card {
-      margin-top: 20px;
-      padding: 18px 22px;
-      border-radius: 18px;
-      background: linear-gradient(135deg, rgba(16, 24, 48, 0.88), rgba(20, 14, 34, 0.88));
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
-    }
-    .sponsor-left { display: flex; align-items: center; gap: 14px; min-width: 220px; flex: 1; }
-    .sponsor-badge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.68rem;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 4px 9px;
-      border-radius: 999px;
-      color: #fde68a;
-      background: rgba(245, 158, 11, 0.16);
-      border: 1px solid rgba(245, 158, 11, 0.35);
-      flex-shrink: 0;
-    }
-    .sponsor-title { font-size: 0.98rem; font-weight: 700; color: #f8fafc; line-height: 1.3; }
-    .sponsor-sub { font-size: 0.82rem; color: #94a3b8; margin-top: 2px; }
-    .sponsor-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 11px 18px;
-      border-radius: 12px;
-      font-weight: 700;
-      font-size: 0.88rem;
-      text-decoration: none;
-      color: #fff;
-      background: linear-gradient(135deg, #2563eb, #7c3aed);
-      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.28);
-      transition: transform 0.16s ease, opacity 0.16s ease;
-      white-space: nowrap;
-    }
-    .sponsor-btn:hover { transform: translateY(-1px); opacity: 0.95; }
-
-    .ad-banner-slot {
-      margin: 22px 0 8px;
-      padding: 14px 18px;
-      border-radius: 16px;
-      background: linear-gradient(90deg, rgba(14, 22, 46, 0.94), rgba(38, 18, 56, 0.92), rgba(14, 22, 46, 0.94));
-      border: 1px solid rgba(245, 158, 11, 0.32);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
-      text-decoration: none;
-      color: inherit;
-      min-height: 76px;
-      transition: transform 0.16s ease, border-color 0.16s ease;
-    }
-    .ad-banner-slot:hover { transform: translateY(-1px); border-color: rgba(245, 158, 11, 0.65); }
-    .native-ad-wrap {
-      margin: 14px 0 18px;
-      padding: 12px;
-      border-radius: 16px;
-      background: rgba(10, 16, 34, 0.72);
-      border: 1px solid rgba(148, 163, 184, 0.16);
-      overflow: hidden;
-      min-height: 90px;
-      text-align: center;
-    }
-    .native-ad-label {
-      display: inline-block;
-      font-size: 0.62rem;
-      font-weight: 800;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: #94a3b8;
-      margin-bottom: 6px;
-    }
-    .ad-banner-title { font-size: 0.96rem; font-weight: 800; color: #fff; }
-    .ad-banner-sub { font-size: 0.8rem; color: #cbd5e1; margin-top: 2px; }
-    .ad-banner-cta {
-      padding: 9px 16px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #f59e0b, #ea580c);
-      color: #111827;
-      font-weight: 800;
-      font-size: 0.84rem;
-      white-space: nowrap;
-    }
-
-    .dl-gate-bar {
-      margin: 0 0 18px;
-      padding: 12px 16px;
-      border-radius: 14px;
-      background: rgba(15, 23, 42, 0.82);
-      border: 1px solid rgba(148, 163, 184, 0.22);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    .dl-gate-bar.unlocked {
-      background: rgba(6, 78, 59, 0.32);
-      border-color: rgba(16, 185, 129, 0.45);
-    }
-    .dl-gate-text { font-size: 0.86rem; font-weight: 700; color: #e2e8f0; }
-    .dl-gate-bar.unlocked .dl-gate-text { color: #6ee7b7; }
-    .dl-gate-meter {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 140px;
-    }
-    .dl-gate-track {
-      width: 110px;
-      height: 8px;
-      border-radius: 999px;
-      background: rgba(148, 163, 184, 0.22);
-      overflow: hidden;
-    }
-    .dl-gate-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, #f59e0b, #10b981);
-      border-radius: 999px;
-      transition: width 0.25s ease;
-    }
-    .dl-gate-count {
-      font-size: 0.8rem;
-      font-weight: 800;
-      color: #fde68a;
-      min-width: 28px;
-      text-align: right;
-    }
-    .dl-gate-bar.unlocked .dl-gate-count { color: #6ee7b7; }
-
-    @media (max-width: 900px) {
-      .hero { grid-template-columns: 1fr; text-align: center; padding-top: 30px; }
-      .hero-sub, .cta-primary, .quick-row { margin-left: auto; margin-right: auto; }
-      .hero-badges, .quick-row, .trust-strip { justify-content: center; }
-      .nav-links { display: none; }
-      .stats-bar { grid-template-columns: repeat(2, 1fr); }
-      .dl-grid, .steps-grid, .feat-grid, .comm-grid { grid-template-columns: 1fr; }
-    }
-  </style>
+  /* Sleek 2-Step Download Gate Modal (preserves 2-ad Smartlink revenue cleanly) */
+  .modal-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(3, 4, 7, 0.78);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+  }
+  .modal-bg.open { display: flex; }
+  .modal {
+    width: 100%;
+    max-width: 400px;
+    background: #12151E;
+    border: 1px solid var(--border-strong);
+    border-radius: 20px;
+    padding: 24px;
+    text-align: center;
+    box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65);
+  }
+  .modal-step {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--gold);
+    background: rgba(255, 200, 71, 0.12);
+    border: 1px solid rgba(255, 200, 71, 0.28);
+    padding: 4px 11px;
+    border-radius: 99px;
+    margin-bottom: 12px;
+  }
+  .modal h3 { font-size: 19px; font-weight: 800; margin-bottom: 8px; }
+  .modal p { font-size: 13px; color: var(--muted); margin-bottom: 18px; line-height: 1.5; }
+  .progress {
+    height: 6px;
+    border-radius: 99px;
+    background: rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+    margin-bottom: 18px;
+  }
+  .progress-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #E52D38, #FFC847);
+    transition: width .35s ease;
+  }
+  .modal-btn {
+    width: 100%;
+    border: 0;
+    cursor: pointer;
+    font: inherit;
+    font-size: 14.5px;
+    font-weight: 800;
+    padding: 13px 18px;
+    border-radius: 12px;
+    background: #FFFFFF;
+    color: #07080C;
+    margin-bottom: 10px;
+  }
+  .modal-close {
+    background: transparent;
+    border: 0;
+    color: var(--dim);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 6px 12px;
+  }
+  .modal-close:hover { color: var(--text); }
+</style>
 </head>
 <body>
-  <div class="aurora"></div>
 
-  <!-- Sticky Glass Navbar -->
-  <header class="nav">
-    <div class="container nav-inner">
-      <a class="brand" href="#top">
-        <div class="brand-icon" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 32 32" fill="none">
-            <path d="M6 26V6h4.8l10.4 13.4V6H26v20h-4.7L10.8 12.6V26H6z" fill="#fff"/>
-            <path d="M21 6h5v20h-4.7L15 17.8V6h6z" fill="#e50914" fill-opacity="0.92"/>
-          </svg>
-        </div>
-        <span class="brand-name">Cine<span>Nova</span></span>
-        <span id="navVer" class="pill-ver">v1.218</span>
-      </a>
-
-      <nav class="nav-links" aria-label="Main navigation">
-        <a href="#downloads" data-i18n="nav_dl">ডাউনলোড</a>
-        <a href="#guide" data-i18n="nav_guide">ইনস্টল গাইড</a>
-        <a href="#features" data-i18n="nav_feat">ফিচারসমূহ</a>
-        <a href="#screens" data-i18n="nav_screens">স্ক্রিনশট</a>
-      </nav>
-
-      <div class="nav-right">
-        <div class="lang-switch" role="group" aria-label="Language">
-          <button id="langBn" class="lang-btn active" type="button">বাং</button>
-          <button id="langEn" class="lang-btn" type="button">EN</button>
-        </div>
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="/">
+      <span class="logo-sq" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none">
+          <path d="M18 48V16h8.6l12.2 19V16H46v32h-8.4L25.4 29v19H18z" fill="#07080C"/>
+        </svg>
+      </span>
+      <span>CineNova</span>
+    </a>
+    <div class="nav-right">
+      <a class="nav-tg" href="https://t.me/cinenovaofficiall" target="_blank" rel="noopener">Telegram ↗</a>
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button id="btnBn" class="active" type="button">বাং</button>
+        <button id="btnEn" type="button">EN</button>
       </div>
     </div>
-  </header>
+  </div>
+</header>
 
-  <main id="top" class="container">
-    <!-- Hero -->
-    <section class="hero">
-      <div>
-        <div class="status-chip">
-          <span class="pulse-dot"></span>
-          <span id="heroStatus">অফিশিয়াল রিলিজ · ১০০% ফ্রি ও অ্যাড-ফ্রি · v1.218</span>
-        </div>
+<main class="wrap">
+  <section class="hero">
+    <div class="status-pill">
+      <span class="dot"></span>
+      <span id="liveBadge">অফিশিয়াল রিলিজ • Mobile v1.279 • TV v1.280</span>
+    </div>
+    <h1 data-i18n="hero_title">এক অ্যাপেই সব সিনেমা, সিরিজ ও বাংলা কন্টেন্ট</h1>
+    <p data-i18n="hero_sub">Android মোবাইল, Google TV, Windows PC ও macOS-এর জন্য সুপার-ফাস্ট স্ট্রিমিং। True 4K, বাংলা সাবটাইটেল, Auto Full-Screen ও Cloud Sync একদম ফ্রিতে।</p>
+    <div class="cta-row">
+      <button id="heroPrimaryBtn" class="btn-primary" type="button" data-dl="mobile">
+        <span id="heroPrimaryLabel">Android APK ডাউনলোড</span>
+        <span class="sz" id="heroPrimarySize">8.13 MB</span>
+      </button>
+      <a class="btn-secondary" href="#downloads" data-i18n="btn_all">সব প্ল্যাটফর্ম ↓</a>
+    </div>
+    <div class="stats-strip">
+      <div class="stat"><b id="statDownloads">32K+</b><span data-i18n="st_dl">মোট ডাউনলোড</span></div>
+      <div class="stat"><b>4</b><span data-i18n="st_plat">প্ল্যাটফর্ম সাপোর্ট</span></div>
+      <div class="stat"><b>4K</b><span data-i18n="st_q">আল্ট্রা HD স্ট্রিমিং</span></div>
+    </div>
+  </section>
 
-        <h1>
-          <span data-i18n="hero_h1_a">এক অ্যাপেই সব</span>
-          <span class="grad" data-i18n="hero_h1_b">4K মুভি, ওয়েব সিরিজ ও বাংলা সাবটাইটেল</span>
-        </h1>
+  <!-- Preserved Adsterra Native Banner Slot -->
+  <div class="ad-card">
+    <div class="ad-label" data-i18n="ad_label">Sponsored</div>
+    <script async fetchpriority="high" data-cfasync="false" src="https://bancadeltempoidea.org/21/5a27d487a0de0a45978de8a37cc870ee"></script>
+    <div id="container-5a27d487a0de0a45978de8a37cc870ee"></div>
+  </div>
 
-        <p class="hero-sub" data-i18n="hero_sub">
-          কোনো সাবস্ক্রিপশন বা বিরক্তিকর অ্যাড নেই। Android মোবাইল, Google TV / Android TV, Windows ল্যাপটপ এবং MacBook-এ একদম ফ্রি-তে দেখুন Hollywood, Bollywood, South, বাংলা, K-Drama ও Anime।
-        </p>
+  <section class="sec" id="downloads">
+    <div class="sec-head">
+      <span class="sec-kicker" data-i18n="dl_kicker">Official Downloads</span>
+      <h2 data-i18n="dl_title">আপনার ডিভাইস বেছে নিন</h2>
+      <p data-i18n="dl_sub">সব ফাইল সরাসরি আমাদের অফিশিয়াল রিলিজ সার্ভার থেকে নিরাপদ ও দ্রুত ডাউনলোড হবে।</p>
+    </div>
 
-        <div class="hero-badges">
-          <span class="mini-badge">🇧🇩 <span data-i18n="b_sub">অটো বাংলা সাবটাইটেল</span></span>
-          <span class="mini-badge">⚡ <span data-i18n="b_4k">4K / 1080p ফাস্ট সার্ভার</span></span>
-          <span class="mini-badge">☁️ <span data-i18n="b_sync">Cloud Sync</span></span>
-          <span class="mini-badge">🚫 <span data-i18n="b_ads">১০০% অ্যাড-ফ্রি</span></span>
-        </div>
-
-        <!-- Auto-detected Primary CTA -->
-        <a id="heroPrimaryBtn" class="cta-primary" href="/dl/mobile">
-          <span class="cta-left">
-            <span id="heroPrimaryIcon" style="font-size:1.5rem">📱</span>
-            <span>
-              <span id="heroPrimaryEyebrow" class="cta-eyebrow">আপনার ডিভাইসের জন্য রিকমেন্ডেড</span>
-              <span id="heroPrimaryTitle" class="cta-title">Android মোবাইল ডাউনলোড</span>
-            </span>
-          </span>
-          <span id="heroPrimarySize" class="cta-pill">8.0 MB</span>
-        </a>
-
-        <div class="quick-row">
-          <a class="btn-chip" href="/dl/tv">📺 <span>Android / Google TV</span></a>
-          <a class="btn-chip" href="/dl/win">💻 <span>Windows PC</span></a>
-          <a class="btn-chip" href="/dl/mac">🍎 <span>macOS</span></a>
-          <a class="btn-chip btn-chip--tg" href="https://t.me/cinenovaofficiall" target="_blank" rel="noopener">✈️ <span>Telegram</span></a>
-        </div>
-
-        <div class="trust-strip">
-          <span id="heroDlPill" class="trust-dl" style="display:none;">
-            🔥 <span id="heroDlCount">0</span> <span data-i18n="dl_word">ডাউনলোড</span>
-          </span>
-          <span data-i18n="trust_note">✅ নিরাপদ ও ভেরিফায়েড বিল্ড · Cloudflare হাই-স্পিড CDN</span>
-        </div>
-      </div>
-
-      <div class="hero-visual">
-        <div class="phone-frame">
-          <div class="phone-screen">
-            <img id="previewImg" src="/screenshots/01-home.webp" alt="CineNova App Preview" />
-          </div>
-        </div>
-        <div class="preview-dots" role="tablist">
-          <button class="p-dot active" data-src="/screenshots/01-home.webp" type="button">Home</button>
-          <button class="p-dot" data-src="/screenshots/02-player.webp" type="button">4K Player</button>
-          <button class="p-dot" data-src="/screenshots/03-trending.webp" type="button">Trending</button>
-          <button class="p-dot" data-src="/screenshots/06-vault.webp" type="button">Vault</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- Live Stats Bar -->
-    <section class="stats-bar" aria-label="Download statistics">
-      <div class="stat-card">
-        <div id="statTotalDl" class="stat-num">—</div>
-        <div class="stat-lbl" data-i18n="stat_total">মোট ডাউনলোড</div>
-      </div>
-      <div class="stat-card">
-        <div id="statMobileDl" class="stat-num">—</div>
-        <div class="stat-lbl" data-i18n="stat_mob">Android মোবাইল</div>
-      </div>
-      <div class="stat-card">
-        <div id="statTvDl" class="stat-num">—</div>
-        <div class="stat-lbl" data-i18n="stat_tv">Android / Google TV</div>
-      </div>
-      <div class="stat-card">
-        <div id="statDeskDl" class="stat-num">—</div>
-        <div class="stat-lbl" data-i18n="stat_desk">Windows &amp; Mac PC</div>
-      </div>
-    </section>
-
-    <!-- 4-Platform Download Bento Grid -->
-    <section id="downloads" class="section">
-      <!-- Adsterra Native Banner (CPM / page-view monetization, download page only) -->
-      <div class="native-ad-wrap" role="complementary" aria-label="Advertisement">
-        <span class="native-ad-label">Advertisement</span>
-        <script async fetchpriority="high" data-cfasync="false" src="https://bancadeltempoidea.org/21/5a27d487a0de0a45978de8a37cc870ee"></script>
-        <div id="container-5a27d487a0de0a45978de8a37cc870ee"></div>
-      </div>
-
-      <!-- Top Banner Ad Slot (Download Page Only) -->
-      <!-- BANNER_AD_TOP_SCRIPT_SLOT: Replace inside this card if you add a 728x90 / 320x50 display script later -->
-      <a id="topBannerAd" class="ad-banner-slot" href="https://asiafilm.org/4/340c600d9867906ee9e089dc081d3cc9" target="_blank" rel="sponsored noopener noreferrer" aria-label="Sponsored banner">
-        <div class="sponsor-left">
-          <span class="sponsor-badge">AD · BANNER</span>
-          <div>
-            <div class="ad-banner-title" data-i18n="banner_title">CineNova ফ্রি ডাউনলোড সাপোর্ট করুন</div>
-            <div class="ad-banner-sub" data-i18n="banner_sub">ডাউনলোড আনলক করতে ২ বার স্পনসর অ্যাড ভিজিট করুন — অ্যাপের ভেতরে কোনো অ্যাড নেই</div>
-          </div>
-        </div>
-        <span class="ad-banner-cta" data-i18n="banner_cta">Open Ad ↗</span>
-      </a>
-
-      <div class="sec-head">
+    <div class="plat-grid">
+      <article class="plat-card featured" id="cardMobile">
         <div>
-          <div class="sec-eyebrow">ALL PLATFORMS</div>
-          <h2 class="sec-title" data-i18n="dl_title">যেকোনো ডিভাইসে ডাউনলোড করুন</h2>
-          <p class="sec-sub" data-i18n="dl_sub">সব ভার্সন Cloudflare হাই-স্পিড সার্ভার থেকে সরাসরি ডাউনলোড হয়</p>
+          <div class="plat-top">
+            <div class="plat-id">
+              <div class="plat-ico">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>
+              </div>
+              <div>
+                <div class="plat-title">Android Mobile</div>
+                <div class="plat-sub" data-i18n="sub_mob">Phone &amp; Tablet • Android 7.0+</div>
+              </div>
+            </div>
+            <span class="ver-tag" id="verMobile">v1.279</span>
+          </div>
+          <p class="plat-desc" style="margin-top:12px" data-i18n="desc_mob">Auto Full-Screen, Custom Theme &amp; App Icon, বাংলা সাবটাইটেল ফাইন সিঙ্ক, 1x–4x ডাউনলোড কিউ ও লাইভ স্পিড মিটার।</p>
         </div>
-      </div>
-
-      <div id="dlGateBar" class="dl-gate-bar" role="status" aria-live="polite">
-        <span id="dlGateText" class="dl-gate-text">🔒 ডাউনলোড আনলক করতে ২ বার অ্যাড দেখুন (0/2)</span>
-        <div class="dl-gate-meter">
-          <div class="dl-gate-track"><div id="dlGateFill" class="dl-gate-fill"></div></div>
-          <span id="dlGateCount" class="dl-gate-count">0/2</span>
+        <div class="plat-foot">
+          <span class="plat-meta" id="sizeMobile">8.13 MB • APK</span>
+          <button class="dl-btn" type="button" data-dl="mobile" data-i18n="btn_dl">ডাউনলোড ↓</button>
         </div>
-      </div>
+      </article>
 
-      <div class="dl-grid">
-        <!-- Mobile -->
-        <article id="cardMobile" class="dl-card">
-          <div class="dl-top">
-            <div class="dl-ico dl-ico--android">📱</div>
-            <div>
-              <div class="dl-name">Android Mobile</div>
-              <div class="dl-meta"><span id="mobileVer">v1.218</span> · <span id="mobileSize">~8.0 MB</span> · Android 7.0+</div>
-            </div>
-          </div>
-          <p class="dl-desc" data-i18n="desc_mob">সুপার ফাস্ট মোবাইল অ্যাপ — মাল্টি-ডাব ডাউনলোড, ড্র্যাগ সাবটাইটেল পজিশন, বাংলা ফন্ট ও ৯ কালার এবং স্মার্ট ডেল্টা আপডেট।</p>
-          <div class="dl-pills">
-            <span class="dl-pill">Multi-Dub Download</span>
-            <span class="dl-pill">Bangla CC &amp; Drag</span>
-            <span class="dl-pill">Pro Vault UI</span>
-          </div>
-          <div class="dl-actions">
-            <a class="dl-btn dl-btn--primary" href="/dl/mobile" data-i18n="btn_mob">⬇️ Mobile APK ডাউনলোড</a>
-            <button class="dl-btn dl-btn--guide" type="button" onclick="openGuide('mobile')" data-i18n="btn_guide">গাইড</button>
-          </div>
-        </article>
-
-        <!-- Android TV / Google TV -->
-        <article id="cardTv" class="dl-card">
-          <div class="dl-top">
-            <div class="dl-ico dl-ico--tv">📺</div>
-            <div>
-              <div class="dl-name">Android TV &amp; Google TV</div>
-              <div class="dl-meta"><span id="tvVer">v1.219</span> · <span id="tvSize">~8.0 MB</span> · Sony, TCL, Mi, Box, Fire TV</div>
-            </div>
-          </div>
-          <p class="dl-desc" data-i18n="desc_tv">আল্ট্রা-ফাস্ট টিভি এডিশন — জিরো-ল্যাগ D-Pad রিমোট UI, ৩২০ms ইনস্ট্যান্ট ওপেন, অ্যান্টি-বাফার ফাস্ট-স্টার্ট ও বাংলা সাবটাইটেল।</p>
-          <div class="dl-pills">
-            <span class="dl-pill">Google TV Ready</span>
-            <span class="dl-pill">Leanback Banner</span>
-            <span class="dl-pill">4K Anti-Buffer</span>
-          </div>
-          <div class="dl-actions">
-            <a class="dl-btn dl-btn--primary" href="/dl/tv" data-i18n="btn_tv">⬇️ TV APK ডাউনলোড</a>
-            <button id="btnCopyTv" class="dl-btn dl-btn--guide" type="button" data-i18n="btn_copy">📋 লিংক কপি</button>
-            <button class="dl-btn dl-btn--guide" type="button" onclick="openGuide('tv')" data-i18n="btn_guide">গাইড</button>
-          </div>
-        </article>
-
-        <!-- Windows PC / Laptop -->
-        <article id="cardWin" class="dl-card">
-          <div class="dl-top">
-            <div class="dl-ico dl-ico--win">💻</div>
-            <div>
-              <div class="dl-name">Windows PC &amp; Laptop</div>
-              <div class="dl-meta"><span id="winVer">v1.219.0</span> · <span id="winSize">~5.5 MB</span> · Windows 10 / 11 (64-bit)</div>
-            </div>
-          </div>
-          <p class="dl-desc" data-i18n="desc_win">হালকা নেটিভ উইন্ডোজ অ্যাপ (.msi) — কাস্টম সাবটাইটেল স্টাইল (ড্র্যাগ, বাংলা ফন্ট, ৯ কালার), ৪ সার্ভার সার্চ ও Cloud Sync।</p>
-          <div class="dl-pills">
-            <span class="dl-pill">MSI Installer</span>
-            <span class="dl-pill">Win 10 &amp; 11</span>
-            <span class="dl-pill">Cloud Sync</span>
-          </div>
-          <div class="dl-actions">
-            <a class="dl-btn dl-btn--primary" href="/dl/win" data-i18n="btn_win">⬇️ Windows (.msi) ডাউনলোড</a>
-            <button class="dl-btn dl-btn--guide" type="button" onclick="openGuide('win')" data-i18n="btn_guide_win">ইনস্টল গাইড</button>
-          </div>
-        </article>
-
-        <!-- macOS / MacBook -->
-        <article id="cardMac" class="dl-card">
-          <div class="dl-top">
-            <div class="dl-ico dl-ico--mac">🍎</div>
-            <div>
-              <div class="dl-name">macOS (MacBook &amp; iMac)</div>
-              <div class="dl-meta"><span id="macVer">v1.219.0</span> · <span id="macSize">~11 MB</span> · Apple Silicon M1–M4 &amp; Intel</div>
-            </div>
-          </div>
-          <p class="dl-desc" data-i18n="desc_mac">ইউনিভার্সাল macOS অ্যাপ (.dmg) — M1–M4 ও Intel Mac-এ কাস্টম বাংলা সাবটাইটেল স্টাইল, ফাস্ট 4K ও Cloud Sync।</p>
-          <div class="dl-pills">
-            <span class="dl-pill">Universal DMG</span>
-            <span class="dl-pill">M1–M4 &amp; Intel</span>
-            <span class="dl-pill">Cloud Sync</span>
-          </div>
-          <div class="dl-actions">
-            <a class="dl-btn dl-btn--primary" href="/dl/mac" data-i18n="btn_mac">⬇️ macOS (.dmg) ডাউনলোড</a>
-            <button class="dl-btn dl-btn--guide" type="button" onclick="openGuide('mac')" data-i18n="btn_guide_mac">ইনস্টল গাইড</button>
-          </div>
-        </article>
-      </div>
-
-      <!-- Download Page Only Sponsor Banner -->
-      <div class="sponsor-card" role="complementary" aria-label="Sponsored link">
-        <div class="sponsor-left">
-          <span class="sponsor-badge">AD · SPONSOR</span>
-          <div>
-            <div class="sponsor-title" data-i18n="sponsor_title">CineNova ফ্রি রাখতে স্পনসর লিংকটি ভিজিট করুন</div>
-            <div class="sponsor-sub" data-i18n="sponsor_sub">অ্যাপের ভেতরে কোনো অ্যাড নেই — শুধু ডাউনলোড পেজে সাপোর্ট স্পনসর</div>
-          </div>
-        </div>
-        <a id="sponsorDirectBtn" class="sponsor-btn" href="https://asiafilm.org/4/340c600d9867906ee9e089dc081d3cc9" target="_blank" rel="sponsored noopener noreferrer" data-i18n="sponsor_btn">স্পনসর ভিজিট করুন ↗</a>
-      </div>
-    </section>
-
-    <!-- Complete Interactive Install Guides (Mobile, TV, Windows PC, macOS) -->
-    <section id="guide" class="section">
-      <div class="sec-head">
+      <article class="plat-card" id="cardTv">
         <div>
-          <div class="sec-eyebrow">STEP-BY-STEP INSTALL GUIDE</div>
-          <h2 class="sec-title" data-i18n="guide_title">প্রতিটি ডিভাইসে ইনস্টল করার সহজ গাইড</h2>
-          <p class="sec-sub" data-i18n="guide_sub">Windows, MacBook, Google TV বা Android — মাত্র ১ মিনিটে ইনস্টল করুন</p>
+          <div class="plat-top">
+            <div class="plat-id">
+              <div class="plat-ico">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg>
+              </div>
+              <div>
+                <div class="plat-title">Android / Google TV</div>
+                <div class="plat-sub" data-i18n="sub_tv">Smart TV, TV Box &amp; Projector</div>
+              </div>
+            </div>
+            <span class="ver-tag" id="verTv">v1.280</span>
+          </div>
+          <p class="plat-desc" style="margin-top:12px" data-i18n="desc_tv">নতুন Ultra-Light 60fps OLED ডার্ক UI, ফুল-ব্লিড Google TV হিরো ব্যানার ও বিল্ট-ইন Server Switcher (S1–S4)।</p>
         </div>
-      </div>
-
-      <div class="guide-shell">
-        <div class="guide-tabs" role="tablist">
-          <button class="g-tab active" data-tab="win" type="button">💻 Windows PC / Laptop</button>
-          <button class="g-tab" data-tab="mac" type="button">🍎 macOS / MacBook</button>
-          <button class="g-tab" data-tab="tv" type="button">📺 Android / Google TV</button>
-          <button class="g-tab" data-tab="mobile" type="button">📱 Android Mobile</button>
+        <div class="plat-foot">
+          <span class="plat-meta" id="sizeTv">8.13 MB • TV APK</span>
+          <button class="dl-btn" type="button" data-dl="tv" data-i18n="btn_dl">ডাউনলোড ↓</button>
         </div>
+      </article>
 
-        <!-- Windows PC / Laptop Guide -->
-        <div id="pane-win" class="guide-pane active">
-          <div class="steps-grid">
-            <div class="step-card">
-              <div class="step-num">1</div>
-              <div>
-                <div class="step-title" data-i18n="w_s1_t">Windows সেটআপ ফাইল ডাউনলোড করুন</div>
-                <div class="step-text" data-i18n="w_s1_d">উপরের <code>Windows (.msi) ডাউনলোড</code> বাটনে ক্লিক করুন — ফাইলটি মাত্র ~৫.৩ MB, কয়েক সেকেন্ডেই ডাউনলোড হয়ে যাবে।</div>
-              </div>
-            </div>
-            <div class="step-card">
-              <div class="step-num">2</div>
-              <div>
-                <div class="step-title" data-i18n="w_s2_t">Edge / Chrome-এ ওয়ার্নিং এলে "Keep anyway" দিন</div>
-                <div class="step-text" data-i18n="w_s2_d">Microsoft Edge যদি বলে <i>"isn't commonly downloaded"</i> → ফাইলের পাশে <code>...</code> (তিন ডট) → <code>Keep</code> → <code>Show more</code> → <code>Keep anyway</code> ক্লিক করুন।</div>
-              </div>
-            </div>
-            <div class="step-card">
-              <div class="step-num">3</div>
-              <div>
-                <div class="step-title" data-i18n="w_s3_t">Windows SmartScreen পপআপ এলে "Run anyway" দিন</div>
-                <div class="step-text" data-i18n="w_s3_d"><code>CineNova-Windows-Setup.msi</code> ডাবল-ক্লিক করুন। নীল রঙের <i>"Windows protected your PC"</i> এলে <code>More info</code> → <code>Run anyway</code> চেপে <code>Next → Install</code> দিন।</div>
-              </div>
-            </div>
-            <div class="step-card">
-              <div class="step-num">4</div>
-              <div>
-                <div class="step-title" data-i18n="w_s4_t">উপভোগ করুন + মোবাইল/টিভিতে Cloud Sync করুন</div>
-                <div class="step-text" data-i18n="w_s4_d">ইনস্টল শেষে Start Menu থেকে <b>CineNova</b> ওপেন করুন। ল্যাপটপে যে মিনিটে পজ করবেন, <b>Cloud Sync Code</b> দিয়ে ফোনে বা টিভিতে ঠিক সেখান থেকেই দেখতে পারবেন!</div>
-              </div>
-            </div>
-          </div>
-          <div class="callout">
-            <span class="callout-ico">🛡️</span>
-            <div data-i18n="w_note"><b>এটা কেন দেখায়?</b> যেকোনো নতুন ফ্রি ইন্ডি Windows অ্যাপে (পেইড Microsoft EV সার্টিফিকেট না থাকলে) Edge ও Windows প্রথম দিকে এই সাধারণ SmartScreen মেসেজটা দেখায়। ফাইলটি ১০০% নিরাপদ ও ওপেন-ভেরিফায়েড।</div>
-          </div>
-        </div>
-
-        <!-- macOS / MacBook Guide -->
-        <div id="pane-mac" class="guide-pane">
-          <div class="steps-grid">
-            <div class="step-card">
-              <div class="step-num">1</div>
-              <div>
-                <div class="step-title" data-i18n="m_s1_t">macOS Universal DMG ডাউনলোড করুন</div>
-                <div class="step-text" data-i18n="m_s1_d"><code>macOS (.dmg) ডাউনলোড</code> বাটনে ক্লিক করুন। এটি Apple Silicon (<code>M1 / M2 / M3 / M4</code>) এবং <code>Intel Mac</code> — দুটোতেই চলে।</div>
-              </div>
-            </div>
-            <div class="step-card">
-              <div class="step-num">2</div>
-              <div>
-                <div class="step-title" data-i18n="m_s2_t">Applications ফোল্ডারে ড্র্যাগ করুন</div>
-                <div class="step-text" data-i18n="m_s2_d">ডাউনলোড হওয়া <code>CineNova-macOS.dmg</code> ফাইলটি ডাবল-ক্লিক করে খুলুন এবং <b>CineNova</b> আইকনটি <b>Applications</b> ফোল্ডারে ড্র্যাগ করে ছাড়ুন।</div>
-              </div>
-            </div>
-            <div class="step-card">
-              <div class="step-num">3</div>
-              <div>
-                <div class="step-title" data-i18n="m_s3_t">প্রথমবার ওপেন (macOS Gatekeeper)</div>
-                <div class="step-text" data-i18n="m_s3_d">Applications থেকে CineNova-তে <b>Right-Click (বা Control+Click)</b> → <code>Open</code> → আবার <code>Open</code> চাপুন। (অথবা <code>System Settings → Privacy &amp; Security → Open Anyway</code>)।</div>
-              </div>
-            </div>
-            <div class="step-card">
-              <div class="step-num">4</div>
-              <div>
-                <div class="step-title" data-i18n="m_s4_t">MacBook-এ 4K ও Cloud Sync</div>
-                <div class="step-text" data-i18n="m_s4_d">একবার ওপেন করলেই পরের বার থেকে নরমালি ক্লিক করেই চালু হবে। সম্পূর্ণ অ্যাড-ফ্রি 4K স্ট্রিমিং ও অটো বাংলা সাবটাইটেল উপভোগ করুন!</div>
-              </div>
-            </div>
-          </div>
-          <div class="callout callout--cyan">
-            <span class="callout-ico">🍎</span>
-            <div data-i18n="m_note"><b>টিপস (macOS Sequoia / Sonoma):</b> যদি <i>"damaged or can't be opened"</i> দেখায়, Terminal-এ একবার <code>xattr -cr /Applications/CineNova.app</code> রান করলেই সাথে সাথে খুলে যাবে!</div>
-          </div>
-        </div>
-
-        <!-- Android TV / Google TV Guide -->
-        <div id="pane-tv" class="guide-pane">
-          <div class="steps-grid">
-            <div class="step-card">
-              <div class="step-num">1</div>
-              <div>
-                <div class="step-title" data-i18n="t_s1_t">টিভিতে "Downloader" অ্যাপ ইনস্টল করুন</div>
-                <div class="step-text" data-i18n="t_s1_d">আপনার Google TV / Android TV-র Play Store থেকে <b>Downloader by AFTVnews</b> (অথবা <b>Send Files to TV</b>) ইনস্টল করুন।</div>
-              </div>
-            </div>
-            <div class="step-card">
-              <div class="step-num">2</div>
-              <div>
-                <div class="step-title" data-i18n="t_s2_t">Unknown Sources পারমিশন অন করুন</div>
-                <div class="step-text" data-i18n="t_s2_d">TV-র <code>Settings → Apps → Security &amp; Restrictions → Unknown Sources</code> থেকে <b>Downloader</b>-কে <b>Allow</b> করে দিন।</div>
-              </div>
-            </div>
-            <div class="step-card">
-              <div class="step-num">3</div>
-              <div>
-                <div class="step-title" data-i18n="t_s3_t">Downloader-এ সরাসরি TV লিংক দিন</div>
-                <div class="step-text" data-i18n="t_s3_d">Downloader ওপেন করে URL বক্সে লিখুন: <code>cinenova-app.pages.dev/dl/tv</code> → <b>Go</b> চাপলেই APK ডাউনলোড হয়ে ইনস্টল অপশন আসবে!</div>
-              </div>
-            </div>
-            <div class="step-card">
-              <div class="step-num">4</div>
-              <div>
-                <div class="step-title" data-i18n="t_s4_t">রিমোট দিয়ে 4K ফুলস্ক্রিন উপভোগ করুন</div>
-                <div class="step-text" data-i18n="t_s4_d">হোম স্ক্রিন থেকে <b>CineNova</b> খুলুন। রিমোটের <b>OK / Back / Arrow</b> বাটনে সব কন্ট্রোল + অটো বাংলা সাবটাইটেল কাজ করবে।</div>
-              </div>
-            </div>
-          </div>
-          <div class="callout callout--cyan">
-            <span class="callout-ico">📺</span>
-            <div data-i18n="t_note"><b>সাপোর্টেড টিভি:</b> সব Google TV ও Android TV (Sony, TCL, Xiaomi/Mi, Walton, Vision, Hisense, Chromecast, Mi Box, Fire TV Stick, HY300 Projector)। *(Samsung Tizen / LG webOS-এ Android APK চলে না — ওগুলোতে Android TV Box দিয়ে চালাতে হয়।)*</div>
-          </div>
-        </div>
-
-        <!-- Android Mobile Guide -->
-        <div id="pane-mobile" class="guide-pane">
-          <div class="steps-grid">
-            <div class="step-card">
-              <div class="step-num">1</div>
-              <div>
-                <div class="step-title" data-i18n="a_s1_t">Mobile APK ডাউনলোড করুন</div>
-                <div class="step-text" data-i18n="a_s1_d">উপরের <code>Mobile APK ডাউনলোড</code> বাটনে ট্যাপ করুন (~৮.০ MB)। Chrome-এ <i>"Download anyway"</i> চাপুন।</div>
-              </div>
-            </div>
-            <div class="step-card">
-              <div class="step-num">2</div>
-              <div>
-                <div class="step-title" data-i18n="a_s2_t">ইনস্টল পারমিশন দিন</div>
-                <div class="step-text" data-i18n="a_s2_d">ফাইলটি ট্যাপ করে খুলুন। প্রথমবার <code>Install unknown apps</code> চাইলে <b>Allow</b> করে <b>Install</b> চাপুন।</div>
-              </div>
-            </div>
-            <div class="step-card">
-              <div class="step-num">3</div>
-              <div>
-                <div class="step-title" data-i18n="a_s3_t">অটো বাংলা সাবটাইটেল ও ডাউনলোড</div>
-                <div class="step-text" data-i18n="a_s3_d">যেকোনো মুভি বা সিরিজ প্লে করলেই অটো বাংলা সাবটাইটেল চালু হবে (চাইলে ১ ক্লিকে Off করা যায়)। অফলাইনে দেখার জন্য গ্যালারিতে ডাউনলোড করুন।</div>
-              </div>
-            </div>
-            <div class="step-card">
-              <div class="step-num">4</div>
-              <div>
-                <div class="step-title" data-i18n="a_s4_t">স্মার্ট ডেল্টা অটো-আপডেট (~3.5 MB)</div>
-                <div class="step-text" data-i18n="a_s4_d">পরের সব আপডেট অ্যাপের ভেতরেই ছোট্ট ~৩.৫ MB ডেল্টা প্যাচে হয়ে যাবে—বারবার ওয়েবসাইটে আসতে হবে না!</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Features Bento -->
-    <section id="features" class="section">
-      <div class="sec-head">
+      <article class="plat-card" id="cardWin">
         <div>
-          <div class="sec-eyebrow">WHY CINENOVA</div>
-          <h2 class="sec-title" data-i18n="feat_title">কেন সবাই CineNova পছন্দ করছে?</h2>
+          <div class="plat-top">
+            <div class="plat-id">
+              <div class="plat-ico">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/></svg>
+              </div>
+              <div>
+                <div class="plat-title">Windows PC</div>
+                <div class="plat-sub">Windows 10 / 11 (64-bit)</div>
+              </div>
+            </div>
+            <span class="ver-tag" id="verWin">v2.0.0</span>
+          </div>
+          <p class="plat-desc" style="margin-top:12px" data-i18n="desc_win">কম্পিউটার বা ল্যাপটপে ফাস্ট স্ট্রিমিং, লাইভ হোস্ট সাপোর্ট, বড় স্ক্রিন প্লেয়ার ও Cloud Sync।</p>
         </div>
-      </div>
+        <div class="plat-foot">
+          <span class="plat-meta" id="sizeWin">5.41 MB • MSI</span>
+          <button class="dl-btn" type="button" data-dl="win" data-i18n="btn_dl">ডাউনলোড ↓</button>
+        </div>
+      </article>
 
-      <div class="feat-grid">
-        <div class="feat-card">
-          <span class="feat-ico">🇧🇩</span>
-          <div class="feat-title" data-i18n="f1_t">অটোমেটিক বাংলা সাবটাইটেল</div>
-          <p class="feat-desc" data-i18n="f1_d">Hollywood, K-Drama, Anime বা যেকোনো বিদেশি কনটেন্টে অটো বাংলা সাবটাইটেল — চাইলে ১ ক্লিকেই Off বা অন্য ভাষা।</p>
-        </div>
-        <div class="feat-card">
-          <span class="feat-ico">🎬</span>
-          <div class="feat-title" data-i18n="f2_t">৪টি ফাস্ট সার্ভার একসাথে</div>
-          <p class="feat-desc" data-i18n="f2_d">4K Ultra HD, Bollywood, South, বাংলা সিনেমা, Hoichoi, Chorki, নাটক ও ওয়েব সিরিজ — একটা সার্ভার স্লো হলে অটো ব্যাকআপ।</p>
-        </div>
-        <div class="feat-card">
-          <span class="feat-ico">☁️</span>
-          <div class="feat-title" data-i18n="f3_t">ক্রস-ডিভাইস Cloud Sync</div>
-          <p class="feat-desc" data-i18n="f3_d">লগইন ছাড়াই শুধু Sync Code দিয়ে ল্যাপটপে যে সেকেন্ডে থামাবেন, মোবাইল বা Smart TV-তে ঠিক সেই সেকেন্ড থেকেই Resume!</p>
-        </div>
-        <div class="feat-card">
-          <span class="feat-ico">📺</span>
-          <div class="feat-title" data-i18n="f4_t">আসল Smart TV / Google TV UX</div>
-          <p class="feat-desc" data-i18n="f4_d">টিভির জন্য আলাদা লাইটওয়েট ইন্টারফেস, ইনস্ট্যান্ট ফুলস্ক্রিন, 4K অ্যান্টি-বাফার ও ১০০% রিমোট নেভিগেশন।</p>
-        </div>
-        <div class="feat-card">
-          <span class="feat-ico">📥</span>
-          <div class="feat-title" data-i18n="f5_t">গ্যালারি + অ্যাপ ভল্ট ডাউনলোড</div>
-          <p class="feat-desc" data-i18n="f5_d">যেকোনো কোয়ালিটি (480p/720p/1080p/4K) ফোনের গ্যালারিতে বা অ্যাপ ভল্টে ডাউনলোড করে ইন্টারনেট ছাড়াই দেখুন।</p>
-        </div>
-        <div class="feat-card">
-          <span class="feat-ico">🚫</span>
-          <div class="feat-title" data-i18n="f6_t">শূন্য অ্যাড · ১০০% ফ্রি</div>
-          <p class="feat-desc" data-i18n="f6_d">কোনো পপআপ অ্যাড, লগইন বাধ্যবাধকতা বা সাবস্ক্রিপশন ফি নেই — একদম ক্লিন সিনেমা এক্সপেরিয়েন্স।</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Screenshots Showcase -->
-    <section id="screens" class="section">
-      <div class="sec-head">
+      <article class="plat-card" id="cardMac">
         <div>
-          <div class="sec-eyebrow">APP PREVIEW</div>
-          <h2 class="sec-title" data-i18n="scr_title">অ্যাপের ভেতরের লুক দেখুন</h2>
+          <div class="plat-top">
+            <div class="plat-id">
+              <div class="plat-ico">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a4 4 0 0 1 3 1.4A4 4 0 0 0 18 11c0 5-3 9-6 9s-6-4-6-9a4 4 0 0 1 6-8z"/></svg>
+              </div>
+              <div>
+                <div class="plat-title">macOS</div>
+                <div class="plat-sub">Apple Silicon &amp; Intel Mac</div>
+              </div>
+            </div>
+            <span class="ver-tag" id="verMac">v2.0.0</span>
+          </div>
+          <p class="plat-desc" style="margin-top:12px" data-i18n="desc_mac">MacBook ও iMac-এর জন্য ইউনিভার্সাল DMG ইনস্টলার, ফাস্ট প্লেব্যাক ও নিরাপদ ডাউনলোড।</p>
         </div>
+        <div class="plat-foot">
+          <span class="plat-meta" id="sizeMac">10.96 MB • DMG</span>
+          <button class="dl-btn" type="button" data-dl="mac" data-i18n="btn_dl">ডাউনলোড ↓</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head">
+      <span class="sec-kicker" data-i18n="ft_kicker">Why CineNova</span>
+      <h2 data-i18n="ft_title">একটি অ্যাপে সব প্রিমিয়াম সুবিধা</h2>
+    </div>
+    <div class="feat-grid">
+      <div class="feat-card">
+        <div class="feat-ico">4K</div>
+        <h3 data-i18n="f1_t">True 4K ও Auto-Fallback</h3>
+        <p data-i18n="f1_d">৪টি ফাস্ট সার্ভারের মধ্যে একটি বন্ধ হলে অটোমেটিক পরের সার্ভারে সুইচ করে।</p>
       </div>
-      <div class="shots-row">
-        <div class="shot-item"><img src="/screenshots/01-home.webp" alt="Home" loading="lazy" /><div class="shot-cap">Home &amp; Spotlight</div></div>
-        <div class="shot-item"><img src="/screenshots/02-player.webp" alt="4K Player" loading="lazy" /><div class="shot-cap">4K Player &amp; বাংলা CC</div></div>
-        <div class="shot-item"><img src="/screenshots/03-trending.webp" alt="Trending" loading="lazy" /><div class="shot-cap">Trending &amp; Series</div></div>
-        <div class="shot-item"><img src="/screenshots/04-explore.webp" alt="Explore" loading="lazy" /><div class="shot-cap">Explore &amp; OTT Filter</div></div>
-        <div class="shot-item"><img src="/screenshots/06-vault.webp" alt="Offline Vault" loading="lazy" /><div class="shot-cap">Offline Cinema Vault</div></div>
+      <div class="feat-card">
+        <div class="feat-ico">বাং</div>
+        <h3 data-i18n="f2_t">অটো বাংলা সাবটাইটেল সিঙ্ক</h3>
+        <p data-i18n="f2_d">যেকোনো মুভি বা সিরিজের বাংলা সাবটাইটেল + -1s / -0.2s / +0.2s / +1s ফাইন সিঙ্ক।</p>
       </div>
-    </section>
-
-    <!-- Community Hub -->
-    <section class="section">
-      <div class="comm-grid">
-        <a class="comm-card comm-card--tg" href="https://t.me/cinenovaofficiall" target="_blank" rel="noopener">
-          <div>
-            <div class="comm-title">✈️ CineNova Official Telegram</div>
-            <div class="comm-sub" data-i18n="comm_tg_sub">নতুন আপডেট, মুভি রিকোয়েস্ট ও সরাসরি সাপোর্ট পেতে জয়েন করুন</div>
-          </div>
-          <span class="comm-go" data-i18n="btn_join">জয়েন →</span>
-        </a>
-        <a id="fbGroupCard" class="comm-card comm-card--fb" href="https://www.facebook.com/search/groups/?q=CineNova%20Official" target="_blank" rel="noopener">
-          <div>
-            <div class="comm-title">👥 CineNova Official Facebook Group</div>
-            <div class="comm-sub" data-i18n="comm_fb_sub">আমাদের অফিশিয়াল ফেসবুক কমিউনিটিতে মুভি রিভিউ ও রিকোয়েস্ট শেয়ার করুন</div>
-          </div>
-          <span class="comm-go" data-i18n="btn_join">জয়েন →</span>
-        </a>
+      <div class="feat-card">
+        <div class="feat-ico">60</div>
+        <h3 data-i18n="f3_t">Ultra-Light 60fps TV</h3>
+        <p data-i18n="f3_d">১GB/২GB RAM টিভি বক্সেও ল্যাগহীন স্মুথ রিমোট কন্ট্রোল ও ফুল-ব্লিড হিরো ব্যানার।</p>
       </div>
-    </section>
+      <div class="feat-card">
+        <div class="feat-ico">↓</div>
+        <h3 data-i18n="f4_t">1x–4x ফাস্ট ডাউনলোড</h3>
+        <p data-i18n="f4_d">একসাথে কয়টা ফাইল নামবে তা নিজে ঠিক করুন — লাইভ MB/s স্পিড মিটারসহ।</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-ico">✦</div>
+        <h3 data-i18n="f5_t">Theme, Icon ও Categories</h3>
+        <p data-i18n="f5_d">OLED ব্ল্যাকসহ ৬টি থিম, ৬টি অ্যাকসেন্ট কালার, ৬টি অ্যাপ আইকন ও কাস্টম ট্যাব।</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-ico">⇄</div>
+        <h3 data-i18n="f6_t">Cloud Sync</h3>
+        <p data-i18n="f6_d">ফোনে যতটুকু দেখেছেন, ঠিক সেখান থেকেই Android TV বা কম্পিউটারে চালান।</p>
+      </div>
+    </div>
+  </section>
 
-    <footer class="footer">
-      <div>© 2026 <b>CineNova</b> · Official Download Portal (Cloudflare Edge CDN)</div>
-      <div>Android · Google TV · Windows · macOS</div>
-    </footer>
-  </main>
+  <section class="sec">
+    <div class="sec-head">
+      <span class="sec-kicker">FAQ</span>
+      <h2 data-i18n="faq_title">সাধারণ প্রশ্নোত্তর</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary data-i18n="q1">পুরনো ভার্সন থেকে আপডেট করলে কি Watchlist বা Downloads মুছে যাবে?</summary>
+        <p data-i18n="a1">না। একই অফিশিয়াল কী-স্টোর দিয়ে সাইন করা থাকায় আগের অ্যাপের ওপর ইনস্টল করলেই সব History, Watchlist ও Downloads সুরক্ষিত থাকবে।</p>
+      </details>
+      <details>
+        <summary data-i18n="q2">Android মোবাইলে APK কীভাবে ইনস্টল করব?</summary>
+        <p data-i18n="a2">ডাউনলোড শেষ হলে ফাইলটিতে ট্যাপ করুন → "Allow from this source / Unknown apps" অনুমতি দিন → Install চাপুন।</p>
+      </details>
+      <details>
+        <summary data-i18n="q3">Android TV বা TV Box-এ কীভাবে ইনস্টল করব?</summary>
+        <p data-i18n="a3">টিভিতে Downloader অ্যাপ খুলে এই পেজের লিংক দিন অথবা পেনড্রাইভে CineNova-TV-release.apk নিয়ে ইনস্টল করুন।</p>
+      </details>
+    </div>
+  </section>
+</main>
 
-  <div id="toast" class="toast">Link copied!</div>
+<footer>
+  <div class="wrap">
+    <div class="foot-links">
+      <a href="#downloads" data-i18n="ft_dl">ডাউনলোড</a>
+      <a href="https://t.me/cinenovaofficiall" target="_blank" rel="noopener">Telegram Channel</a>
+      <a href="https://cinenovadownloads.cv/">cinenovadownloads.cv</a>
+    </div>
+    <p>© 2027 CineNova • Official Free Download Portal</p>
+  </div>
+</footer>
 
-  <script>
-    const I18N = {
-      bn: {
-        nav_dl: "ডাউনলোড", nav_guide: "ইনস্টল গাইড", nav_feat: "ফিচারসমূহ", nav_screens: "স্ক্রিনশট",
-        hero_h1_a: "এক অ্যাপেই সব", hero_h1_b: "4K মুভি, ওয়েব সিরিজ ও বাংলা সাবটাইটেল",
-        hero_sub: "কোনো সাবস্ক্রিপশন বা বিরক্তিকর অ্যাড নেই। Android মোবাইল, Google TV / Android TV, Windows ল্যাপটপ এবং MacBook-এ একদম ফ্রি-তে দেখুন Hollywood, Bollywood, South, বাংলা, K-Drama ও Anime।",
-        b_sub: "অটো বাংলা সাবটাইটেল", b_4k: "4K / 1080p ফাস্ট সার্ভার", b_sync: "Cloud Sync", b_ads: "১০০% অ্যাড-ফ্রি",
-        dl_word: "ডাউনলোড", trust_note: "✅ নিরাপদ ও ভেরিফায়েড বিল্ড · Cloudflare হাই-স্পিড CDN",
-        stat_total: "মোট ডাউনলোড", stat_mob: "Android মোবাইল", stat_tv: "Android / Google TV", stat_desk: "Windows & Mac PC",
-        dl_title: "যেকোনো ডিভাইসে ডাউনলোড করুন", dl_sub: "সব ভার্সন Cloudflare হাই-স্পিড সার্ভার থেকে সরাসরি ডাউনলোড হয়",
-        desc_mob: "সুপার ফাস্ট মোবাইল অ্যাপ — মাল্টি-ডাব ডাউনলোড, ড্র্যাগ সাবটাইটেল পজিশন, বাংলা ফন্ট ও ৯ কালার এবং স্মার্ট ডেল্টা আপডেট।",
-        desc_tv: "আল্ট্রা-ফাস্ট টিভি এডিশন — জিরো-ল্যাগ D-Pad রিমোট UI, ৩২০ms ইনস্ট্যান্ট ওপেন, অ্যান্টি-বাফার ফাস্ট-স্টার্ট ও বাংলা সাবটাইটেল।",
-        desc_win: "হালকা নেটিভ উইন্ডোজ অ্যাপ (.msi) — কাস্টম সাবটাইটেল স্টাইল (ড্র্যাগ, বাংলা ফন্ট, ৯ কালার), ৪ সার্ভার সার্চ ও Cloud Sync।",
-        desc_mac: "ইউনিভার্সাল macOS অ্যাপ (.dmg) — M1–M4 ও Intel Mac-এ কাস্টম বাংলা সাবটাইটেল স্টাইল, ফাস্ট 4K ও Cloud Sync।",
-        btn_mob: "⬇️ Mobile APK ডাউনলোড", btn_tv: "⬇️ TV APK ডাউনলোড", btn_win: "⬇️ Windows (.msi) ডাউনলোড", btn_mac: "⬇️ macOS (.dmg) ডাউনলোড",
-        btn_copy: "📋 লিংক কপি", btn_guide: "গাইড", btn_guide_win: "ইনস্টল গাইড", btn_guide_mac: "ইনস্টল গাইড",
-        guide_title: "প্রতিটি ডিভাইসে ইনস্টল করার সহজ গাইড", guide_sub: "Windows, MacBook, Google TV বা Android — মাত্র ১ মিনিটে ইনস্টল করুন",
-        feat_title: "কেন সবাই CineNova পছন্দ করছে?", scr_title: "অ্যাপের ভেতরের লুক দেখুন",
-        f1_t: "অটোমেটিক বাংলা সাবটাইটেল", f1_d: "Hollywood, K-Drama, Anime বা যেকোনো বিদেশি কনটেন্টে অটো বাংলা সাবটাইটেল — চাইলে ১ ক্লিকেই Off বা অন্য ভাষা।",
-        f2_t: "৪টি ফাস্ট সার্ভার একসাথে", f2_d: "4K Ultra HD, Bollywood, South, বাংলা সিনেমা, Hoichoi, Chorki, নাটক ও ওয়েব সিরিজ — একটা সার্ভার স্লো হলে অটো ব্যাকআপ।",
-        f3_t: "ক্রস-ডিভাইস Cloud Sync", f3_d: "লগইন ছাড়াই শুধু Sync Code দিয়ে ল্যাপটপে যে সেকেন্ডে থামাবেন, মোবাইল বা Smart TV-তে ঠিক সেই সেকেন্ড থেকেই Resume!",
-        f4_t: "আসল Smart TV / Google TV UX", f4_d: "টিভির জন্য আলাদা লাইটওয়েট ইন্টারফেস, ইনস্ট্যান্ট ফুলস্ক্রিন, 4K অ্যান্টি-বাফার ও ১০০% রিমোট নেভিগেশন।",
-        f5_t: "গ্যালারি + অ্যাপ ভল্ট ডাউনলোড", f5_d: "যেকোনো কোয়ালিটি (480p/720p/1080p/4K) ফোনের গ্যালারিতে বা অ্যাপ ভল্টে ডাউনলোড করে ইন্টারনেট ছাড়াই দেখুন।",
-        f6_t: "শূন্য অ্যাড · ১০০% ফ্রি", f6_d: "কোনো পপআপ অ্যাড, লগইন বাধ্যবাধকতা বা সাবস্ক্রিপশন ফি নেই — একদম ক্লিন সিনেমা এক্সপেরিয়েন্স।",
-        comm_tg_sub: "নতুন আপডেট, মুভি রিকোয়েস্ট ও সরাসরি সাপোর্ট পেতে জয়েন করুন",
-        comm_fb_sub: "আমাদের অফিশিয়াল ফেসবুক কমিউনিটিতে মুভি রিভিউ ও রিকোয়েস্ট শেয়ার করুন",
-        btn_join: "জয়েন →",
-        sponsor_title: "CineNova ফ্রি রাখতে স্পনসর লিংকটি ভিজিট করুন",
-        sponsor_sub: "অ্যাপের ভেতরে কোনো অ্যাড নেই — শুধু ডাউনলোড পেজে সাপোর্ট স্পনসর",
-        sponsor_btn: "স্পনসর ভিজিট করুন ↗",
-        banner_title: "CineNova ফ্রি ডাউনলোড সাপোর্ট করুন",
-        banner_sub: "ডাউনলোড আনলক করতে ২ বার স্পনসর অ্যাড ভিজিট করুন — অ্যাপের ভেতরে কোনো অ্যাড নেই",
-        banner_cta: "অ্যাড দেখুন ↗"
-      },
-      en: {
-        nav_dl: "Downloads", nav_guide: "Install Guide", nav_feat: "Features", nav_screens: "Screenshots",
-        hero_h1_a: "All-in-One", hero_h1_b: "4K Movies, Web Series & Auto Bangla Subtitles",
-        hero_sub: "Zero subscriptions, zero annoying ads. Stream Hollywood, Bollywood, South, Bangla, K-Drama & Anime free on Android Mobile, Google TV / Android TV, Windows PC & MacBook.",
-        b_sub: "Auto Bangla Subtitles", b_4k: "Fast 4K / 1080p Servers", b_sync: "Cloud Sync", b_ads: "100% Ad-Free",
-        dl_word: "Downloads", trust_note: "✅ Verified Clean Builds · Cloudflare High-Speed CDN",
-        stat_total: "Total Downloads", stat_mob: "Android Mobile", stat_tv: "Android / Google TV", stat_desk: "Windows & Mac PC",
-        dl_title: "Download for Any Device", dl_sub: "All builds download directly at full speed via Cloudflare Edge CDN",
-        desc_mob: "Ultra-fast mobile app — Multi-Dub downloads, draggable subtitle position, Bangla fonts & 9 colors, plus smart delta updates.",
-        desc_tv: "Ultra-fast TV edition — zero-lag D-Pad remote UI, ~320ms startup, anti-buffer fast-start HLS & Bangla subtitles.",
-        desc_win: "Lightweight native Windows app (.msi) — custom subtitle styles (drag, Bangla fonts, 9 colors), 4-server search & Cloud Sync.",
-        desc_mac: "Universal macOS app (.dmg) — silky 4K streaming on M1–M4 & Intel Macs with custom Bangla subtitles & Cloud Sync.",
-        btn_mob: "⬇️ Download Mobile APK", btn_tv: "⬇️ Download TV APK", btn_win: "⬇️ Download Windows (.msi)", btn_mac: "⬇️ Download macOS (.dmg)",
-        btn_copy: "📋 Copy Link", btn_guide: "Guide", btn_guide_win: "Install Guide", btn_guide_mac: "Install Guide",
-        guide_title: "Easy Step-by-Step Install Guides", guide_sub: "Install CineNova on Windows, MacBook, Google TV or Android in under 1 minute",
-        feat_title: "Why Everyone Loves CineNova", scr_title: "Inside the App",
-        f1_t: "Auto Bangla Subtitles", f1_d: "Automatic Bangla subtitles on Hollywood, K-Drama, Anime & international titles — 1-tap toggle off or switch language.",
-        f2_t: "4 High-Speed Servers Combined", f2_d: "4K Ultra HD, Bollywood, South, Bangla cinema, Hoichoi, Chorki, Natok & web series with instant auto-fallback.",
-        f3_t: "Cross-Device Cloud Sync", f3_d: "No login needed — pause on your laptop and resume at the exact same second on Mobile or Smart TV using your Sync Code.",
-        f4_t: "True Smart TV & Google TV UX", f4_d: "Dedicated lightweight 10-foot UI built for TV remotes, instant fullscreen & smooth 4K hardware decoding.",
-        f5_t: "Gallery + App Vault Downloads", f5_d: "Save any resolution (480p–4K) directly to your phone Gallery or private Vault to watch offline anywhere.",
-        f6_t: "Zero Ads · 100% Free", f6_d: "No popups, no forced signups, no subscription fees — pure uninterrupted cinema.",
-        comm_tg_sub: "Join for instant release drops, movie requests & direct support",
-        comm_fb_sub: "Join our official Facebook group for reviews, tips & movie requests",
-        btn_join: "Join →",
-        sponsor_title: "Support Free CineNova — Visit Our Sponsor",
-        sponsor_sub: "Zero ads inside the app — download page sponsor only",
-        sponsor_btn: "Visit Sponsor ↗",
-        banner_title: "Support Free CineNova Downloads",
-        banner_sub: "View the sponsor ad 2 times to unlock download — zero ads inside the app",
-        banner_cta: "Open Ad ↗"
-      }
+<!-- Clean 2-Step Adsterra Smartlink Gate Modal -->
+<div class="modal-bg" id="dlModal" role="dialog" aria-modal="true">
+  <div class="modal">
+    <span class="modal-step" id="gateStep">ধাপ ১ / ২</span>
+    <h3 id="gateTitle">ডাউনলোড আনলক করুন</h3>
+    <p id="gateDesc">ফ্রি সার্ভার চালু রাখতে মাত্র ২ বার স্পনসর পেজ ওপেন করে ফিরে আসলেই সরাসরি ডাউনলোড শুরু হবে।</p>
+    <div class="progress"><div class="progress-bar" id="gateBar"></div></div>
+    <button class="modal-btn" id="gateActionBtn" type="button">স্পনসর ওপেন করুন (১/২) ↗</button>
+    <button class="modal-close" id="gateCloseBtn" type="button" data-i18n="gate_cancel">বাতিল</button>
+  </div>
+</div>
+
+<script>
+(() => {
+  const DL_PAGE_AD_URL = "https://asiafilm.org/4/340c600d9867906ee9e089dc081d3cc9";
+  const REQUIRED_ADS = 2;
+  const ROUTES = {
+    mobile: { href: "/dl/mobile", name: "Android Mobile APK", size: "8.13 MB" },
+    tv: { href: "/dl/tv", name: "Android TV APK", size: "8.13 MB" },
+    win: { href: "/dl/win", name: "Windows Setup MSI", size: "5.41 MB" },
+    mac: { href: "/dl/mac", name: "macOS Installer DMG", size: "10.96 MB" },
+  };
+
+  const I18N = {
+    bn: {
+      hero_title: "এক অ্যাপেই সব সিনেমা, সিরিজ ও বাংলা কন্টেন্ট",
+      hero_sub: "Android মোবাইল, Google TV, Windows PC ও macOS-এর জন্য সুপার-ফাস্ট স্ট্রিমিং। True 4K, বাংলা সাবটাইটেল, Auto Full-Screen ও Cloud Sync একদম ফ্রিতে।",
+      btn_all: "সব প্ল্যাটফর্ম ↓",
+      st_dl: "মোট ডাউনলোড",
+      st_plat: "প্ল্যাটফর্ম সাপোর্ট",
+      st_q: "আল্ট্রা HD স্ট্রিমিং",
+      ad_label: "Sponsored",
+      dl_kicker: "অফিশিয়াল ডাউনলোড",
+      dl_title: "আপনার ডিভাইস বেছে নিন",
+      dl_sub: "সব ফাইল সরাসরি আমাদের অফিশিয়াল রিলিজ সার্ভার থেকে নিরাপদ ও দ্রুত ডাউনলোড হবে।",
+      sub_mob: "ফোন ও ট্যাবলেট • Android 7.0+",
+      sub_tv: "স্মার্ট টিভি, টিভি বক্স ও প্রজেক্টর",
+      desc_mob: "Auto Full-Screen, Custom Theme & App Icon, বাংলা সাবটাইটেল ফাইন সিঙ্ক, 1x–4x ডাউনলোড কিউ ও লাইভ স্পিড মিটার।",
+      desc_tv: "নতুন Ultra-Light 60fps OLED ডার্ক UI, ফুল-ব্লিড Google TV হিরো ব্যানার ও বিল্ট-ইন Server Switcher (S1–S4)।",
+      desc_win: "কম্পিউটার বা ল্যাপটপে ফাস্ট স্ট্রিমিং, লাইভ হোস্ট সাপোর্ট, বড় স্ক্রিন প্লেয়ার ও Cloud Sync।",
+      desc_mac: "MacBook ও iMac-এর জন্য ইউনিভার্সাল DMG ইনস্টলার, ফাস্ট প্লেব্যাক ও নিরাপদ ডাউনলোড।",
+      btn_dl: "ডাউনলোড ↓",
+      ft_kicker: "কেন CineNova",
+      ft_title: "একটি অ্যাপে সব প্রিমিয়াম সুবিধা",
+      f1_t: "True 4K ও Auto-Fallback",
+      f1_d: "৪টি ফাস্ট সার্ভারের মধ্যে একটি বন্ধ হলে অটোমেটিক পরের সার্ভারে সুইচ করে।",
+      f2_t: "অটো বাংলা সাবটাইটেল সিঙ্ক",
+      f2_d: "যেকোনো মুভি বা সিরিজের বাংলা সাবটাইটেল + -1s / -0.2s / +0.2s / +1s ফাইন সিঙ্ক।",
+      f3_t: "Ultra-Light 60fps TV",
+      f3_d: "১GB/২GB RAM টিভি বক্সেও ল্যাগহীন স্মুথ রিমোট কন্ট্রোল ও ফুল-ব্লিড হিরো ব্যানার।",
+      f4_t: "1x–4x ফাস্ট ডাউনলোড",
+      f4_d: "একসাথে কয়টা ফাইল নামবে তা নিজে ঠিক করুন — লাইভ MB/s স্পিড মিটারসহ।",
+      f5_t: "Theme, Icon ও Categories",
+      f5_d: "OLED ব্ল্যাকসহ ৬টি থিম, ৬টি অ্যাকসেন্ট কালার, ৬টি অ্যাপ আইকন ও কাস্টম ট্যাব।",
+      f6_t: "Cloud Sync",
+      f6_d: "ফোনে যতটুকু দেখেছেন, ঠিক সেখান থেকেই Android TV বা কম্পিউটারে চালান।",
+      faq_title: "সাধারণ প্রশ্নোত্তর",
+      q1: "পুরনো ভার্সন থেকে আপডেট করলে কি Watchlist বা Downloads মুছে যাবে?",
+      a1: "না। একই অফিশিয়াল কী-স্টোর দিয়ে সাইন করা থাকায় আগের অ্যাপের ওপর ইনস্টল করলেই সব History, Watchlist ও Downloads সুরক্ষিত থাকবে।",
+      q2: "Android মোবাইলে APK কীভাবে ইনস্টল করব?",
+      a2: "ডাউনলোড শেষ হলে ফাইলটিতে ট্যাপ করুন → \"Allow from this source / Unknown apps\" অনুমতি দিন → Install চাপুন।",
+      q3: "Android TV বা TV Box-এ কীভাবে ইনস্টল করব?",
+      a3: "টিভিতে Downloader অ্যাপ খুলে এই পেজের লিংক দিন অথবা পেনড্রাইভে CineNova-TV-release.apk নিয়ে ইনস্টল করুন।",
+      ft_dl: "ডাউনলোড",
+      gate_cancel: "বাতিল",
+    },
+    en: {
+      hero_title: "All your movies, series & Bangla content in one app.",
+      hero_sub: "Super-fast streaming for Android Mobile, Google TV, Windows PC & macOS. True 4K, Bangla subtitles, Auto Full-Screen & Cloud Sync — completely free.",
+      btn_all: "All Platforms ↓",
+      st_dl: "Total Downloads",
+      st_plat: "Platforms",
+      st_q: "Ultra HD Ready",
+      ad_label: "Sponsored",
+      dl_kicker: "Official Downloads",
+      dl_title: "Choose your device",
+      dl_sub: "Every build downloads safely and directly from our official release server.",
+      sub_mob: "Phone & Tablet • Android 7.0+",
+      sub_tv: "Smart TV, TV Box & Projector",
+      desc_mob: "Auto Full-Screen, Custom Theme & App Icon, fine Bangla subtitle sync, 1x–4x download queue & live MB/s speed meter.",
+      desc_tv: "Brand-new Ultra-Light 60fps OLED dark UI, full-bleed Google TV hero banner & built-in Server Switcher (S1–S4).",
+      desc_win: "Fast desktop streaming with updated live hosts, wide-screen player & Cloud Sync.",
+      desc_mac: "Universal DMG installer for Apple Silicon & Intel Macs with smooth playback.",
+      btn_dl: "Download ↓",
+      ft_kicker: "Why CineNova",
+      ft_title: "Everything you need in one sleek app",
+      f1_t: "True 4K & Auto-Fallback",
+      f1_d: "Automatically switches to a healthy mirror if an upstream server goes down.",
+      f2_t: "Auto Bangla Subtitles",
+      f2_d: "One-tap Bangla captions with -1s / -0.2s / +0.2s / +1s fine sync alignment.",
+      f3_t: "Ultra-Light 60fps TV",
+      f3_d: "Built to stay butter-smooth even on 1GB–2GB RAM Android TV boxes.",
+      f4_t: "1x–4x Download Queue",
+      f4_d: "Choose sequential or parallel downloads with a live MB/s speed indicator.",
+      f5_t: "Theme, Icon & Categories",
+      f5_d: "6 dark themes including OLED Black, 6 accents, 6 app icons & custom tabs.",
+      f6_t: "Cloud Sync",
+      f6_d: "Pick up right where you left off across Mobile, Android TV & PC.",
+      faq_title: "Frequently Asked Questions",
+      q1: "Will updating keep my Watchlist, History & Downloads?",
+      a1: "Yes. Every release uses the same official signing key, so updating preserves all your data.",
+      q2: "How do I install the APK on Android?",
+      a2: "Open the downloaded file, allow installation from your browser if prompted, then tap Install.",
+      q3: "How do I install on Android TV or TV Box?",
+      a3: "Open this link inside the Downloader app on your TV, or copy CineNova-TV-release.apk via USB.",
+      ft_dl: "Downloads",
+      gate_cancel: "Cancel",
+    }
+  };
+
+  let lang = localStorage.getItem("cn_lang") === "en" ? "en" : "bn";
+  let liveVer = { m: "1.279", t: "1.280" };
+  function updateLiveBadge() {
+    document.getElementById("liveBadge").textContent =
+      (lang === "bn" ? "অফিশিয়াল রিলিজ" : "Official Release") + ` • Mobile v${liveVer.m} • TV v${liveVer.t}`;
+  }
+  function applyLang(next) {
+    lang = next;
+    localStorage.setItem("cn_lang", next);
+    document.documentElement.lang = next;
+    document.getElementById("btnBn").classList.toggle("active", next === "bn");
+    document.getElementById("btnEn").classList.toggle("active", next === "en");
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const k = el.getAttribute("data-i18n");
+      if (I18N[next][k]) el.textContent = I18N[next][k];
+    });
+    updateLiveBadge();
+    updateHeroCta();
+  }
+
+  function detectPlatform() {
+    const ua = navigator.userAgent || "";
+    if (/Android.*(TV|BRAVIA|AFT|SHIELD|GoogleTV|MiBOX)/i.test(ua)) return "tv";
+    if (/Windows/i.test(ua)) return "win";
+    if (/Macintosh|Mac OS X/i.test(ua) && !/iPhone|iPad/i.test(ua)) return "mac";
+    return "mobile";
+  }
+  const detected = detectPlatform();
+
+  function updateHeroCta() {
+    const btn = document.getElementById("heroPrimaryBtn");
+    const lbl = document.getElementById("heroPrimaryLabel");
+    const sz = document.getElementById("heroPrimarySize");
+    btn.dataset.dl = detected;
+    const labels = {
+      bn: { mobile: "Android APK ডাউনলোড", tv: "Android TV APK ডাউনলোড", win: "Windows (.msi) ডাউনলোড", mac: "macOS (.dmg) ডাউনলোড" },
+      en: { mobile: "Download for Android", tv: "Download for Android TV", win: "Download for Windows", mac: "Download for macOS" },
     };
+    lbl.textContent = labels[lang][detected];
+    sz.textContent = ROUTES[detected].size;
+  }
 
-    function setLang(lang) {
-      document.documentElement.lang = lang;
-      document.getElementById("langBn").classList.toggle("active", lang === "bn");
-      document.getElementById("langEn").classList.toggle("active", lang === "en");
-      const dict = I18N[lang] || I18N.bn;
-      document.querySelectorAll("[data-i18n]").forEach((el) => {
-        const k = el.getAttribute("data-i18n");
-        if (dict[k]) el.textContent = dict[k];
-      });
+  document.getElementById("btnBn").onclick = () => applyLang("bn");
+  document.getElementById("btnEn").onclick = () => applyLang("en");
+  applyLang(lang);
+
+  // 2-Step Adsterra Smartlink Gate
+  const modal = document.getElementById("dlModal");
+  const gateStep = document.getElementById("gateStep");
+  const gateTitle = document.getElementById("gateTitle");
+  const gateDesc = document.getElementById("gateDesc");
+  const gateBar = document.getElementById("gateBar");
+  const gateAction = document.getElementById("gateActionBtn");
+  let pendingKey = "mobile";
+  let adCount = 0;
+
+  function renderGate() {
+    const info = ROUTES[pendingKey];
+    const pct = Math.min(100, Math.round((adCount / REQUIRED_ADS) * 100));
+    gateBar.style.width = pct + "%";
+    if (adCount < REQUIRED_ADS) {
+      const stepNum = adCount + 1;
+      gateStep.textContent = lang === "bn" ? `ধাপ ${stepNum} / ${REQUIRED_ADS}` : `Step ${stepNum} of ${REQUIRED_ADS}`;
+      gateTitle.textContent = info.name;
+      gateDesc.textContent = lang === "bn"
+        ? `ফ্রি সার্ভার চালু রাখতে মাত্র ${REQUIRED_ADS} বার স্পনসর পেজ ওপেন করে ফিরে আসুন — এরপর সরাসরি ডাউনলোড শুরু হবে।`
+        : `Open the sponsor link ${REQUIRED_ADS} times to unlock your free direct download.`;
+      gateAction.textContent = lang === "bn" ? `স্পনসর ওপেন করুন (${stepNum}/${REQUIRED_ADS}) ↗` : `Open Sponsor (${stepNum}/${REQUIRED_ADS}) ↗`;
+    } else {
+      gateStep.textContent = lang === "bn" ? "প্রস্তুত!" : "Ready!";
+      gateTitle.textContent = info.name;
+      gateDesc.textContent = lang === "bn" ? "ডাউনলোড শুরু হচ্ছে — না শুরু হলে নিচের বাটনে চাপুন।" : "Your download is ready — tap below to start.";
+      gateAction.textContent = lang === "bn" ? `সরাসরি ডাউনলোড (${info.size}) ↓` : `Start Download (${info.size}) ↓`;
     }
-    document.getElementById("langBn").addEventListener("click", () => setLang("bn"));
-    document.getElementById("langEn").addEventListener("click", () => setLang("en"));
+  }
 
-    // Preview switcher
-    document.querySelectorAll(".p-dot").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".p-dot").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        const img = document.getElementById("previewImg");
-        img.style.opacity = "0.25";
-        setTimeout(() => {
-          img.src = btn.getAttribute("data-src");
-          img.style.opacity = "1";
-        }, 120);
-      });
+  document.querySelectorAll("[data-dl]").forEach((el) => {
+    el.addEventListener("click", () => {
+      pendingKey = el.getAttribute("data-dl") || "mobile";
+      adCount = 0;
+      renderGate();
+      modal.classList.add("open");
     });
+  });
 
-    // Guide tab switcher
-    function switchGuideTab(tab) {
-      document.querySelectorAll(".g-tab").forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
-      document.querySelectorAll(".guide-pane").forEach((p) => p.classList.toggle("active", p.id === "pane-" + tab));
-    }
-    window.openGuide = function (tab) {
-      switchGuideTab(tab);
-      document.getElementById("guide").scrollIntoView({ behavior: "smooth" });
-    };
-    document.querySelectorAll(".g-tab").forEach((btn) => {
-      btn.addEventListener("click", () => switchGuideTab(btn.dataset.tab));
-    });
+  document.getElementById("gateCloseBtn").onclick = () => modal.classList.remove("open");
+  modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("open"); });
 
-    // Copy TV link button
-    function showToast(msg) {
-      const t = document.getElementById("toast");
-      t.textContent = msg;
-      t.classList.add("show");
-      setTimeout(() => t.classList.remove("show"), 2400);
-    }
-    document.getElementById("btnCopyTv").addEventListener("click", async () => {
-      const url = "https://cinenova-app.pages.dev/dl/tv";
-      try {
-        await navigator.clipboard.writeText(url);
-        showToast("✅ TV Downloader লিংক কপি হয়েছে!");
-      } catch {
-        showToast(url);
+  gateAction.onclick = () => {
+    if (adCount < REQUIRED_ADS) {
+      window.open(DL_PAGE_AD_URL, "_blank", "noopener,noreferrer");
+      adCount += 1;
+      renderGate();
+      if (adCount >= REQUIRED_ADS) {
+        setTimeout(() => { window.location.href = ROUTES[pendingKey].href; }, 500);
       }
-    });
-
-    // Auto-resolve portal base so both Cloudflare Pages (/) and GitHub Pages (/CineNova-Releases/) work with zero 404s!
-    const PORTAL_BASE = location.hostname.endsWith("github.io") ? "https://cinenova-app.pages.dev" : "";
-    if (PORTAL_BASE) {
-      document.querySelectorAll('a[href^="/dl/"]').forEach((a) => {
-        a.setAttribute("href", PORTAL_BASE + a.getAttribute("href"));
-      });
-      document.querySelectorAll('img[src^="/screenshots/"]').forEach((img) => {
-        img.setAttribute("src", "." + img.getAttribute("src"));
-      });
+    } else {
+      window.location.href = ROUTES[pendingKey].href;
+      modal.classList.remove("open");
     }
+  };
 
-    // Download-page-only 2-step Direct Link Ad Unlock Gate
-    // Click 1 -> opens ad #1 (1/2), Click 2 -> opens ad #2 (2/2 & unlocks), Click 3 -> starts real download!
-    const DL_PAGE_AD_URL = "https://asiafilm.org/4/340c600d9867906ee9e089dc081d3cc9";
-    const REQUIRED_AD_VIEWS = 2;
-    const AD_VIEW_KEY = "cinenova_dl_ad_views_v1";
-    let adViews = 0;
-    try {
-      adViews = Math.min(REQUIRED_AD_VIEWS, Math.max(0, parseInt(sessionStorage.getItem(AD_VIEW_KEY) || "0", 10) || 0));
-    } catch {}
+  // Live version & download count hydrate (silent fallback if offline)
+  fetch("https://raw.githubusercontent.com/adriyanmimu-tech/CineNova-Releases/main/config.json")
+    .then((r) => r.json())
+    .then((cfg) => {
+      const mVer = cfg.mobileLatestVersionName || cfg.latestVersionName || "1.279";
+      const tVer = cfg.tvLatestVersionName || "1.280";
+      liveVer.m = mVer;
+      liveVer.t = tVer;
+      document.getElementById("verMobile").textContent = "v" + mVer;
+      document.getElementById("verTv").textContent = "v" + tVer;
+      if (cfg.winLatestVersionName) document.getElementById("verWin").textContent = "v" + cfg.winLatestVersionName;
+      if (cfg.macLatestVersionName) document.getElementById("verMac").textContent = "v" + cfg.macLatestVersionName;
+      updateLiveBadge();
+    })
+    .catch(() => {});
 
-    function updateDlGateUI() {
-      const bar = document.getElementById("dlGateBar");
-      const txt = document.getElementById("dlGateText");
-      const fill = document.getElementById("dlGateFill");
-      const cnt = document.getElementById("dlGateCount");
-      const pct = Math.min(100, Math.round((adViews / REQUIRED_AD_VIEWS) * 100));
-      const isEn = document.documentElement.lang === "en";
-      if (fill) fill.style.width = pct + "%";
-      if (cnt) cnt.textContent = `${adViews}/${REQUIRED_AD_VIEWS}`;
-      if (adViews >= REQUIRED_AD_VIEWS) {
-        if (bar) bar.classList.add("unlocked");
-        if (txt) {
-          txt.textContent = isEn
-            ? "✅ Download unlocked! Click any button to download."
-            : "✅ ডাউনলোড আনলক হয়েছে! এখন যেকোনো বাটনে ক্লিক করে ডাউনলোড করুন।";
-        }
-      } else {
-        if (bar) bar.classList.remove("unlocked");
-        if (txt) {
-          txt.textContent = isEn
-            ? `🔒 View sponsor ad ${REQUIRED_AD_VIEWS - adViews} more time(s) to unlock download (${adViews}/${REQUIRED_AD_VIEWS})`
-            : `🔒 ডাউনলোড আনলক করতে আর ${REQUIRED_AD_VIEWS - adViews} বার অ্যাড দেখুন (${adViews}/${REQUIRED_AD_VIEWS})`;
-        }
-      }
-    }
-
-    function recordAdView() {
-      if (adViews < REQUIRED_AD_VIEWS) {
-        adViews += 1;
-        try { sessionStorage.setItem(AD_VIEW_KEY, String(adViews)); } catch {}
-      }
-      updateDlGateUI();
-    }
-
-    function openDirectAd() {
-      try {
-        const w = window.open(DL_PAGE_AD_URL, "_blank", "noopener,noreferrer");
-        if (w) w.opener = null;
-      } catch {}
-    }
-
-    updateDlGateUI();
-    document.getElementById("langBn").addEventListener("click", updateDlGateUI);
-    document.getElementById("langEn").addEventListener("click", updateDlGateUI);
-
-    ["topBannerAd", "sponsorDirectBtn"].forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) {
-        el.addEventListener("click", () => {
-          recordAdView();
-          const isEn = document.documentElement.lang === "en";
-          if (adViews >= REQUIRED_AD_VIEWS) {
-            showToast(isEn ? "✅ 2/2 done! Downloads are unlocked." : "✅ ২/২ সম্পন্ন! এখন ডাউনলোড করতে পারবেন।");
-          } else {
-            showToast(isEn ? `Step ${adViews}/${REQUIRED_AD_VIEWS} done! View 1 more ad to unlock.` : `ধাপ ${adViews}/${REQUIRED_AD_VIEWS} সম্পন্ন! আর ১ বার অ্যাড দেখলে আনলক হবে।`);
+  fetch("/api/releases")
+    .then((r) => r.json())
+    .then((rels) => {
+      if (!Array.isArray(rels)) return;
+      let total = 0;
+      const seenSize = {};
+      rels.forEach((rel) => {
+        (rel.assets || []).forEach((a) => {
+          total += Number(a.download_count || 0);
+          if (!seenSize[a.name] && Number(a.size || 0) > 0) {
+            const mb = (Number(a.size) / (1024 * 1024)).toFixed(2) + " MB";
+            if (a.name === "CineNova-Mobile-release.apk") {
+              seenSize[a.name] = true;
+              ROUTES.mobile.size = mb;
+              document.getElementById("sizeMobile").textContent = mb + " • APK";
+            } else if (a.name === "CineNova-TV-release.apk") {
+              seenSize[a.name] = true;
+              ROUTES.tv.size = mb;
+              document.getElementById("sizeTv").textContent = mb + " • TV APK";
+            } else if (a.name === "CineNova-Windows-Setup.msi") {
+              seenSize[a.name] = true;
+              ROUTES.win.size = mb;
+              document.getElementById("sizeWin").textContent = mb + " • MSI";
+            } else if (a.name === "CineNova-macOS.dmg") {
+              seenSize[a.name] = true;
+              ROUTES.mac.size = mb;
+              document.getElementById("sizeMac").textContent = mb + " • DMG";
+            }
           }
         });
-      }
-    });
-
-    document.querySelectorAll('a[href*="/dl/"]').forEach((link) => {
-      link.addEventListener("click", (e) => {
-        if (adViews < REQUIRED_AD_VIEWS) {
-          e.preventDefault();
-          openDirectAd();
-          recordAdView();
-          const isEn = document.documentElement.lang === "en";
-          if (adViews >= REQUIRED_AD_VIEWS) {
-            showToast(isEn ? "✅ 2/2 ads completed! Click again to start download." : "✅ ২/২ অ্যাড সম্পন্ন! ডাউনলোড শুরু করতে এখন আবার ক্লিক করুন।");
-          } else {
-            showToast(isEn ? `Ad ${adViews}/${REQUIRED_AD_VIEWS} opened — click once more to unlock!` : `অ্যাড ${adViews}/${REQUIRED_AD_VIEWS} খোলা হয়েছে — আনলক করতে আর ১ বার ক্লিক করুন!`);
-          }
-        }
       });
-    });
-
-    // Auto-detect OS for Hero Primary CTA & Default Guide Tab
-    (function detectPlatform() {
-      const ua = navigator.userAgent || "";
-      let os = "mobile";
-      const isIos = /iPhone|iPad|iPod/i.test(ua);
-      if (/AndroidTV|GoogleTV|AFT|BRAVIA|SmartTV|MIBOX|SHIELD/i.test(ua)) os = "tv";
-      else if (/Windows/i.test(ua)) os = "win";
-      else if (/Macintosh|Mac OS X/i.test(ua) && !isIos) os = "mac";
-
-      const specs = {
-        mobile: { href: PORTAL_BASE + "/dl/mobile", icon: "📱", title: isIos ? "iOS (Android / PC / TV ডাউনলোড করুন)" : "Android মোবাইল APK ডাউনলোড", size: "~8.0 MB", card: "cardMobile" },
-        tv:     { href: PORTAL_BASE + "/dl/tv",     icon: "📺", title: "Android / Google TV APK ডাউনলোড", size: "~8.0 MB", card: "cardTv" },
-        win:    { href: PORTAL_BASE + "/dl/win",    icon: "💻", title: "Windows PC (.msi) ডাউনলোড", size: "~5.5 MB", card: "cardWin" },
-        mac:    { href: PORTAL_BASE + "/dl/mac",    icon: "🍎", title: "macOS (.dmg) ডাউনলোড", size: "~11 MB", card: "cardMac" }
-      };
-      const pick = specs[os];
-      document.getElementById("heroPrimaryBtn").href = pick.href;
-      document.getElementById("heroPrimaryIcon").textContent = pick.icon;
-      document.getElementById("heroPrimaryTitle").textContent = pick.title;
-      document.getElementById("heroPrimarySize").textContent = pick.size;
-      const card = document.getElementById(pick.card);
-      if (card) {
-        card.classList.add("recommended");
-        const tag = document.createElement("span");
-        tag.className = "dl-rec-tag";
-        tag.textContent = "YOUR DEVICE";
-        card.appendChild(tag);
+      if (total > 0) {
+        document.getElementById("statDownloads").textContent = total.toLocaleString() + "+";
       }
-      switchGuideTab(os);
-    })();
-
-    // Fetch live releases from Cloudflare Edge /api/releases
-    function fmtMB(bytes) {
-      if (!bytes || bytes <= 0) return "";
-      return (bytes / (1024 * 1024)).toFixed(1) + " MB";
-    }
-    function fmtNum(n) {
-      return Number(n || 0).toLocaleString("en-US");
-    }
-    (async function loadLiveStats() {
-      try {
-        const res = await fetch(PORTAL_BASE + "/api/releases");
-        if (!res.ok) return;
-        const releases = await res.json();
-        if (!Array.isArray(releases) || !releases.length) return;
-
-        let mobDl = 0, tvDl = 0, deskDl = 0;
-        let latestMob = null, latestTv = null, latestWin = null, latestMac = null;
-
-        for (const r of releases) {
-          const tag = r.tag_name || "";
-          for (const a of (r.assets || [])) {
-            const n = (a.name || "").toLowerCase();
-            const cnt = Number(a.download_count || 0);
-            if (n.includes("mobile") && n.endsWith(".apk")) {
-              mobDl += cnt;
-              if (!latestMob) latestMob = { tag, size: a.size };
-            } else if (n.includes("tv") && n.endsWith(".apk")) {
-              tvDl += cnt;
-              if (!latestTv) latestTv = { tag: tag.replace(/^tv-/, ""), size: a.size };
-            } else if (n.endsWith(".msi") || n.endsWith(".exe")) {
-              deskDl += cnt;
-              if (!latestWin) latestWin = { tag: tag.replace(/^desktop-/, ""), size: a.size };
-            } else if (n.endsWith(".dmg")) {
-              deskDl += cnt;
-              if (!latestMac) latestMac = { tag: tag.replace(/^desktop-/, ""), size: a.size };
-            }
-          }
-        }
-
-        const total = mobDl + tvDl + deskDl;
-        if (total > 0) {
-          document.getElementById("statTotalDl").textContent = fmtNum(total) + "+";
-          document.getElementById("statMobileDl").textContent = fmtNum(mobDl);
-          document.getElementById("statTvDl").textContent = fmtNum(tvDl);
-          document.getElementById("statDeskDl").textContent = fmtNum(deskDl);
-          document.getElementById("heroDlCount").textContent = fmtNum(total) + "+";
-          document.getElementById("heroDlPill").style.display = "inline-flex";
-        }
-        if (latestMob) {
-          document.getElementById("navVer").textContent = latestMob.tag;
-          document.getElementById("heroStatus").textContent = `অফিশিয়াল রিলিজ · ১০০% ফ্রি ও অ্যাড-ফ্রি · ${latestMob.tag}`;
-          document.getElementById("mobileVer").textContent = latestMob.tag;
-          document.getElementById("mobileSize").textContent = fmtMB(latestMob.size);
-        }
-        if (latestTv) {
-          document.getElementById("tvVer").textContent = latestTv.tag;
-          document.getElementById("tvSize").textContent = fmtMB(latestTv.size);
-        }
-        if (latestWin) {
-          document.getElementById("winVer").textContent = latestWin.tag;
-          document.getElementById("winSize").textContent = fmtMB(latestWin.size);
-        }
-        if (latestMac) {
-          document.getElementById("macVer").textContent = latestMac.tag;
-          document.getElementById("macSize").textContent = fmtMB(latestMac.size);
-        }
-        // Overlay exact platform versions from live config.json (so Windows/macOS show exact semver like v1.219.0)
-        try {
-          const cfgRes = await fetch("https://raw.githubusercontent.com/adriyanmimu-tech/CineNova-Releases/main/config.json", { cache: "no-store" });
-          if (cfgRes.ok) {
-            const cfg = await cfgRes.json();
-            if (cfg.winLatestVersionName) document.getElementById("winVer").textContent = "v" + String(cfg.winLatestVersionName).replace(/^v/i, "");
-            if (cfg.macLatestVersionName) document.getElementById("macVer").textContent = "v" + String(cfg.macLatestVersionName).replace(/^v/i, "");
-            if (cfg.tvLatestVersionName) document.getElementById("tvVer").textContent = "v" + String(cfg.tvLatestVersionName).replace(/^v/i, "");
-            if (cfg.mobileLatestVersionName) {
-              const mv = "v" + String(cfg.mobileLatestVersionName).replace(/^v/i, "");
-              document.getElementById("mobileVer").textContent = mv;
-              document.getElementById("navVer").textContent = mv;
-              document.getElementById("heroStatus").textContent = `অফিশিয়াল রিলিজ · ১০০% ফ্রি ও অ্যাড-ফ্রি · ${mv}`;
-            }
-          }
-        } catch {}
-      } catch (e) {
-        console.warn("Live stats fallback:", e);
-      }
-    })();
-  </script>
+      updateHeroCta();
+    })
+    .catch(() => {});
+})();
+</script>
 </body>
 </html>
