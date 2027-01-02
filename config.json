@@ -93,5 +93,7 @@
     "imageUrl": "",
     "actionLabel": "Update Now",
     "actionUrl": "https://www.cinenovadownloads.cv/"
-  }
+  },
+  "admobEnabled": true,
+  "admobDetailBannerUnitId": "ca-app-pub-1559494504433801/7503442578"
 }
